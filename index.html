@@ -660,7 +660,7 @@
         </div>
 
         <div class="vp-meta mono" id="vpMeta">
-          <span id="metaObj">Forge_Core</span>
+          <span id="metaObj">None</span>
           <span>·</span>
           <span id="metaVerts">0 verts</span>
           <span class="desktop-only">·</span>
@@ -1434,19 +1434,8 @@
       floorPlane.name = '__floor';
       scene.add(floorPlane);
 
-      /* Soft contact shadow */
-      const csCan = document.createElement('canvas'); csCan.width = 128; csCan.height = 128;
-      const csg = csCan.getContext('2d');
-      const rg = csg.createRadialGradient(64, 64, 8, 64, 64, 62);
-      rg.addColorStop(0, 'rgba(0,0,0,0.52)'); rg.addColorStop(1, 'rgba(0,0,0,0)');
-      csg.fillStyle = rg; csg.fillRect(0, 0, 128, 128);
-      const csTex = new THREE.CanvasTexture(csCan);
-      const csMesh = new THREE.Mesh(new THREE.PlaneGeometry(5.2, 5.2), new THREE.MeshBasicMaterial({ map: csTex, transparent: true, depthWrite: false }));
-      csMesh.rotation.x = -Math.PI / 2; csMesh.position.y = 0.006; csMesh.name = '__contact';
-      scene.add(csMesh);
-
       makeProceduralTextures();
-      buildHeroForgeModel();
+      selectObject(null);
       buildParticleSystems();
       resizeViewport();
       window.addEventListener('resize', resizeViewport);
@@ -1543,44 +1532,6 @@
       if (!skipUndo) pushUndo('Add ' + name);
       selectObject(id);
       return entry;
-    }
-
-    /* Composite 8-part Hero Model so scene immediately looks crafted */
-    function buildHeroForgeModel() {
-      const g = new THREE.Group();
-      const matBody = buildBaseMaterial('#c62828', { metalness: 0.72, roughness: 0.24, clearcoat: 0.85 });
-      const matSteel = buildBaseMaterial('#9ea4ac', { metalness: 0.94, roughness: 0.26, clearcoat: 0.2 });
-      const matDark = buildBaseMaterial('#262022', { metalness: 0.3, roughness: 0.65, clearcoat: 0.1 });
-      const matCore = buildBaseMaterial('#ff453a', { metalness: 0.08, roughness: 0.08, clearcoat: 1.0, transmission: 0.6, opacity: 0.92 });
-      matCore.emissive = new THREE.Color('#ff2b2b'); matCore.emissiveIntensity = 0.45;
-
-      const base = new THREE.Mesh(new THREE.CylinderGeometry(1.45, 1.65, 0.24, 36), matDark);
-      base.position.y = 0.12; g.add(base);
-
-      const collar = new THREE.Mesh(new THREE.CylinderGeometry(1.12, 1.24, 0.28, 32), matSteel);
-      collar.position.y = 0.38; g.add(collar);
-
-      const torso = new THREE.Mesh(new THREE.TorusKnotGeometry(0.68, 0.21, 96, 18, 2, 3), matBody);
-      torso.position.y = 1.48; g.add(torso);
-
-      const ringOuter = new THREE.Mesh(new THREE.TorusGeometry(1.28, 0.055, 16, 64), matSteel);
-      ringOuter.position.y = 1.48; ringOuter.rotation.x = Math.PI / 2.6; g.add(ringOuter);
-
-      const ringInner = new THREE.Mesh(new THREE.TorusGeometry(1.06, 0.035, 14, 56), matBody);
-      ringInner.position.y = 1.48; ringInner.rotation.y = Math.PI / 4; ringInner.rotation.x = -Math.PI / 3.2; g.add(ringInner);
-
-      const core = new THREE.Mesh(new THREE.IcosahedronGeometry(0.36, 2), matCore);
-      core.position.y = 1.48; g.add(core);
-
-      for (let i = 0; i < 4; i++) {
-        const ang = (i * Math.PI) / 2 + Math.PI / 4;
-        const fin = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.65, 0.32), matSteel);
-        fin.position.set(Math.cos(ang) * 0.92, 0.68, Math.sin(ang) * 0.92);
-        fin.rotation.y = -ang; fin.rotation.z = 0.22;
-        g.add(fin);
-      }
-
-      registerSceneObject(g, 'Forge_Core', 'Composite', true);
     }
 
     /* Default Mesh Primitives: Cube, Sphere, Cone, Pyramid, B-spline Tube */
@@ -2891,14 +2842,14 @@
           <details class="sec" open>
             <summary>Scene Outliner (${S.objects.length}) <span class="m3-icon">expand_more</span></summary>
             <div class="sec-body">
-              ${S.objects.map((o) => `
+              ${S.objects.length ? S.objects.map((o) => `
                 <div class="outliner-item ${o.id === S.selectedId ? 'selected' : ''}" data-sel="${o.id}">
                   <span>${o.name} <span style="opacity:0.6;font-size:10px;">· ${o.type}</span></span>
                   <div class="row" style="gap:2px;">
                     <button class="btn btn-icon small-btn" data-vis="${o.id}" title="Visibility"><span class="m3-icon" style="font-size:16px">${o.visible ? 'visibility' : 'visibility_off'}</span></button>
                     <button class="btn btn-icon small-btn" data-del="${o.id}" title="Delete"><span class="m3-icon" style="font-size:16px">delete</span></button>
                   </div>
-                </div>`).join('')}
+                </div>`).join('') : `<div style="font-size:11.5px;color:var(--md-on-surface-var);padding:6px 2px;">Scene is empty. Add a primitive or import a mesh above.</div>`}
             </div>
           </details>
           ${entry ? `
