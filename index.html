@@ -724,6 +724,142 @@
       background: var(--md-primary);
       opacity: 0.65;
     }
+
+    /* UI Placement Presets (Desktop) */
+    html[data-ui="desktop"][data-uiplacement="CF3"] .app-shell {
+      grid-template-rows: 52px minmax(0, 1fr) auto;
+      grid-template-columns: 74px minmax(0, 1fr) 348px;
+      grid-template-areas:
+        "topbar topbar topbar"
+        "rail viewport inspector"
+        "timeline timeline timeline";
+    }
+    html[data-ui="desktop"][data-uiplacement="Blender"] .app-shell {
+      grid-template-rows: 52px minmax(0, 1fr) auto;
+      grid-template-columns: minmax(0, 1fr) 74px 348px;
+      grid-template-areas:
+        "topbar topbar topbar"
+        "viewport rail inspector"
+        "timeline timeline timeline";
+    }
+    html[data-ui="desktop"][data-uiplacement="Autodesk Maya"] .app-shell {
+      grid-template-rows: 52px minmax(0, 1fr) auto;
+      grid-template-columns: 74px 348px minmax(0, 1fr);
+      grid-template-areas:
+        "topbar topbar topbar"
+        "rail inspector viewport"
+        "timeline timeline timeline";
+    }
+    html[data-ui="desktop"][data-uiplacement="3ds Max"] .app-shell {
+      grid-template-rows: 52px minmax(0, 1fr) auto;
+      grid-template-columns: minmax(0, 1fr) 348px 74px;
+      grid-template-areas:
+        "topbar topbar topbar"
+        "viewport inspector rail"
+        "timeline timeline timeline";
+    }
+    html[data-ui="desktop"][data-uiplacement="Seamless 3D"] .app-shell {
+      grid-template-rows: 52px minmax(0, 1fr) auto;
+      grid-template-columns: 348px minmax(0, 1fr) 74px;
+      grid-template-areas:
+        "topbar topbar topbar"
+        "inspector viewport rail"
+        "timeline timeline timeline";
+    }
+    html[data-ui="desktop"][data-uiplacement="GDevelop"] .app-shell {
+      grid-template-rows: 52px minmax(0, 1fr) auto;
+      grid-template-columns: 74px 348px minmax(0, 1fr);
+      grid-template-areas:
+        "topbar topbar topbar"
+        "rail inspector viewport"
+        "rail timeline timeline";
+    }
+    html[data-ui="desktop"][data-uiplacement="Unity"] .app-shell {
+      grid-template-rows: 52px minmax(0, 1fr) auto;
+      grid-template-columns: 74px minmax(0, 1fr) 348px;
+      grid-template-areas:
+        "topbar topbar topbar"
+        "rail viewport inspector"
+        "rail timeline inspector";
+    }
+    html[data-ui="desktop"][data-uiplacement="Unreal Engine"] .app-shell {
+      grid-template-rows: 52px minmax(0, 1fr) auto;
+      grid-template-columns: 74px minmax(0, 1fr) 348px;
+      grid-template-areas:
+        "topbar topbar topbar"
+        "rail viewport inspector"
+        "timeline timeline inspector";
+    }
+
+    /* Gradient Color Sliders (replaces text/number inputs) */
+    .cslider-row {
+      display: grid; grid-template-columns: 44px minmax(0, 1fr) 38px;
+      align-items: center; gap: 7px; font-size: 11px;
+    }
+    .cslider-row > span:first-child { color: var(--md-on-surface-var); font-weight: 600; white-space: nowrap; }
+    .cslider-row > span:last-child { text-align: right; color: var(--md-on-surface); font-family: var(--font-mono); font-size: 10.5px; }
+    input[type="range"].cslider {
+      -webkit-appearance: none; appearance: none; height: 14px; border-radius: 999px;
+      border: 1px solid var(--md-outline-strong); outline: none; margin: 0; width: 100%;
+      touch-action: pan-y; cursor: pointer;
+    }
+    input[type="range"].cslider::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none; width: 16px; height: 16px;
+      border-radius: 50%; background: #ffffff; border: 2px solid var(--md-primary);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45); cursor: pointer;
+    }
+    input[type="range"].cslider::-moz-range-thumb {
+      width: 16px; height: 16px; border-radius: 50%; background: #ffffff;
+      border: 2px solid var(--md-primary); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45); cursor: pointer;
+    }
+
+    /* Mobile-friendly B-Spline & Graph Editors */
+    .bspline-canvas {
+      width: 100%; height: 170px; border-radius: 10px;
+      border: 1px solid var(--md-outline-strong); background: var(--md-surface-c1);
+      display: block; touch-action: none; cursor: grab;
+    }
+    .bspline-canvas:active { cursor: grabbing; }
+    .graph-canvas { touch-action: none; }
+
+    /* ShaderLab Syntax-Highlighted Editor */
+    .shader-editor-wrap {
+      position: relative; width: 100%; height: 176px;
+      border-radius: 8px; border: 1px solid var(--md-outline-strong);
+      background: #141216; overflow: hidden;
+    }
+    html[data-theme="light"] .shader-editor-wrap { background: #1e1c22; }
+    .shader-highlight, .shader-input {
+      position: absolute; inset: 0; margin: 0; padding: 9px 10px;
+      font-family: var(--font-mono); font-size: 11.5px; line-height: 1.5;
+      white-space: pre; overflow: auto; tab-size: 2; border: none; outline: none;
+      letter-spacing: 0; word-spacing: 0; box-sizing: border-box;
+    }
+    .shader-highlight {
+      pointer-events: none; color: #f0eaee; z-index: 1;
+    }
+    .shader-input {
+      background: transparent; color: transparent; caret-color: #ffffff;
+      resize: none; z-index: 2; width: 100%; height: 100%;
+      user-select: text; -webkit-user-select: text;
+    }
+    .sh-kw { color: #ff6e66; font-weight: 600; }
+    .sh-type { color: #7dd3fc; }
+    .sh-num { color: #fcd34d; }
+    .sh-str { color: #86efac; }
+    .sh-cmt { color: #9a8f96; font-style: italic; }
+    .sh-sem { color: #c4b5fd; }
+    .sh-status {
+      font-family: var(--font-mono); font-size: 10.5px; color: var(--md-on-surface-var);
+      padding: 4px 7px; border-radius: 6px; background: var(--md-surface-c1);
+      border: 1px solid var(--md-outline);
+    }
+
+    /* Changelog Modal */
+    .changelog-list {
+      display: flex; flex-direction: column; gap: 7px; margin: 0; padding-left: 18px;
+      font-size: 12.5px; line-height: 1.5; color: var(--md-on-surface);
+    }
   </style>
 </head>
 <body>
@@ -996,6 +1132,10 @@
     <button data-ctx="add-pyramid"><span>Add Pyramid</span><span class="kbd">Mesh</span></button>
     <button data-ctx="add-bspline"><span>Add B-Spline Tube</span><span class="kbd">Curve</span></button>
     <div class="ctx-sep"></div>
+    <button data-ctx="add-pointlight"><span>Add Point Light</span><span class="kbd">Light</span></button>
+    <button data-ctx="add-hemilight"><span>Add Hemi Light</span><span class="kbd">Light</span></button>
+    <button data-ctx="add-camera"><span>Add Camera</span><span class="kbd">Cam</span></button>
+    <div class="ctx-sep"></div>
     <button data-ctx="duplicate"><span>Duplicate Selected</span><span class="kbd">Shift+D</span></button>
     <button data-ctx="subdivide"><span>Catmull-Clark Subdivide</span><span class="kbd">Mod</span></button>
     <button data-ctx="tri2quad"><span>Triangle to Quad View</span><span class="kbd">Topo</span></button>
@@ -1105,6 +1245,7 @@
       /* Studio Preferences (saved in localStorage) */
       hideGizmosWhileRender: true,
       uiStyle: 'CF3',
+      uiPlacement: 'CF3',
       allowPbr: true,
       themeColor: 'Crimson',
       /* Graphics & Hardware */
@@ -1226,6 +1367,11 @@
         [0.8, 0.4, -0.8],
         [2.2, 1.4, 0.3],
       ],
+      bsplineClosed: false,
+      bsplineRadius: 0.22,
+      bsplineSegs: 52,
+      bsplinePlane: 'XY',
+      bsplineSelectedPt: 0,
       importedTextures: [],
       atlasCanvas: null,
       detectedFonts: ['Plus Jakarta Sans', 'DM Sans', 'JetBrains Mono'],
@@ -1917,6 +2063,89 @@
       renderInspector();
     }
 
+    /* Scene Light & Camera Objects (with render-hidden gizmos) */
+    function addPointLightObject() {
+      const grp = new THREE.Group();
+      const light = new THREE.PointLight('#ffd6b0', 2.4, 18, 1.5);
+      grp.add(light);
+
+      const bulb = new THREE.Mesh(
+        new THREE.SphereGeometry(0.18, 14, 12),
+        new THREE.MeshBasicMaterial({ color: '#ffdf8e', wireframe: true })
+      );
+      bulb.userData.isGizmo = true;
+      grp.add(bulb);
+
+      const core = new THREE.Mesh(
+        new THREE.OctahedronGeometry(0.09, 0),
+        new THREE.MeshBasicMaterial({ color: '#fff3c4' })
+      );
+      core.userData.isGizmo = true;
+      grp.add(core);
+
+      grp.position.set(1.6, 2.8, 1.4);
+      grp.userData.pointLight = light;
+      registerSceneObject(grp, `PointLight_${objCounter}`, 'PointLight');
+      toast('Added Point Light');
+      renderInspector();
+    }
+
+    function addHemiLightObject() {
+      const grp = new THREE.Group();
+      const light = new THREE.HemisphereLight('#a8d0ff', '#5c3b2e', 1.2);
+      grp.add(light);
+
+      const topHemi = new THREE.Mesh(
+        new THREE.SphereGeometry(0.24, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2),
+        new THREE.MeshBasicMaterial({ color: '#8ac6ff', wireframe: true })
+      );
+      topHemi.userData.isGizmo = true;
+      grp.add(topHemi);
+
+      const botHemi = new THREE.Mesh(
+        new THREE.SphereGeometry(0.24, 14, 8, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2),
+        new THREE.MeshBasicMaterial({ color: '#d49a6a', wireframe: true })
+      );
+      botHemi.userData.isGizmo = true;
+      grp.add(botHemi);
+
+      grp.position.set(0, 4.2, 0);
+      grp.userData.hemiLight = light;
+      registerSceneObject(grp, `HemiLight_${objCounter}`, 'HemiLight');
+      toast('Added Hemi Light');
+      renderInspector();
+    }
+
+    function addCameraObject() {
+      const grp = new THREE.Group();
+      const camObj = new THREE.PerspectiveCamera(50, 16 / 9, 0.2, 120);
+      grp.add(camObj);
+
+      const body = new THREE.Mesh(
+        new THREE.BoxGeometry(0.36, 0.26, 0.5),
+        new THREE.MeshBasicMaterial({ color: '#ff6e66', wireframe: true })
+      );
+      body.userData.isGizmo = true;
+      grp.add(body);
+
+      const lens = new THREE.Mesh(
+        new THREE.ConeGeometry(0.22, 0.42, 4),
+        new THREE.MeshBasicMaterial({ color: '#ffb4ab', wireframe: true })
+      );
+      lens.rotation.x = Math.PI / 2;
+      lens.rotation.y = Math.PI / 4;
+      lens.position.z = -0.45;
+      lens.userData.isGizmo = true;
+      grp.add(lens);
+
+      grp.position.set(3.2, 2.1, 4.2);
+      grp.lookAt(0, 1.0, 0);
+      grp.userData.camObj = camObj;
+      registerSceneObject(grp, `Camera_${objCounter}`, 'Camera');
+      toast('Added Camera');
+      renderInspector();
+    }
+
     /* Mesh Import (OBJ, FBX, GLTF/GLB, DAE, BIN) */
     function importMeshFile(file) {
       const ext = file.name.split('.').pop().toLowerCase();
@@ -2307,7 +2536,7 @@
       });
 
       entry.obj.traverse((c) => {
-        if (!c.isMesh || c.userData?.isOutline) return;
+        if (!c.isMesh || c.userData?.isOutline || c.userData?.isGizmo) return;
         const baseHex = c.userData.origColor || S.bsdf.baseColor;
         let mat;
 
@@ -2619,8 +2848,14 @@
     /* Rebuild B-Spline Tube from control points */
     function rebuildBSplineSelected() {
       const entry = getSelectedEntry();
-      const curve = new THREE.CatmullRomCurve3(S.bsplinePts.map((p) => new THREE.Vector3(p[0], p[1], p[2])));
-      const geo = new THREE.TubeGeometry(curve, 52, 0.22, 16, false);
+      if (!S.bsplinePts || S.bsplinePts.length < 2) { toast('Add at least 2 control points'); return; }
+      const curve = new THREE.CatmullRomCurve3(
+        S.bsplinePts.map((p) => new THREE.Vector3(p[0], p[1], p[2])),
+        !!S.bsplineClosed
+      );
+      const segs = clamp(Math.round(S.bsplineSegs || 52), 8, 160);
+      const rad = clamp(Number(S.bsplineRadius || 0.22), 0.03, 1.5);
+      const geo = new THREE.TubeGeometry(curve, segs, rad, 16, !!S.bsplineClosed);
       if (entry && entry.type === 'BSpline_Tube' && entry.obj.isMesh) {
         entry.obj.geometry.dispose(); entry.obj.geometry = geo;
         requestRender(); toast('B-Spline tube updated');
@@ -3126,10 +3361,15 @@
     /* ---------- Export: Custom Image (PNG/JPG/BIN RGB) & Video (MOV BT.709 / WebM) ---------- */
     function captureGizmoVisibility() {
       const xh = xform ? (xform.getHelper ? xform.getHelper() : xform) : null;
+      const objGizmos = [];
+      scene.traverse((c) => {
+        if (c.userData?.isGizmo) objGizmos.push([c, c.visible]);
+      });
       return {
         grid: floorGrid ? floorGrid.visible : false,
         gizmo: xh ? xh.visible : false,
         bbox: bboxHelper ? bboxHelper.visible : false,
+        objGizmos,
       };
     }
     function setGizmoVisibility(vis, prev) {
@@ -3137,6 +3377,9 @@
       if (floorGrid) floorGrid.visible = vis ? (prev?.grid ?? true) : false;
       if (xh) xh.visible = vis ? (prev?.gizmo ?? true) : false;
       if (bboxHelper) bboxHelper.visible = vis ? (prev?.bbox ?? true) : false;
+      if (prev?.objGizmos) {
+        prev.objGizmos.forEach(([node, wasVis]) => { node.visible = vis ? wasVis : false; });
+      }
     }
 
     function exportImageRender(fmt, res) {
@@ -3221,70 +3464,95 @@
     const iconEl = document.getElementById('inspectorIcon');
     const bind = (id, ev, fn) => { const el = document.getElementById(id); if (el) el.addEventListener(ev, fn); };
 
-    function renderColorPickerHtml() {
-      const rgb = hexToRgb(S.bsdf.baseColor);
+    function buildSliderGradients(hex) {
+      const rgb = hexToRgb(hex);
       const hsl = rgbToHsl(rgb.r, rgb.g, rgb.b);
       const hsv = rgbToHsv(rgb.r, rgb.g, rgb.b);
+      return {
+        rgb, hsl, hsv,
+        gR: `linear-gradient(90deg, rgb(0,${rgb.g},${rgb.b}), rgb(255,${rgb.g},${rgb.b}))`,
+        gG: `linear-gradient(90deg, rgb(${rgb.r},0,${rgb.b}), rgb(${rgb.r},255,${rgb.b}))`,
+        gB: `linear-gradient(90deg, rgb(${rgb.r},${rgb.g},0), rgb(${rgb.r},${rgb.g},255))`,
+        gHue: 'linear-gradient(90deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)',
+        gHslS: `linear-gradient(90deg, hsl(${hsl.h},0%,${hsl.l}%), hsl(${hsl.h},100%,${hsl.l}%))`,
+        gHslL: `linear-gradient(90deg, hsl(${hsl.h},${hsl.s}%,0%), hsl(${hsl.h},${hsl.s}%,50%), hsl(${hsl.h},${hsl.s}%,100%))`,
+        gHsvS: `linear-gradient(90deg, #fff, hsl(${hsv.h},100%,50%))`,
+        gHsvV: `linear-gradient(90deg, #000, hsl(${hsv.h},100%,50%))`,
+      };
+    }
+
+    function renderColorPickerHtml() {
+      const d = buildSliderGradients(S.bsdf.baseColor);
       const swatches = ['#d32f2f', '#ff453a', '#8e1b29', '#f59e0b', '#10b981', '#2563eb', '#f5f5f5', '#232021'];
       return `
-        <div class="row">
-          <input type="color" id="cpSwatch" value="${S.bsdf.baseColor}" />
-          <input type="text" id="cpHex" value="${S.bsdf.baseColor}" />
+        <div class="row" style="align-items:center;">
+          <input type="color" id="cpSwatch" value="${S.bsdf.baseColor}" style="width:42px;height:32px;" />
+          <div id="cpPreviewBar" style="flex:1;height:28px;border-radius:8px;border:1px solid var(--md-outline-strong);background:${S.bsdf.baseColor};display:flex;align-items:center;justify-content:center;">
+            <span id="cpHexReadout" class="mono" style="font-size:11px;font-weight:600;padding:1px 6px;border-radius:5px;background:rgba(0,0,0,0.45);color:#fff;">${S.bsdf.baseColor.toUpperCase()}</span>
+          </div>
         </div>
         <div class="color-palette">
           ${swatches.map((c) => `<button class="swatch-dot" data-sw="${c}" style="background:${c}" title="${c}"></button>`).join('')}
         </div>
-        <div class="grid-3">
-          <div class="field"><label>R</label><input type="number" id="cpR" min="0" max="255" value="${rgb.r}" /></div>
-          <div class="field"><label>G</label><input type="number" id="cpG" min="0" max="255" value="${rgb.g}" /></div>
-          <div class="field"><label>B</label><input type="number" id="cpB" min="0" max="255" value="${rgb.b}" /></div>
-        </div>
-        <div class="grid-3">
-          <div class="field"><label>H (HSL)</label><input type="number" id="cpHslH" min="0" max="360" value="${hsl.h}" /></div>
-          <div class="field"><label>S%</label><input type="number" id="cpHslS" min="0" max="100" value="${hsl.s}" /></div>
-          <div class="field"><label>L%</label><input type="number" id="cpHslL" min="0" max="100" value="${hsl.l}" /></div>
-        </div>
-        <div class="grid-3">
-          <div class="field"><label>H (HSV/HSB)</label><input type="number" id="cpHsvH" min="0" max="360" value="${hsv.h}" /></div>
-          <div class="field"><label>S%</label><input type="number" id="cpHsvS" min="0" max="100" value="${hsv.s}" /></div>
-          <div class="field"><label>V/B%</label><input type="number" id="cpHsvV" min="0" max="100" value="${hsv.v}" /></div>
-        </div>`;
+        <div class="lbl">RGB</div>
+        <div class="cslider-row"><span>R</span><input type="range" class="cslider" id="cpR" min="0" max="255" value="${d.rgb.r}" style="background:${d.gR}" /><span id="cpRVal">${d.rgb.r}</span></div>
+        <div class="cslider-row"><span>G</span><input type="range" class="cslider" id="cpG" min="0" max="255" value="${d.rgb.g}" style="background:${d.gG}" /><span id="cpGVal">${d.rgb.g}</span></div>
+        <div class="cslider-row"><span>B</span><input type="range" class="cslider" id="cpB" min="0" max="255" value="${d.rgb.b}" style="background:${d.gB}" /><span id="cpBVal">${d.rgb.b}</span></div>
+        <div class="lbl">HSL</div>
+        <div class="cslider-row"><span>H</span><input type="range" class="cslider" id="cpHslH" min="0" max="360" value="${d.hsl.h}" style="background:${d.gHue}" /><span id="cpHslHVal">${d.hsl.h}°</span></div>
+        <div class="cslider-row"><span>S</span><input type="range" class="cslider" id="cpHslS" min="0" max="100" value="${d.hsl.s}" style="background:${d.gHslS}" /><span id="cpHslSVal">${d.hsl.s}%</span></div>
+        <div class="cslider-row"><span>L</span><input type="range" class="cslider" id="cpHslL" min="0" max="100" value="${d.hsl.l}" style="background:${d.gHslL}" /><span id="cpHslLVal">${d.hsl.l}%</span></div>
+        <div class="lbl">HSV / HSB</div>
+        <div class="cslider-row"><span>H</span><input type="range" class="cslider" id="cpHsvH" min="0" max="360" value="${d.hsv.h}" style="background:${d.gHue}" /><span id="cpHsvHVal">${d.hsv.h}°</span></div>
+        <div class="cslider-row"><span>S</span><input type="range" class="cslider" id="cpHsvS" min="0" max="100" value="${d.hsv.s}" style="background:${d.gHsvS}" /><span id="cpHsvSVal">${d.hsv.s}%</span></div>
+        <div class="cslider-row"><span>V/B</span><input type="range" class="cslider" id="cpHsvV" min="0" max="100" value="${d.hsv.v}" style="background:${d.gHsvV}" /><span id="cpHsvVVal">${d.hsv.v}%</span></div>`;
     }
 
     function wireColorPicker() {
-      const updateAll = (hex) => { applyColorToSelected(hex); renderInspector(); };
-      bind('cpSwatch', 'input', (e) => applyColorToSelected(e.target.value));
-      bind('cpSwatch', 'change', (e) => updateAll(e.target.value));
-      bind('cpHex', 'change', (e) => {
-        const v = e.target.value.startsWith('#') ? e.target.value : '#' + e.target.value;
-        if (/^#[0-9a-f]{6}$/i.test(v)) updateAll(v);
-      });
-      document.querySelectorAll('[data-sw]').forEach((b) => b.onclick = () => updateAll(b.dataset.sw));
-      const fromRgb = () => {
+      const syncUiLive = (hex, skipId = '') => {
+        applyColorToSelected(hex);
+        const d = buildSliderGradients(hex);
+        const setV = (id, v) => { const el = document.getElementById(id); if (el && id !== skipId) el.value = v; };
+        const setBg = (id, bg) => { const el = document.getElementById(id); if (el) el.style.background = bg; };
+        const setTx = (id, tx) => { const el = document.getElementById(id); if (el) el.textContent = tx; };
+        setV('cpSwatch', hex);
+        const bar = document.getElementById('cpPreviewBar'); if (bar) bar.style.background = hex;
+        setTx('cpHexReadout', hex.toUpperCase());
+        setV('cpR', d.rgb.r); setBg('cpR', d.gR); setTx('cpRVal', d.rgb.r);
+        setV('cpG', d.rgb.g); setBg('cpG', d.gG); setTx('cpGVal', d.rgb.g);
+        setV('cpB', d.rgb.b); setBg('cpB', d.gB); setTx('cpBVal', d.rgb.b);
+        setV('cpHslH', d.hsl.h); setTx('cpHslHVal', d.hsl.h + '°');
+        setV('cpHslS', d.hsl.s); setBg('cpHslS', d.gHslS); setTx('cpHslSVal', d.hsl.s + '%');
+        setV('cpHslL', d.hsl.l); setBg('cpHslL', d.gHslL); setTx('cpHslLVal', d.hsl.l + '%');
+        setV('cpHsvH', d.hsv.h); setTx('cpHsvHVal', d.hsv.h + '°');
+        setV('cpHsvS', d.hsv.s); setBg('cpHsvS', d.gHsvS); setTx('cpHsvSVal', d.hsv.s + '%');
+        setV('cpHsvV', d.hsv.v); setBg('cpHsvV', d.gHsvV); setTx('cpHsvVVal', d.hsv.v + '%');
+      };
+
+      bind('cpSwatch', 'input', (e) => syncUiLive(e.target.value, 'cpSwatch'));
+      document.querySelectorAll('[data-sw]').forEach((b) => b.onclick = () => syncUiLive(b.dataset.sw));
+      ['cpR', 'cpG', 'cpB'].forEach((id) => bind(id, 'input', () => {
         const r = Number(document.getElementById('cpR').value);
         const g = Number(document.getElementById('cpG').value);
         const b = Number(document.getElementById('cpB').value);
-        updateAll(rgbToHex(r, g, b));
-      };
-      ['cpR', 'cpG', 'cpB'].forEach((id) => bind(id, 'change', fromRgb));
-      const fromHsl = () => {
+        syncUiLive(rgbToHex(r, g, b), id);
+      }));
+      ['cpHslH', 'cpHslS', 'cpHslL'].forEach((id) => bind(id, 'input', () => {
         const rgb = hslToRgb(
           Number(document.getElementById('cpHslH').value),
           Number(document.getElementById('cpHslS').value),
           Number(document.getElementById('cpHslL').value)
         );
-        updateAll(rgbToHex(rgb.r, rgb.g, rgb.b));
-      };
-      ['cpHslH', 'cpHslS', 'cpHslL'].forEach((id) => bind(id, 'change', fromHsl));
-      const fromHsv = () => {
+        syncUiLive(rgbToHex(rgb.r, rgb.g, rgb.b), id);
+      }));
+      ['cpHsvH', 'cpHsvS', 'cpHsvV'].forEach((id) => bind(id, 'input', () => {
         const rgb = hsvToRgb(
           Number(document.getElementById('cpHsvH').value),
           Number(document.getElementById('cpHsvS').value),
           Number(document.getElementById('cpHsvV').value)
         );
-        updateAll(rgbToHex(rgb.r, rgb.g, rgb.b));
-      };
-      ['cpHsvH', 'cpHsvS', 'cpHsvV'].forEach((id) => bind(id, 'change', fromHsv));
+        syncUiLive(rgbToHex(rgb.r, rgb.g, rgb.b), id);
+      }));
     }
 
     function renderInspector() {
@@ -3310,7 +3578,7 @@
         const s = entry ? entry.obj.scale : { x: 1, y: 1, z: 1 };
         bodyEl.innerHTML = `
           <details class="sec" open>
-            <summary>Add Primitives &amp; Import <span class="m3-icon">expand_more</span></summary>
+            <summary>Add Objects &amp; Import <span class="m3-icon">expand_more</span></summary>
             <div class="sec-body">
               <div class="row-wrap">
                 <button class="btn btn-tonal small-btn" data-add="cube">Cube</button>
@@ -3318,6 +3586,11 @@
                 <button class="btn btn-tonal small-btn" data-add="cone">Cone</button>
                 <button class="btn btn-tonal small-btn" data-add="pyramid">Pyramid</button>
                 <button class="btn btn-tonal small-btn" data-add="bspline">B-Spline Tube</button>
+              </div>
+              <div class="row-wrap">
+                <button class="btn btn-tonal small-btn" id="btnAddPointLight"><span class="m3-icon" style="font-size:15px">lightbulb</span>Point Light</button>
+                <button class="btn btn-tonal small-btn" id="btnAddHemiLight"><span class="m3-icon" style="font-size:15px">wb_twilight</span>Hemi Light</button>
+                <button class="btn btn-tonal small-btn" id="btnAddCameraObj"><span class="m3-icon" style="font-size:15px">videocam</span>Camera</button>
               </div>
               <button class="btn btn-primary" id="btnInspImport"><span class="m3-icon">upload_file</span>Import OBJ / FBX / GLTF / DAE / BIN</button>
             </div>
@@ -3370,12 +3643,47 @@
               <div class="field"><label>Reflectance <span>${S.bsdf.reflection.toFixed(2)}</span></label><input type="range" id="propRefl" min="0" max="2" step="0.05" value="${S.bsdf.reflection}" /></div>
             </div>
           </details>
+          ${entry && entry.type === 'PointLight' && entry.obj.userData.pointLight ? `
           <details class="sec" open>
-            <summary>Color Picker (HEX / RGB / HSL / HSV / HSB) <span class="m3-icon">expand_more</span></summary>
+            <summary>Point Light Properties <span class="m3-icon">expand_more</span></summary>
+            <div class="sec-body">
+              <div class="row"><span class="lbl">Color</span><input type="color" id="plColor" value="#${entry.obj.userData.pointLight.color.getHexString()}" /></div>
+              <div class="field"><label>Intensity <span>${entry.obj.userData.pointLight.intensity.toFixed(1)}</span></label><input type="range" id="plInt" min="0" max="15" step="0.1" value="${entry.obj.userData.pointLight.intensity}" /></div>
+              <div class="field"><label>Distance <span>${entry.obj.userData.pointLight.distance.toFixed(0)}</span></label><input type="range" id="plDist" min="1" max="80" step="1" value="${entry.obj.userData.pointLight.distance}" /></div>
+            </div>
+          </details>` : ''}
+          ${entry && entry.type === 'HemiLight' && entry.obj.userData.hemiLight ? `
+          <details class="sec" open>
+            <summary>Hemi Light Properties <span class="m3-icon">expand_more</span></summary>
+            <div class="sec-body">
+              <div class="grid-2">
+                <div class="field"><label>Sky Color</label><input type="color" id="hlSky" value="#${entry.obj.userData.hemiLight.color.getHexString()}" style="width:100%" /></div>
+                <div class="field"><label>Ground Color</label><input type="color" id="hlGnd" value="#${entry.obj.userData.hemiLight.groundColor.getHexString()}" style="width:100%" /></div>
+              </div>
+              <div class="field"><label>Intensity <span>${entry.obj.userData.hemiLight.intensity.toFixed(1)}</span></label><input type="range" id="hlInt" min="0" max="8" step="0.1" value="${entry.obj.userData.hemiLight.intensity}" /></div>
+            </div>
+          </details>` : ''}
+          ${entry && entry.type === 'Camera' && entry.obj.userData.camObj ? `
+          <details class="sec" open>
+            <summary>Camera Object Properties <span class="m3-icon">expand_more</span></summary>
+            <div class="sec-body">
+              <div class="field"><label>FOV <span>${entry.obj.userData.camObj.fov.toFixed(0)}°</span></label><input type="range" id="coFov" min="15" max="120" step="1" value="${entry.obj.userData.camObj.fov}" /></div>
+              <div class="grid-2">
+                <div class="field"><label>Near</label><input type="number" id="coNear" step="0.05" value="${entry.obj.userData.camObj.near}" /></div>
+                <div class="field"><label>Far</label><input type="number" id="coFar" step="5" value="${entry.obj.userData.camObj.far}" /></div>
+              </div>
+              <button class="btn btn-primary small-btn" id="btnLookThroughCam"><span class="m3-icon" style="font-size:15px">photo_camera</span>Look Through Camera</button>
+            </div>
+          </details>` : ''}
+          <details class="sec" open>
+            <summary>Color Picker (Sliders) <span class="m3-icon">expand_more</span></summary>
             <div class="sec-body">${renderColorPickerHtml()}</div>
           </details>` : ''}`;
 
         document.querySelectorAll('[data-add]').forEach((b) => b.onclick = () => addPrimitive(b.dataset.add));
+        bind('btnAddPointLight', 'click', addPointLightObject);
+        bind('btnAddHemiLight', 'click', addHemiLightObject);
+        bind('btnAddCameraObj', 'click', addCameraObject);
         bind('btnInspImport', 'click', () => document.getElementById('fileMesh').click());
         document.querySelectorAll('[data-sel]').forEach((el) => el.onclick = (e) => {
           if (e.target.closest('[data-vis]') || e.target.closest('[data-del]')) return;
@@ -3413,6 +3721,35 @@
           });
           bind('propTrans', 'input', (e) => { S.bsdf.transparency = Number(e.target.value); applyMaterialSystem(); });
           bind('propRefl', 'input', (e) => { S.bsdf.reflection = Number(e.target.value); applyMaterialSystem(); });
+          if (entry.type === 'PointLight' && entry.obj.userData.pointLight) {
+            const pl = entry.obj.userData.pointLight;
+            bind('plColor', 'input', (e) => { pl.color.set(e.target.value); requestRender(); });
+            bind('plInt', 'input', (e) => { pl.intensity = Number(e.target.value); requestRender(); });
+            bind('plDist', 'input', (e) => { pl.distance = Number(e.target.value); requestRender(); });
+          }
+          if (entry.type === 'HemiLight' && entry.obj.userData.hemiLight) {
+            const hl = entry.obj.userData.hemiLight;
+            bind('hlSky', 'input', (e) => { hl.color.set(e.target.value); requestRender(); });
+            bind('hlGnd', 'input', (e) => { hl.groundColor.set(e.target.value); requestRender(); });
+            bind('hlInt', 'input', (e) => { hl.intensity = Number(e.target.value); requestRender(); });
+          }
+          if (entry.type === 'Camera' && entry.obj.userData.camObj) {
+            const co = entry.obj.userData.camObj;
+            bind('coFov', 'input', (e) => { co.fov = Number(e.target.value); co.updateProjectionMatrix(); requestRender(); });
+            bind('coNear', 'change', (e) => { co.near = Math.max(0.01, Number(e.target.value)); co.updateProjectionMatrix(); requestRender(); });
+            bind('coFar', 'change', (e) => { co.far = Math.max(co.near + 1, Number(e.target.value)); co.updateProjectionMatrix(); requestRender(); });
+            bind('btnLookThroughCam', 'click', () => {
+              const worldPos = new THREE.Vector3();
+              const worldDir = new THREE.Vector3(0, 0, -1);
+              entry.obj.getWorldPosition(worldPos);
+              worldDir.applyQuaternion(entry.obj.getWorldQuaternion(new THREE.Quaternion())).normalize();
+              camera.position.copy(worldPos);
+              orbit.target.copy(worldPos).addScaledVector(worldDir, 5.0);
+              S.camFov = co.fov;
+              applyCameraSettings();
+              toast(`Viewing through ${entry.name}`);
+            });
+          }
           wireColorPicker();
         }
       }
@@ -3423,7 +3760,7 @@
           return `
             <div class="hier-node ${o.id === S.selectedId ? 'selected' : ''}" data-hsel="${o.id}">
               <div class="hier-node-left">
-                <span class="m3-icon" style="font-size:16px">deployed_code</span>
+                <span class="m3-icon" style="font-size:16px">${o.type === 'PointLight' ? 'lightbulb' : o.type === 'HemiLight' ? 'wb_twilight' : o.type === 'Camera' ? 'videocam' : 'deployed_code'}</span>
                 <span class="truncate">${o.name}</span>
               </div>
               <span class="hier-meta mono">${stats.faces}f</span>
@@ -3680,16 +4017,38 @@
               <button class="btn btn-tonal small-btn" data-mop="weight_paint">Apply Weight Heatmap</button>
             </div>
           </details>
-          <details class="sec">
+          <details class="sec" open>
             <summary>B-Spline Curve Editor <span class="m3-icon">expand_more</span></summary>
             <div class="sec-body">
-              ${S.bsplinePts.map((pt, i) => `
-                <div class="grid-3">
-                  <input type="number" step="0.2" data-bsp="${i}_0" value="${pt[0]}" />
-                  <input type="number" step="0.2" data-bsp="${i}_1" value="${pt[1]}" />
-                  <input type="number" step="0.2" data-bsp="${i}_2" value="${pt[2]}" />
-                </div>`).join('')}
-              <button class="btn btn-primary small-btn" id="btnRebuildBSpline">Rebuild B-Spline Tube</button>
+              <div class="row">
+                <div class="seg">
+                  <button id="bspPlaneXY" class="${S.bsplinePlane === 'XY' ? 'active' : ''}">XY</button>
+                  <button id="bspPlaneXZ" class="${S.bsplinePlane === 'XZ' ? 'active' : ''}">XZ</button>
+                </div>
+                <div class="row" style="gap:4px;">
+                  <button class="btn btn-tonal small-btn" id="bspAddPt"><span class="m3-icon" style="font-size:15px">add</span>Point</button>
+                  <button class="btn btn-tonal small-btn" id="bspDelPt"><span class="m3-icon" style="font-size:15px">remove</span></button>
+                </div>
+              </div>
+              <canvas id="bsplineCanvas" class="bspline-canvas" width="320" height="170"></canvas>
+              <div class="lbl" id="bspPtLabel">Drag handles on canvas (touch &amp; mouse) · Point ${clamp(S.bsplineSelectedPt, 0, Math.max(0, S.bsplinePts.length - 1)) + 1}/${S.bsplinePts.length}</div>
+              <div class="grid-3">
+                <div class="field"><label>X</label><input type="range" id="bspPtX" min="-3.2" max="3.2" step="0.05" value="${(S.bsplinePts[S.bsplineSelectedPt] || [0,0,0])[0]}" /></div>
+                <div class="field"><label>Y</label><input type="range" id="bspPtY" min="-0.5" max="3.2" step="0.05" value="${(S.bsplinePts[S.bsplineSelectedPt] || [0,0,0])[1]}" /></div>
+                <div class="field"><label>Z</label><input type="range" id="bspPtZ" min="-3.2" max="3.2" step="0.05" value="${(S.bsplinePts[S.bsplineSelectedPt] || [0,0,0])[2]}" /></div>
+              </div>
+              <div class="grid-2">
+                <div class="field"><label>Radius <span id="bspRadVal">${Number(S.bsplineRadius).toFixed(2)}</span></label><input type="range" id="bspRad" min="0.05" max="0.8" step="0.02" value="${S.bsplineRadius}" /></div>
+                <div class="field"><label>Segments <span id="bspSegsVal">${S.bsplineSegs}</span></label><input type="range" id="bspSegs" min="12" max="128" step="4" value="${S.bsplineSegs}" /></div>
+              </div>
+              <label class="m3-switch-row" for="bspClosed" style="padding:7px 10px;">
+                <div class="m3-switch-label"><strong style="font-size:12px;">Closed Loop</strong></div>
+                <span class="m3-switch">
+                  <input type="checkbox" id="bspClosed" ${S.bsplineClosed ? 'checked' : ''} />
+                  <span class="m3-switch-track"><span class="m3-switch-thumb"></span></span>
+                </span>
+              </label>
+              <button class="btn btn-primary small-btn" id="btnRebuildBSpline"><span class="m3-icon" style="font-size:16px">gesture</span>Rebuild B-Spline Tube</button>
             </div>
           </details>`;
         document.querySelectorAll('[data-mop]').forEach((b) => b.onclick = () => applyModelingOp(b.dataset.mop));
@@ -3698,10 +4057,143 @@
         bind('modShading', 'change', (e) => { S.shadingModel = e.target.value; applyMaterialSystem(); });
         bind('vpCol', 'input', (e) => { S.vertexPaintColor = e.target.value; });
         bind('wpVal', 'input', (e) => { S.weightValue = Number(e.target.value); });
-        document.querySelectorAll('[data-bsp]').forEach((inp) => inp.onchange = () => {
-          const [i, k] = inp.dataset.bsp.split('_').map(Number);
-          S.bsplinePts[i][k] = Number(inp.value);
+
+        // Interactive touch & mouse B-Spline Canvas
+        const bcv = document.getElementById('bsplineCanvas');
+        const drawBSplineCanvas = () => {
+          if (!bcv) return;
+          const ctx = bcv.getContext('2d');
+          const cw = bcv.width, ch = bcv.height;
+          const primary = getComputedStyle(document.documentElement).getPropertyValue('--md-primary').trim() || '#d32f2f';
+          ctx.clearRect(0, 0, cw, ch);
+          ctx.strokeStyle = 'rgba(255,255,255,0.08)'; ctx.lineWidth = 1;
+          for (let x = 0; x <= cw; x += cw / 8) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, ch); ctx.stroke(); }
+          for (let y = 0; y <= ch; y += ch / 4) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(cw, y); ctx.stroke(); }
+
+          const isXZ = S.bsplinePlane === 'XZ';
+          const toXY = (pt) => [
+            ((pt[0] + 3.2) / 6.4) * cw,
+            isXZ ? ((pt[2] + 3.2) / 6.4) * ch : (1 - (pt[1] + 0.5) / 3.7) * ch
+          ];
+
+          if (S.bsplinePts.length >= 2) {
+            const curve = new THREE.CatmullRomCurve3(S.bsplinePts.map((p) => new THREE.Vector3(p[0], p[1], p[2])), !!S.bsplineClosed);
+            const sampled = curve.getPoints(64);
+            ctx.strokeStyle = primary; ctx.lineWidth = 2.5; ctx.beginPath();
+            sampled.forEach((v, i) => {
+              const [sx, sy] = toXY([v.x, v.y, v.z]);
+              if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+            });
+            ctx.stroke();
+
+            ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 1; ctx.setLineDash([4, 4]); ctx.beginPath();
+            S.bsplinePts.forEach((p, i) => {
+              const [sx, sy] = toXY(p);
+              if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+            });
+            ctx.stroke(); ctx.setLineDash([]);
+          }
+
+          S.bsplinePts.forEach((p, i) => {
+            const [sx, sy] = toXY(p);
+            const sel = i === S.bsplineSelectedPt;
+            ctx.beginPath(); ctx.arc(sx, sy, sel ? 10 : 7, 0, Math.PI * 2);
+            ctx.fillStyle = sel ? primary : '#2d2628'; ctx.fill();
+            ctx.strokeStyle = '#ffffff'; ctx.lineWidth = sel ? 2.5 : 1.5; ctx.stroke();
+            ctx.fillStyle = '#ffffff'; ctx.font = 'bold 10px sans-serif';
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.fillText(String(i + 1), sx, sy);
+          });
+        };
+
+        if (bcv) {
+          let dragIdx = -1;
+          const isXZ = () => S.bsplinePlane === 'XZ';
+          const getCoords = (ev) => {
+            const r = bcv.getBoundingClientRect();
+            return [
+              ((ev.clientX - r.left) / r.width) * bcv.width,
+              ((ev.clientY - r.top) / r.height) * bcv.height,
+            ];
+          };
+          const toXY = (pt) => [
+            ((pt[0] + 3.2) / 6.4) * bcv.width,
+            isXZ() ? ((pt[2] + 3.2) / 6.4) * bcv.height : (1 - (pt[1] + 0.5) / 3.7) * bcv.height
+          ];
+          const syncPtSliders = () => {
+            const pt = S.bsplinePts[S.bsplineSelectedPt] || [0, 0, 0];
+            ['bspPtX', 'bspPtY', 'bspPtZ'].forEach((id, k) => {
+              const el = document.getElementById(id); if (el) el.value = pt[k];
+            });
+            const lbl = document.getElementById('bspPtLabel');
+            if (lbl) lbl.textContent = `Drag handles on canvas (touch & mouse) · Point ${clamp(S.bsplineSelectedPt, 0, Math.max(0, S.bsplinePts.length - 1)) + 1}/${S.bsplinePts.length}`;
+          };
+          bcv.addEventListener('pointerdown', (ev) => {
+            const [mx, my] = getCoords(ev);
+            let best = -1, bestD = 26;
+            S.bsplinePts.forEach((p, i) => {
+              const [sx, sy] = toXY(p);
+              const d = Math.hypot(mx - sx, my - sy);
+              if (d < bestD) { bestD = d; best = i; }
+            });
+            if (best >= 0) {
+              dragIdx = best;
+              S.bsplineSelectedPt = best;
+              bcv.setPointerCapture?.(ev.pointerId);
+              syncPtSliders(); drawBSplineCanvas();
+            }
+          });
+          bcv.addEventListener('pointermove', (ev) => {
+            if (dragIdx < 0) return;
+            const [mx, my] = getCoords(ev);
+            const nx = clamp((mx / bcv.width) * 6.4 - 3.2, -3.2, 3.2);
+            S.bsplinePts[dragIdx][0] = Number(nx.toFixed(2));
+            if (isXZ()) {
+              S.bsplinePts[dragIdx][2] = Number(clamp((my / bcv.height) * 6.4 - 3.2, -3.2, 3.2).toFixed(2));
+            } else {
+              S.bsplinePts[dragIdx][1] = Number(clamp((1 - my / bcv.height) * 3.7 - 0.5, -0.5, 3.2).toFixed(2));
+            }
+            syncPtSliders(); drawBSplineCanvas();
+            const sel = getSelectedEntry();
+            if (sel && sel.type === 'BSpline_Tube') rebuildBSplineSelected();
+          });
+          const endDrag = () => { dragIdx = -1; };
+          bcv.addEventListener('pointerup', endDrag);
+          bcv.addEventListener('pointercancel', endDrag);
+          drawBSplineCanvas();
+        }
+        bind('bspPlaneXY', 'click', () => { S.bsplinePlane = 'XY'; renderInspector(); });
+        bind('bspPlaneXZ', 'click', () => { S.bsplinePlane = 'XZ'; renderInspector(); });
+        bind('bspAddPt', 'click', () => {
+          const last = S.bsplinePts[S.bsplinePts.length - 1] || [0, 1, 0];
+          S.bsplinePts.push([clamp(last[0] + 0.6, -3, 3), clamp(last[1] + 0.25, -0.4, 3), last[2]]);
+          S.bsplineSelectedPt = S.bsplinePts.length - 1;
+          renderInspector();
         });
+        bind('bspDelPt', 'click', () => {
+          if (S.bsplinePts.length <= 2) { toast('Keep at least 2 points'); return; }
+          S.bsplinePts.splice(S.bsplineSelectedPt, 1);
+          S.bsplineSelectedPt = clamp(S.bsplineSelectedPt, 0, S.bsplinePts.length - 1);
+          renderInspector();
+        });
+        ['bspPtX', 'bspPtY', 'bspPtZ'].forEach((id, k) => bind(id, 'input', (e) => {
+          if (!S.bsplinePts[S.bsplineSelectedPt]) return;
+          S.bsplinePts[S.bsplineSelectedPt][k] = Number(e.target.value);
+          drawBSplineCanvas();
+          const sel = getSelectedEntry();
+          if (sel?.type === 'BSpline_Tube') rebuildBSplineSelected();
+        }));
+        bind('bspRad', 'input', (e) => {
+          S.bsplineRadius = Number(e.target.value);
+          const lbl = document.getElementById('bspRadVal'); if (lbl) lbl.textContent = S.bsplineRadius.toFixed(2);
+          const sel = getSelectedEntry(); if (sel?.type === 'BSpline_Tube') rebuildBSplineSelected();
+        });
+        bind('bspSegs', 'input', (e) => {
+          S.bsplineSegs = Number(e.target.value);
+          const lbl = document.getElementById('bspSegsVal'); if (lbl) lbl.textContent = String(S.bsplineSegs);
+          const sel = getSelectedEntry(); if (sel?.type === 'BSpline_Tube') rebuildBSplineSelected();
+        });
+        bind('bspClosed', 'change', (e) => { S.bsplineClosed = e.target.checked; renderInspector(); const sel = getSelectedEntry(); if (sel?.type === 'BSpline_Tube') rebuildBSplineSelected(); });
         bind('btnRebuildBSpline', 'click', rebuildBSplineSelected);
       }
 
@@ -3781,22 +4273,27 @@
               </div>
             </div>
           </details>
-          <details class="sec">
-            <summary>Shader Import (GLSL / HLSL / ShaderLab / CG) <span class="m3-icon">expand_more</span></summary>
+          <details class="sec" open>
+            <summary>ShaderLab / Shader Editor <span class="m3-icon">expand_more</span></summary>
             <div class="sec-body">
               <div class="grid-2">
                 <select id="shdLang">
+                  <option ${S.customShaderLang === 'ShaderLab' ? 'selected' : ''}>ShaderLab</option>
                   <option ${S.customShaderLang === 'GLSL' ? 'selected' : ''}>GLSL</option>
                   <option ${S.customShaderLang === 'HLSL' ? 'selected' : ''}>HLSL</option>
-                  <option ${S.customShaderLang === 'ShaderLab' ? 'selected' : ''}>ShaderLab</option>
                   <option ${S.customShaderLang === 'CG' ? 'selected' : ''}>CG</option>
                 </select>
                 <button class="btn btn-tonal small-btn" id="btnLoadShdFile">Load File</button>
               </div>
-              <textarea id="shdCode" aria-label="Shader source">${S.customShaderCode}</textarea>
-              <div class="grid-2">
-                <button class="btn btn-primary small-btn" id="btnCompileShd">Compile Shader</button>
-                <button class="btn btn-tonal small-btn" id="btnClearShd">Use Standard</button>
+              <div class="shader-editor-wrap">
+                <pre class="shader-highlight" id="shdHighlight" aria-hidden="true"></pre>
+                <textarea class="shader-input" id="shdCode" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="ShaderLab source">${(S.customShaderCode || '').replace(/&/g, '&amp;').replace(/</g, '&lt;')}</textarea>
+              </div>
+              <div class="sh-status" id="shdStatus">Ready</div>
+              <div class="grid-3">
+                <button class="btn btn-tonal small-btn" id="btnFixShader"><span class="m3-icon" style="font-size:15px">auto_fix_high</span>Fix Syntax</button>
+                <button class="btn btn-primary small-btn" id="btnCompileShd">Compile</button>
+                <button class="btn btn-tonal small-btn" id="btnClearShd">Standard</button>
               </div>
             </div>
           </details>`;
@@ -3831,6 +4328,94 @@
         });
         bind('shdLang', 'change', (e) => { S.customShaderLang = e.target.value; });
         bind('btnLoadShdFile', 'click', () => document.getElementById('fileShader').click());
+
+        const escHtml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const highlightShaderLab = (raw) => {
+          let s = escHtml(raw || '');
+          const tokens = [];
+          const keep = (html) => { const idx = tokens.push(html) - 1; return `\x00T${idx}\x00`; };
+          // Protect comments and strings first
+          s = s.replace(/\/\*[\s\S]*?\*\/|\/\/[^\n]*/g, (m) => keep(`<span class="sh-cmt">${m}</span>`));
+          s = s.replace(/"[^"\n]*"/g, (m) => keep(`<span class="sh-str">${m}</span>`));
+          s = s.replace(/\b(Shader|Properties|SubShader|Pass|Tags|CGPROGRAM|ENDCG|HLSLPROGRAM|ENDHLSL|CGINCLUDE|ENDINCLUDE|Blend|ZWrite|ZTest|Cull|LOD|Fallback|struct|return|if|else|for|while|discard|uniform|varying|in|out|pragma|include|define|Range|Color|Vector|2D|Cube|Float|Int)\b/g, '<span class="sh-kw">$1</span>');
+          s = s.replace(/\b(float4x4|float3x3|float4|float3|float2|float|half4|half3|half2|half|fixed4|fixed3|fixed2|fixed|vec4|vec3|vec2|mat4|mat3|sampler2D|samplerCUBE|int|bool|void)\b/g, '<span class="sh-type">$1</span>');
+          s = s.replace(/\b(SV_Target|SV_POSITION|POSITION|TEXCOORD\d*|NORMAL|COLOR|TANGENT|gl_FragColor|gl_Position)\b/g, '<span class="sh-sem">$1</span>');
+          s = s.replace(/\b\d+(\.\d+)?\b/g, '<span class="sh-num">$&</span>');
+          return s.replace(/\x00T(\d+)\x00/g, (_, idx) => tokens[Number(idx)]) + '\n';
+        };
+        const fixShaderLabSyntax = (src) => {
+          let code = src || '';
+          let fixes = 0;
+          const replaceCount = (re, rep) => {
+            code = code.replace(re, (...args) => { fixes++; return typeof rep === 'function' ? rep(...args) : rep; });
+          };
+          replaceCount(/[“”]/g, '"');
+          replaceCount(/[‘’]/g, "'");
+          replaceCount(/\bsubshader\b/g, 'SubShader');
+          replaceCount(/\bproperties\b/g, 'Properties');
+          replaceCount(/\bpass\b(?=\s*\{)/g, 'Pass');
+          replaceCount(/\bcgprogram\b/gi, (m) => { if (m === 'CGPROGRAM') { fixes--; return m; } return 'CGPROGRAM'; });
+          replaceCount(/\bendcg\b/gi, (m) => { if (m === 'ENDCG') { fixes--; return m; } return 'ENDCG'; });
+          replaceCount(/\bhlslprogram\b/gi, (m) => { if (m === 'HLSLPROGRAM') { fixes--; return m; } return 'HLSLPROGRAM'; });
+          replaceCount(/\bendhlsl\b/gi, (m) => { if (m === 'ENDHLSL') { fixes--; return m; } return 'ENDHLSL'; });
+          replaceCount(/\bgl_Fragcolor\b/g, 'gl_FragColor');
+          replaceCount(/\bFloat([234]?)\b/g, (_, n) => n ? `float${n}` : (fixes--, 'Float'));
+          if ((code.match(/\/\*/g) || []).length > (code.match(/\*\//g) || []).length) {
+            code += '\n*/'; fixes++;
+          }
+          // Add missing semicolons on obvious shader statements
+          const lines = code.split('\n').map((ln) => {
+            const tr = ln.trim();
+            if (!tr || tr.startsWith('//') || tr.startsWith('/*') || tr.startsWith('*') || tr.startsWith('#')) return ln;
+            if (/[{};:,\(\[\]]$/.test(tr)) return ln;
+            if (/^(return\s+.+|(float|half|fixed|vec|int|bool)\d?\s+\w+\s*=.+|\w+(\.\w+)?\s*=\s*.+|gl_FragColor\s*=.+)$/.test(tr)) {
+              fixes++;
+              return ln + ';';
+            }
+            return ln;
+          });
+          code = lines.join('\n');
+          // Balance braces and parens
+          const opens = (code.match(/\{/g) || []).length;
+          const closes = (code.match(/\}/g) || []).length;
+          if (opens > closes) { code += '\n' + '}'.repeat(opens - closes); fixes += (opens - closes); }
+          const po = (code.match(/\(/g) || []).length;
+          const pc = (code.match(/\)/g) || []).length;
+          if (po > pc) { code += ')'.repeat(po - pc); fixes += (po - pc); }
+          return { code, fixes };
+        };
+        const syncShaderEditor = () => {
+          const ta = document.getElementById('shdCode');
+          const hi = document.getElementById('shdHighlight');
+          const st = document.getElementById('shdStatus');
+          if (!ta || !hi) return;
+          hi.innerHTML = highlightShaderLab(ta.value);
+          hi.scrollTop = ta.scrollTop;
+          hi.scrollLeft = ta.scrollLeft;
+          if (st) {
+            const bo = (ta.value.match(/\{/g) || []).length - (ta.value.match(/\}/g) || []).length;
+            const po = (ta.value.match(/\(/g) || []).length - (ta.value.match(/\)/g) || []).length;
+            st.textContent = (!ta.value.trim()) ? 'Ready' : (bo === 0 && po === 0 ? 'Syntax balanced' : `Warning: braces ${bo > 0 ? '+' : ''}${bo}, parens ${po > 0 ? '+' : ''}${po}`);
+          }
+        };
+        const shdTa = document.getElementById('shdCode');
+        if (shdTa) {
+          shdTa.addEventListener('input', () => { S.customShaderCode = shdTa.value; syncShaderEditor(); });
+          shdTa.addEventListener('scroll', () => {
+            const hi = document.getElementById('shdHighlight');
+            if (hi) { hi.scrollTop = shdTa.scrollTop; hi.scrollLeft = shdTa.scrollLeft; }
+          });
+          syncShaderEditor();
+        }
+        bind('btnFixShader', 'click', () => {
+          const ta = document.getElementById('shdCode');
+          if (!ta) return;
+          const { code, fixes } = fixShaderLabSyntax(ta.value);
+          ta.value = code;
+          S.customShaderCode = code;
+          syncShaderEditor();
+          toast(fixes ? `Fixed ${fixes} syntax issue${fixes > 1 ? 's' : ''}` : 'No syntax issues found');
+        });
         bind('btnCompileShd', 'click', () => {
           S.customShaderCode = document.getElementById('shdCode').value;
           S.customShaderActive = true;
@@ -4367,7 +4952,70 @@
 
     /* ---------- Studio Settings: Themes, UI Styles, 256 Languages & localStorage ---------- */
     const STORAGE_KEY_SETTINGS = 'cf3_studio_settings';
+    const STORAGE_KEY_CHANGELOG = 'cf3_seen_changelog_version';
+    const CURRENT_VERSION = 'v1.5.0';
     const UI_STYLES = ['CF3', 'Blender', 'Cinema 4D', 'Autodesk Maya', '3ds Max', 'Seamless 3D'];
+    const UI_PLACEMENTS = ['CF3', 'Blender', 'Autodesk Maya', '3ds Max', 'Seamless 3D', 'GDevelop', 'Unity', 'Unreal Engine'];
+    const CHANGELOG = [
+      {
+        version: 'v1.5.0',
+        date: '2026-12-18',
+        changes: [
+          'Added interactive touch & mouse B-Spline curve editor with XY/XZ planes, loop toggle, radius, segments, and point sliders',
+          'Made timeline Graph Curve editor draggable with touch and pointer capture',
+          'Replaced color text/number boxes with live gradient RGB, HSL, and HSV/HSB sliders',
+          'Added UI Placement selector (CF3, Blender, Autodesk Maya, 3ds Max, Seamless 3D, GDevelop, Unity, Unreal Engine)',
+          'Added ShaderLab syntax-highlighted shader editor with automatic syntax fixing',
+          'Added Point Light, Hemi Light, and Camera scene objects with render-hidden gizmos and Look Through Camera view',
+          'Added versioned Changelog modal accessible on updates and inside Settings'
+        ]
+      },
+      {
+        version: 'v1.4.0',
+        date: '2026-12-18',
+        changes: [
+          'Added Studio Settings button next to the logo with localStorage save support',
+          'Added Remove gizmos & grids while rendering (on by default) and Allow PBR (on by default)',
+          'Added 6 UI Style themes and 9 Theme Color accents',
+          'Added searchable 256-language selector including classical, dead, and obscure languages',
+          'Removed all placeholders and pre-seeded demo content'
+        ]
+      },
+      {
+        version: 'v1.3.0',
+        date: '2026-12-18',
+        changes: [
+          'Fixed OrbitControls damping, top-down WASD movement, Q floor clamp drift, and Shift+S/S shortcut conflict',
+          'Added self-healing UI auto-fix script and mobile sheet handle collapse',
+          'Fixed Hierarchy card flex sizing and viewport HUD wrapping on small screens'
+        ]
+      },
+      {
+        version: 'v1.2.0',
+        date: '2026-12-18',
+        changes: [
+          'Added real-time Glow / Bloom post-processing and top-bar toggle',
+          'Added live face count readout in viewport HUD and hierarchy',
+          'Added Hierarchy tab (folders, objects, textures, shaders) and Smoothing tab with ON/OFF switch'
+        ]
+      },
+      {
+        version: 'v1.1.0',
+        date: '2026-12-18',
+        changes: [
+          'Converted entire studio to pure single-file HTML with embedded style and script tags',
+          'Added scrollable navigation rail and horizontal inspector tab strip with arrow buttons',
+          'Removed default startup placeholder model for an empty scene'
+        ]
+      },
+      {
+        version: 'v1.0.0',
+        date: '2026-12-18',
+        changes: [
+          'Initial CrimsonForge 3D release with Material 3 red UI, PC/Mobile switch, modeling, PBR/TEV shading, lighting, FX/simulations, timeline, and rendering'
+        ]
+      }
+    ];
     const THEME_COLORS = {
       'Crimson':            { dark: '#d32f2f', light: '#c62828', onDark: '#ffffff', onLight: '#ffffff', contDark: '#5c1010', contLight: '#ffdad6', onContDark: '#ffd9d6', onContLight: '#410002', secDark: '#ff6e66', secLight: '#9c2b27' },
       'Orange':             { dark: '#f97316', light: '#ea580c', onDark: '#1b0d00', onLight: '#ffffff', contDark: '#5e2704', contLight: '#ffedd5', onContDark: '#fed7aa', onContLight: '#431407', secDark: '#fdba74', secLight: '#c2410c' },
@@ -4508,13 +5156,17 @@
 
     function applyStudioPreferences() {
       const styleName = UI_STYLES.includes(S.uiStyle) ? S.uiStyle : 'CF3';
+      const placeName = UI_PLACEMENTS.includes(S.uiPlacement) ? S.uiPlacement : 'CF3';
       S.uiStyle = styleName;
+      S.uiPlacement = placeName;
       document.documentElement.setAttribute('data-uistyle', styleName);
+      document.documentElement.setAttribute('data-uiplacement', placeName);
       document.documentElement.setAttribute('lang', S.lang || 'en');
       document.documentElement.setAttribute('dir', RTL_LANGS.has(S.lang) ? 'rtl' : 'ltr');
       applyThemeColor(S.themeColor);
       applyLightingAndEnv();
       applyMaterialSystem();
+      if (window.__uiAutoFix) window.__uiAutoFix.run();
       requestRender();
     }
 
@@ -4523,6 +5175,7 @@
         localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify({
           hideGizmosWhileRender: !!S.hideGizmosWhileRender,
           uiStyle: S.uiStyle,
+          uiPlacement: S.uiPlacement,
           allowPbr: !!S.allowPbr,
           themeColor: S.themeColor,
           lang: S.lang,
@@ -4540,15 +5193,51 @@
         const data = JSON.parse(raw);
         if (typeof data.hideGizmosWhileRender === 'boolean') S.hideGizmosWhileRender = data.hideGizmosWhileRender;
         if (data.uiStyle && UI_STYLES.includes(data.uiStyle)) S.uiStyle = data.uiStyle;
+        if (data.uiPlacement && UI_PLACEMENTS.includes(data.uiPlacement)) S.uiPlacement = data.uiPlacement;
         if (typeof data.allowPbr === 'boolean') S.allowPbr = data.allowPbr;
         if (data.themeColor && THEME_COLORS[data.themeColor]) S.themeColor = data.themeColor;
         if (data.lang && LANGUAGES_256.some(([code]) => code === data.lang)) S.lang = data.lang;
       } catch (err) {}
     }
 
+    function openChangelogModal(markSeenOnClose = true) {
+      let selVer = CURRENT_VERSION;
+      const renderItems = (ver) => {
+        const entry = CHANGELOG.find((c) => c.version === ver) || CHANGELOG[0];
+        return `
+          <div class="lbl"><span>Version ${entry.version}</span><span>${entry.date}</span></div>
+          <ul class="changelog-list">
+            ${entry.changes.map((line) => `<li>${line}</li>`).join('')}
+          </ul>`;
+      };
+      modalTitle.textContent = 'Changelog';
+      modalBody.innerHTML = `
+        <div class="field">
+          <label for="chgVersion">Version</label>
+          <select id="chgVersion">
+            ${CHANGELOG.map((c) => `<option value="${c.version}" ${c.version === selVer ? 'selected' : ''}>${c.version} — ${c.date}</option>`).join('')}
+          </select>
+        </div>
+        <div id="chgContent">${renderItems(selVer)}</div>`;
+      modalFoot.innerHTML = `<button class="btn btn-primary" id="btnCloseChangelog">Close</button>`;
+      bind('chgVersion', 'change', (e) => {
+        selVer = e.target.value;
+        const box = document.getElementById('chgContent');
+        if (box) box.innerHTML = renderItems(selVer);
+      });
+      bind('btnCloseChangelog', 'click', () => {
+        if (markSeenOnClose) {
+          try { localStorage.setItem(STORAGE_KEY_CHANGELOG, CURRENT_VERSION); } catch (_e) {}
+        }
+        modalBg.classList.remove('open');
+      });
+      modalBg.classList.add('open');
+    }
+
     function openStudioSettingsModal() {
       let pendingHideGizmos = !!S.hideGizmosWhileRender;
       let pendingUiStyle = S.uiStyle;
+      let pendingUiPlacement = S.uiPlacement;
       let pendingAllowPbr = !!S.allowPbr;
       let pendingThemeColor = S.themeColor;
       let pendingLang = S.lang;
@@ -4566,7 +5255,7 @@
         <label class="m3-switch-row" for="setHideGizmos">
           <div class="m3-switch-label">
             <strong>Remove gizmos &amp; grids while rendering</strong>
-            <span>Hides grid, transform gizmos, and bounding box during image and video renders</span>
+            <span>Hides grid, transform gizmos, light/camera helpers, and bounding box during renders</span>
           </div>
           <span class="m3-switch">
             <input type="checkbox" id="setHideGizmos" ${pendingHideGizmos ? 'checked' : ''} />
@@ -4585,11 +5274,19 @@
           </span>
         </label>
 
-        <div class="field">
-          <label for="setUiStyle">UI Style</label>
-          <select id="setUiStyle">
-            ${UI_STYLES.map((st) => `<option value="${st}" ${st === pendingUiStyle ? 'selected' : ''}>${st}</option>`).join('')}
-          </select>
+        <div class="grid-2">
+          <div class="field">
+            <label for="setUiStyle">UI Style</label>
+            <select id="setUiStyle">
+              ${UI_STYLES.map((st) => `<option value="${st}" ${st === pendingUiStyle ? 'selected' : ''}>${st}</option>`).join('')}
+            </select>
+          </div>
+          <div class="field">
+            <label for="setUiPlacement">UI Placement</label>
+            <select id="setUiPlacement">
+              ${UI_PLACEMENTS.map((pl) => `<option value="${pl}" ${pl === pendingUiPlacement ? 'selected' : ''}>${pl}</option>`).join('')}
+            </select>
+          </div>
         </div>
 
         <div class="field">
@@ -4609,10 +5306,14 @@
         <div class="field">
           <label for="setLangFilter">Language (${LANGUAGES_256.length} languages)</label>
           <input type="text" id="setLangFilter" aria-label="Filter languages" />
-          <select id="setLangSelect" size="6" style="height:142px;padding:4px;" class="scroll-m3">
+          <select id="setLangSelect" size="6" style="height:132px;padding:4px;" class="scroll-m3">
             ${buildLangOptions('')}
           </select>
-        </div>`;
+        </div>
+
+        <button type="button" class="btn btn-tonal" id="btnOpenChangelogFromSet">
+          <span class="m3-icon" style="font-size:17px">history</span>View Changelog (${CURRENT_VERSION})
+        </button>`;
 
       modalFoot.innerHTML = `
         <button class="btn btn-tonal" id="btnCancelStudioSet">Cancel</button>
@@ -4623,6 +5324,11 @@
       bind('setUiStyle', 'change', (e) => {
         pendingUiStyle = e.target.value;
         document.documentElement.setAttribute('data-uistyle', pendingUiStyle);
+      });
+      bind('setUiPlacement', 'change', (e) => {
+        pendingUiPlacement = e.target.value;
+        document.documentElement.setAttribute('data-uiplacement', pendingUiPlacement);
+        if (window.__uiAutoFix) window.__uiAutoFix.run();
       });
       document.querySelectorAll('#setThemeGrid [data-tcol]').forEach((btn) => {
         btn.onclick = () => {
@@ -4638,6 +5344,7 @@
       bind('setLangSelect', 'change', (e) => {
         if (e.target.value) pendingLang = e.target.value;
       });
+      bind('btnOpenChangelogFromSet', 'click', () => openChangelogModal(false));
       bind('btnCancelStudioSet', 'click', () => {
         applyStudioPreferences();
         modalBg.classList.remove('open');
@@ -4647,6 +5354,7 @@
         if (sel && sel.value) pendingLang = sel.value;
         S.hideGizmosWhileRender = pendingHideGizmos;
         S.uiStyle = pendingUiStyle;
+        S.uiPlacement = pendingUiPlacement;
         S.allowPbr = pendingAllowPbr;
         S.themeColor = pendingThemeColor;
         S.lang = pendingLang;
@@ -4903,15 +5611,50 @@
       bind('graphProp', 'change', (e) => { S.graphProp = e.target.value; drawGraphCanvas(); });
       const gcv = document.getElementById('graphCanvas');
       if (gcv) {
-        gcv.onclick = (e) => {
+        let gDragIdx = -1;
+        const gCoords = (e) => {
           const r = gcv.getBoundingClientRect();
-          const tN = clamp((e.clientX - r.left) / r.width, 0, 1);
-          const vN = clamp(1 - (e.clientY - r.top) / r.height, 0, 1);
-          S.graphKeys[S.graphProp].push({ t: tN, v: vN });
-          drawGraphCanvas();
-          applyAnimationAt(tN * S.animDuration);
-          requestRender();
+          return {
+            tN: clamp((e.clientX - r.left) / r.width, 0, 1),
+            vN: clamp(1 - (e.clientY - r.top) / r.height, 0, 1),
+          };
         };
+        gcv.addEventListener('pointerdown', (e) => {
+          const { tN, vN } = gCoords(e);
+          const list = S.graphKeys[S.graphProp];
+          let hit = -1, best = 0.085;
+          list.forEach((k, i) => {
+            const d = Math.hypot(k.t - tN, k.v - vN);
+            if (d < best) { best = d; hit = i; }
+          });
+          if (hit >= 0) {
+            gDragIdx = hit;
+          } else {
+            list.push({ t: tN, v: vN });
+            gDragIdx = list.length - 1;
+          }
+          gcv.setPointerCapture?.(e.pointerId);
+          drawGraphCanvas(); applyAnimationAt(tN * S.animDuration); requestRender();
+        });
+        gcv.addEventListener('pointermove', (e) => {
+          if (gDragIdx < 0) return;
+          const { tN, vN } = gCoords(e);
+          const list = S.graphKeys[S.graphProp];
+          if (list[gDragIdx]) {
+            list[gDragIdx].t = tN;
+            list[gDragIdx].v = vN;
+            drawGraphCanvas(); applyAnimationAt(tN * S.animDuration); requestRender();
+          }
+        });
+        const gEnd = () => { gDragIdx = -1; };
+        gcv.addEventListener('pointerup', gEnd);
+        gcv.addEventListener('pointercancel', gEnd);
+        gcv.addEventListener('dblclick', (e) => {
+          const { tN, vN } = gCoords(e);
+          const list = S.graphKeys[S.graphProp];
+          const hit = list.findIndex((k) => Math.hypot(k.t - tN, k.v - vN) < 0.09);
+          if (hit >= 0) { list.splice(hit, 1); drawGraphCanvas(); requestRender(); }
+        });
       }
 
       /* Right-Click Context Menu */
@@ -4928,7 +5671,10 @@
       ctxMenu.querySelectorAll('[data-ctx]').forEach((b) => b.onclick = () => {
         const a = b.dataset.ctx;
         ctxMenu.classList.remove('open');
-        if (a.startsWith('add-')) addPrimitive(a.replace('add-', ''));
+        if (a === 'add-pointlight') addPointLightObject();
+        else if (a === 'add-hemilight') addHemiLightObject();
+        else if (a === 'add-camera') addCameraObject();
+        else if (a.startsWith('add-')) addPrimitive(a.replace('add-', ''));
         if (a === 'duplicate') duplicateSelected();
         if (a === 'subdivide') applyModelingOp('catmull');
         if (a === 'tri2quad') applyModelingOp('tri2quad');
@@ -5032,6 +5778,11 @@
       renderFramesStrip();
       drawGraphCanvas();
       requestRender();
+      try {
+        if (localStorage.getItem(STORAGE_KEY_CHANGELOG) !== CURRENT_VERSION) {
+          openChangelogModal(true);
+        }
+      } catch (_e) {}
     }
   </script>
 
@@ -5099,15 +5850,26 @@
         safeSetStyle(shell, 'height', h + 'px');
         safeSetStyle(shell, 'width', w + 'px');
 
-        // Keep desktop inspector width sensible on narrow windows without breaking PC mode
+        // Keep desktop inspector width sensible without overriding custom UI placements
         if (shell.classList.contains('zen-mode')) {
           safeSetStyle(shell, 'gridTemplateColumns', '');
         } else if (ui === 'desktop' && !shell.classList.contains('inspector-closed')) {
+          const plc = document.documentElement.getAttribute('data-uiplacement') || 'CF3';
           const idealW = w < 900 ? Math.max(250, Math.min(348, Math.round(w * 0.44))) : 348;
-          const cols = `74px minmax(0, 1fr) ${idealW}px`;
+          let cols = `74px minmax(0, 1fr) ${idealW}px`;
+          if (plc === 'Blender') cols = `minmax(0, 1fr) 74px ${idealW}px`;
+          else if (plc === 'Autodesk Maya' || plc === 'GDevelop') cols = `74px ${idealW}px minmax(0, 1fr)`;
+          else if (plc === '3ds Max') cols = `minmax(0, 1fr) ${idealW}px 74px`;
+          else if (plc === 'Seamless 3D') cols = `${idealW}px minmax(0, 1fr) 74px`;
           safeSetStyle(shell, 'gridTemplateColumns', cols);
         } else if (ui === 'desktop' && shell.classList.contains('inspector-closed')) {
-          safeSetStyle(shell, 'gridTemplateColumns', '74px minmax(0, 1fr) 0px');
+          const plc = document.documentElement.getAttribute('data-uiplacement') || 'CF3';
+          let cols = '74px minmax(0, 1fr) 0px';
+          if (plc === 'Blender') cols = 'minmax(0, 1fr) 74px 0px';
+          else if (plc === 'Autodesk Maya' || plc === 'GDevelop') cols = '74px 0px minmax(0, 1fr)';
+          else if (plc === '3ds Max') cols = 'minmax(0, 1fr) 0px 74px';
+          else if (plc === 'Seamless 3D') cols = '0px minmax(0, 1fr) 74px';
+          safeSetStyle(shell, 'gridTemplateColumns', cols);
         } else if (ui === 'mobile') {
           safeSetStyle(shell, 'gridTemplateColumns', 'minmax(0, 1fr)');
         }
