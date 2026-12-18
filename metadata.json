@@ -1,0 +1,6 @@
+{
+  "name": "CrimsonForge 3D",
+  "description": "A Material 3 3D modeling, shading, lighting, animation, and rendering studio with desktop and mobile UI modes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
