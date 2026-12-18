@@ -543,6 +543,75 @@
       flex-direction: column; gap: 10px; background: var(--md-surface-dim);
       padding: 20px; text-align: center; z-index: 5;
     }
+
+    /* Material 3 Toggle Switch */
+    .m3-switch-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 10px 12px; border-radius: var(--radius-md);
+      background: var(--md-surface-c1); border: 1px solid var(--md-outline-strong);
+      cursor: pointer; user-select: none;
+    }
+    .m3-switch-label { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .m3-switch-label strong { font-size: 13px; color: var(--md-on-surface); }
+    .m3-switch-label span { font-size: 11px; color: var(--md-on-surface-var); }
+    .m3-switch {
+      position: relative; width: 48px; height: 28px; flex-shrink: 0;
+    }
+    .m3-switch input { opacity: 0; width: 0; height: 0; position: absolute; }
+    .m3-switch-track {
+      position: absolute; inset: 0; border-radius: 999px;
+      background: var(--md-surface-c4); border: 2px solid var(--md-outline-strong);
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+    .m3-switch-thumb {
+      position: absolute; top: 5px; left: 5px; width: 14px; height: 14px;
+      border-radius: 50%; background: var(--md-on-surface-var);
+      transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), background 0.16s ease, width 0.16s ease, height 0.16s ease, top 0.16s ease, left 0.16s ease;
+    }
+    .m3-switch input:checked + .m3-switch-track {
+      background: var(--md-primary); border-color: var(--md-primary);
+    }
+    .m3-switch input:checked + .m3-switch-track .m3-switch-thumb {
+      width: 20px; height: 20px; top: 2px; left: 2px;
+      transform: translateX(20px); background: var(--md-on-primary);
+    }
+
+    /* Hierarchy Tree */
+    .hier-group {
+      border: 1px solid var(--md-outline); border-radius: 10px;
+      background: var(--md-surface-c1); overflow: hidden;
+    }
+    .hier-group > summary {
+      list-style: none; padding: 7px 10px; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 12px; font-weight: 600; color: var(--md-on-surface);
+      background: var(--md-surface-c2);
+    }
+    .hier-group > summary::-webkit-details-marker { display: none; }
+    .hier-group[open] > summary { border-bottom: 1px solid var(--md-outline); }
+    .hier-list { padding: 6px; display: flex; flex-direction: column; gap: 4px; }
+    .hier-node {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 5px 7px; border-radius: 8px; border: 1px solid transparent;
+      font-size: 11.5px; cursor: pointer; min-width: 0;
+    }
+    .hier-node:hover { background: var(--md-surface-c3); }
+    .hier-node.selected {
+      background: var(--md-primary-container); color: var(--md-on-primary-container);
+      border-color: rgba(211, 47, 47, 0.45);
+    }
+    .hier-node-left {
+      display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1;
+    }
+    .hier-node-left > span.truncate {
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .hier-indent { margin-left: 14px; border-left: 1px solid var(--md-outline); padding-left: 6px; display: flex; flex-direction: column; gap: 3px; }
+    .hier-thumb {
+      width: 22px; height: 22px; border-radius: 5px; object-fit: cover;
+      border: 1px solid var(--md-outline-strong); flex-shrink: 0; background: #181415;
+    }
+    .hier-meta { font-size: 10px; color: var(--md-on-surface-var); white-space: nowrap; flex-shrink: 0; }
   </style>
 </head>
 <body>
@@ -580,6 +649,9 @@
         <button class="btn btn-icon" id="btnShadeSwitch" title="Shading Switch">
           <span class="m3-icon fill">gradient</span>
         </button>
+        <button class="btn btn-icon" id="btnGlowTop" title="Glow / Bloom Switch">
+          <span class="m3-icon fill">flare</span>
+        </button>
       </div>
 
       <div class="top-group">
@@ -611,8 +683,14 @@
         <button class="rail-btn active" data-tab="scene">
           <span class="m3-icon">view_in_ar</span><span data-i18n="tabScene">Scene</span>
         </button>
+        <button class="rail-btn" data-tab="hierarchy">
+          <span class="m3-icon">account_tree</span><span data-i18n="tabHierarchy">Hierarchy</span>
+        </button>
         <button class="rail-btn" data-tab="model">
           <span class="m3-icon">architecture</span><span data-i18n="tabModel">Model</span>
+        </button>
+        <button class="rail-btn" data-tab="smoothing">
+          <span class="m3-icon">blur_on</span><span data-i18n="tabSmoothing">Smooth</span>
         </button>
         <button class="rail-btn" data-tab="material">
           <span class="m3-icon">palette</span><span data-i18n="tabMaterial">Mat/BSDF</span>
@@ -663,6 +741,8 @@
           <span id="metaObj">None</span>
           <span>·</span>
           <span id="metaVerts">0 verts</span>
+          <span>·</span>
+          <span id="metaFaces">0 faces</span>
           <span class="desktop-only">·</span>
           <span class="desktop-only" id="metaEngine">WebGL2</span>
         </div>
@@ -722,7 +802,9 @@
         </button>
         <div class="inspector-tabs scroll-m3" id="inspectorTabs" role="tablist" aria-label="Inspector Tabs">
           <button class="itab active" data-tab="scene" role="tab"><span class="m3-icon">view_in_ar</span><span data-i18n="tabScene">Scene</span></button>
+          <button class="itab" data-tab="hierarchy" role="tab"><span class="m3-icon">account_tree</span><span data-i18n="tabHierarchy">Hierarchy</span></button>
           <button class="itab" data-tab="model" role="tab"><span class="m3-icon">architecture</span><span data-i18n="tabModel">Model</span></button>
+          <button class="itab" data-tab="smoothing" role="tab"><span class="m3-icon">blur_on</span><span data-i18n="tabSmoothing">Smooth</span></button>
           <button class="itab" data-tab="material" role="tab"><span class="m3-icon">palette</span><span data-i18n="tabMaterial">Mat/BSDF</span></button>
           <button class="itab" data-tab="lighting" role="tab"><span class="m3-icon">wb_sunny</span><span data-i18n="tabLighting">Lighting</span></button>
           <button class="itab" data-tab="textures" role="tab"><span class="m3-icon">texture</span><span data-i18n="tabTextures">UV/Tex</span></button>
@@ -838,17 +920,23 @@
     import { FBXLoader } from 'https://esm.sh/three@0.170.0/examples/jsm/loaders/FBXLoader.js';
     import { GLTFLoader } from 'https://esm.sh/three@0.170.0/examples/jsm/loaders/GLTFLoader.js';
     import { ColladaLoader } from 'https://esm.sh/three@0.170.0/examples/jsm/loaders/ColladaLoader.js';
+    import { EffectComposer } from 'https://esm.sh/three@0.170.0/examples/jsm/postprocessing/EffectComposer.js';
+    import { RenderPass } from 'https://esm.sh/three@0.170.0/examples/jsm/postprocessing/RenderPass.js';
+    import { UnrealBloomPass } from 'https://esm.sh/three@0.170.0/examples/jsm/postprocessing/UnrealBloomPass.js';
+    import { OutputPass } from 'https://esm.sh/three@0.170.0/examples/jsm/postprocessing/OutputPass.js';
 
     /* ---------- i18n (English / Portuguese) ---------- */
     const I18N = {
       en: {
         import: 'Import', flat: 'Flat', shading: 'Shading', rendered: 'Rendered',
         desktop: 'PC', mobile: 'Mobile', render: 'Render',
-        tabScene: 'Scene', tabModel: 'Model', tabMaterial: 'Mat/BSDF', tabLighting: 'Lighting',
+        tabScene: 'Scene', tabHierarchy: 'Hierarchy', tabModel: 'Model', tabSmoothing: 'Smooth',
+        tabMaterial: 'Mat/BSDF', tabLighting: 'Lighting',
         tabTextures: 'UV/Tex', tabEffects: 'FX/Sim', tabCamera: 'Camera', tabSettings: 'Settings',
         addFrame: 'Add Frame', addKey: 'Keyframe', weightAnim: 'Weight Anim',
         frameAnim: 'Frame-Based Animation (Shaded + CACAO)', graphAnim: 'Graph Curve',
-        titleScene: 'Scene & Properties', titleModel: 'Modeling & Modifiers',
+        titleScene: 'Scene & Properties', titleHierarchy: 'Hierarchy', titleModel: 'Modeling & Modifiers',
+        titleSmoothing: 'Smooth Shading',
         titleMaterial: 'Material, Shaders & BSDF', titleLighting: 'Lighting & Environment',
         titleTextures: 'UV, Textures & Paint', titleEffects: 'Effects, Particles & Sims',
         titleCamera: 'Camera & Text', titleSettings: 'Rendering & Quality',
@@ -856,11 +944,13 @@
       pt: {
         import: 'Importar', flat: 'Plano', shading: 'Sombreado', rendered: 'Renderizado',
         desktop: 'PC', mobile: 'Móvel', render: 'Renderizar',
-        tabScene: 'Cena', tabModel: 'Modelo', tabMaterial: 'Mat/BSDF', tabLighting: 'Iluminação',
+        tabScene: 'Cena', tabHierarchy: 'Hierarquia', tabModel: 'Modelo', tabSmoothing: 'Suavizar',
+        tabMaterial: 'Mat/BSDF', tabLighting: 'Iluminação',
         tabTextures: 'UV/Tex', tabEffects: 'FX/Sim', tabCamera: 'Câmera', tabSettings: 'Ajustes',
         addFrame: 'Novo Quadro', addKey: 'Quadro-chave', weightAnim: 'Anim Peso',
         frameAnim: 'Animação por Quadros (Sombreado + CACAO)', graphAnim: 'Curva Gráfica',
-        titleScene: 'Cena e Propriedades', titleModel: 'Modelagem e Modificadores',
+        titleScene: 'Cena e Propriedades', titleHierarchy: 'Hierarquia', titleModel: 'Modelagem e Modificadores',
+        titleSmoothing: 'Sombreamento Suave',
         titleMaterial: 'Material, Shaders e BSDF', titleLighting: 'Iluminação e Ambiente',
         titleTextures: 'UV, Texturas e Pintura', titleEffects: 'Efeitos, Partículas e Sims',
         titleCamera: 'Câmera e Texto', titleSettings: 'Renderização e Qualidade',
@@ -959,6 +1049,16 @@
       ssr: false,
       bidimMode: false,
       texelScale: 1.0,
+      /* Glow / Bloom */
+      glowEnabled: false,
+      glowStrength: 0.7,
+      glowRadius: 0.45,
+      glowThreshold: 0.45,
+      glowColor: '#ff453a',
+      /* Smooth Shading */
+      smoothShading: true,
+      /* Hierarchy Folders */
+      folders: [{ id: 'fld_models', name: 'Models', open: true, visible: true }],
       /* Mine-imator Render Settings */
       miSubsurface: 0.2,
       miGlow: 0.25,
@@ -1171,7 +1271,8 @@
     /* ---------- Three.js Engine Setup ---------- */
     const mount = document.getElementById('gl-canvas-mount');
     const fallbackEl = document.getElementById('webglFallback');
-    let renderer, scene, camera, orbit, xform, envTex, skyMesh, skyMat;
+    let renderer, scene, camera, orbit, xform, envTex, skyMesh, skyMat, composer, bloomPass;
+    let folderCounter = 2;
     let keyLight, fillLight, hemiLight, pointLight, spotLight, floorGrid, floorPlane, bboxHelper;
     let activeSimMeshes = { liquid: null, cloth: null, clothOrig: null, liquidOrig: null };
     let particleSys = null, fireSys = null, smokeSys = null;
@@ -1437,11 +1538,40 @@
       makeProceduralTextures();
       selectObject(null);
       buildParticleSystems();
+
+      /* Real Bloom / Glow Post-Processing Pipeline (GPU hardware) */
+      if (!hwInfo.isSoftware) {
+        try {
+          composer = new EffectComposer(renderer);
+          composer.addPass(new RenderPass(scene, camera));
+          bloomPass = new UnrealBloomPass(
+            new THREE.Vector2(Math.max(1, mount.clientWidth), Math.max(1, mount.clientHeight)),
+            S.glowStrength, S.glowRadius, S.glowThreshold
+          );
+          composer.addPass(bloomPass);
+          composer.addPass(new OutputPass());
+        } catch (err) {
+          composer = null; bloomPass = null;
+        }
+      }
+
       resizeViewport();
       window.addEventListener('resize', resizeViewport);
       document.getElementById('metaEngine').textContent = hwInfo.isSoftware ? 'WebGL (SW)' : 'WebGL2';
       applyLightingAndEnv();
       return true;
+    }
+
+    function renderSceneFrame() {
+      if (!renderer) return;
+      if (S.glowEnabled && composer && bloomPass && !hwInfo.isSoftware) {
+        bloomPass.strength = S.glowStrength;
+        bloomPass.radius = S.glowRadius;
+        bloomPass.threshold = S.glowThreshold;
+        composer.render();
+      } else {
+        renderer.render(scene, camera);
+      }
     }
 
     function resizeViewport() {
@@ -1451,6 +1581,8 @@
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h, false);
+      if (composer) composer.setSize(w, h);
+      if (bloomPass) bloomPass.resolution.set(w, h);
       requestRender();
     }
 
@@ -1476,7 +1608,7 @@
         renderDirty = false;
         if (orbit) orbit.update();
         applyPostGradeCss();
-        renderer.render(scene, camera);
+        renderSceneFrame();
         const done = () => {
           renderBusy = false;
           if (renderDirty) requestRender();
@@ -1527,6 +1659,8 @@
       const entry = {
         id, name, type, obj: obj3d, visible: true, anchored: false, canCollide: true,
         castShadow: true, transparency: 0, reflectance: 0.2, materialName: 'CrimsonPBR',
+        folderId: S.folders[0]?.id || null,
+        smoothShading: S.smoothShading,
       };
       S.objects.push(entry);
       if (!skipUndo) pushUndo('Add ' + name);
@@ -1596,6 +1730,20 @@
     function getSelectedEntry() {
       return S.objects.find((o) => o.id === S.selectedId) || null;
     }
+    function countObjectGeometry(obj3d) {
+      let verts = 0, faces = 0;
+      if (!obj3d) return { verts, faces };
+      obj3d.traverse((c) => {
+        if (!c.isMesh || c.userData?.isOutline) return;
+        const g = c.geometry;
+        if (!g?.attributes?.position) return;
+        verts += g.attributes.position.count;
+        if (g.index) faces += Math.floor(g.index.count / 3);
+        else faces += Math.floor(g.attributes.position.count / 3);
+      });
+      return { verts, faces };
+    }
+
     function selectObject(id) {
       S.selectedId = id;
       const entry = getSelectedEntry();
@@ -1611,18 +1759,59 @@
           bboxHelper = new THREE.BoxHelper(entry.obj, 0xff453a);
           scene.add(bboxHelper);
         }
-        let verts = 0;
-        entry.obj.traverse((c) => {
-          if (c.isMesh && c.geometry?.attributes?.position) verts += c.geometry.attributes.position.count;
-        });
+        const { verts, faces } = countObjectGeometry(entry.obj);
         document.getElementById('metaObj').textContent = entry.name;
         document.getElementById('metaVerts').textContent = `${verts.toLocaleString()} verts`;
+        const mf = document.getElementById('metaFaces');
+        if (mf) mf.textContent = `${faces.toLocaleString()} faces`;
       } else {
         xform.detach();
         document.getElementById('metaObj').textContent = 'None';
         document.getElementById('metaVerts').textContent = '0 verts';
+        const mf = document.getElementById('metaFaces');
+        if (mf) mf.textContent = '0 faces';
       }
       requestRender();
+    }
+
+    /* Smooth Shading ON/OFF helper: computes smooth averaged normals across coincident vertices */
+    function applySmoothShadingToEntry(entry, isSmooth) {
+      if (!entry?.obj) return;
+      entry.smoothShading = !!isSmooth;
+      entry.obj.traverse((c) => {
+        if (!c.isMesh || c.userData?.isOutline || !c.geometry) return;
+        const g = c.geometry;
+        const p = g.attributes.position;
+        if (isSmooth && p) {
+          if (!g.index) {
+            /* Compute averaged smooth normals across coincident vertices without destroying UVs */
+            g.computeVertexNormals();
+            const n = g.attributes.normal;
+            const acc = new Map();
+            for (let i = 0; i < p.count; i++) {
+              const key = `${Math.round(p.getX(i) * 1000)}_${Math.round(p.getY(i) * 1000)}_${Math.round(p.getZ(i) * 1000)}`;
+              let sum = acc.get(key);
+              if (!sum) { sum = [0, 0, 0]; acc.set(key, sum); }
+              sum[0] += n.getX(i); sum[1] += n.getY(i); sum[2] += n.getZ(i);
+            }
+            for (let i = 0; i < p.count; i++) {
+              const key = `${Math.round(p.getX(i) * 1000)}_${Math.round(p.getY(i) * 1000)}_${Math.round(p.getZ(i) * 1000)}`;
+              const sum = acc.get(key);
+              const l = Math.hypot(sum[0], sum[1], sum[2]) || 1;
+              n.setXYZ(i, sum[0] / l, sum[1] / l, sum[2] / l);
+            }
+            n.needsUpdate = true;
+          } else {
+            g.computeVertexNormals();
+          }
+        }
+        if (c.material && 'flatShading' in c.material) {
+          c.material.flatShading = !isSmooth;
+          c.material.needsUpdate = true;
+        }
+      });
+      if (entry.id === S.selectedId) applyMaterialSystem();
+      else requestRender();
     }
 
     /* Undo / Redo for Transforms */
@@ -1752,7 +1941,10 @@
       const sat = clamp(S.gradeSaturation + S.hslSat * 0.01, 0, 2.5);
       const con = clamp(S.gradeContrast, 0.4, 2.2);
       const hue = Math.round(S.hslHue);
-      const filterStr = `brightness(${br.toFixed(2)}) contrast(${con.toFixed(2)}) saturate(${sat.toFixed(2)}) hue-rotate(${hue}deg)${lut}`;
+      const glowBoost = (S.glowEnabled && hwInfo.isSoftware)
+        ? ` drop-shadow(0 0 ${Math.round(8 + S.glowStrength * 14)}px ${S.glowColor})`
+        : '';
+      const filterStr = `brightness(${br.toFixed(2)}) contrast(${con.toFixed(2)}) saturate(${sat.toFixed(2)}) hue-rotate(${hue}deg)${lut}${glowBoost}`;
       renderer.domElement.style.filter = filterStr;
     }
 
@@ -1879,10 +2071,12 @@
     function applyMaterialSystem() {
       const entry = getSelectedEntry();
       if (!entry) return;
-      const flat = S.renderMode === 'flat' || !S.shadingOn;
+      const flat = S.renderMode === 'flat' || !S.shadingOn || entry.smoothShading === false;
       const pmode = S.previewMode;
       const useTex = pmode === 'full' || pmode === 'textures' || S.renderMode === 'rendered';
       const customMode = S.customShaderActive ? 'custom' : S.shadingModel;
+      const glowEmColor = S.glowEnabled ? S.glowColor : S.bsdf.emission;
+      const glowEmInt = S.glowEnabled ? Math.max(S.bsdf.emissionStrength, S.glowStrength * 0.95) : (S.bsdf.emissionStrength + S.miGlow * 0.25);
 
       /* Clean old outlines */
       entry.obj.traverse((c) => {
@@ -1925,8 +2119,8 @@
             normalScale: new THREE.Vector2(S.normalIntensity, S.normalIntensity),
             bumpMap: S.bumpMethod !== 'none' ? texCache.bump : null,
             bumpScale: S.bumpScale * S.normalIntensity,
-            emissive: new THREE.Color(S.bsdf.emission),
-            emissiveIntensity: S.bsdf.emissionStrength + S.miGlow * 0.15,
+            emissive: new THREE.Color(glowEmColor),
+            emissiveIntensity: glowEmInt,
             transparent: S.bsdf.alpha < 0.99 || S.bsdf.transparency > 0.01,
             opacity: clamp(S.bsdf.alpha * (1 - S.bsdf.transparency), 0.05, 1),
           });
@@ -1955,8 +2149,8 @@
             bumpScale: S.bumpScale * (S.bumpMethod === 'parallax_occlusion' ? 1.6 : S.bumpMethod === 'relief' ? 2.0 : 1.0),
             roughnessMap: S.paintDirty ? null : (S.roughnessIntensity !== 1 ? texCache.roughness : null),
             envMapIntensity: S.bsdf.reflection * (S.ssr ? 1.45 : 1.0),
-            emissive: new THREE.Color(isHeroCore ? '#ff2b2b' : S.bsdf.emission),
-            emissiveIntensity: (isHeroCore ? 0.45 : S.bsdf.emissionStrength) + S.miGlow * 0.25,
+            emissive: new THREE.Color(isHeroCore ? '#ff2b2b' : glowEmColor),
+            emissiveIntensity: (isHeroCore ? 0.45 : glowEmInt),
             transparent: S.bsdf.alpha < 0.99 || S.bsdf.transparency > 0.01 || S.miAlphaHash,
             opacity: clamp(S.bsdf.alpha * (1 - S.bsdf.transparency), 0.05, 1),
             alphaTest: S.miAlphaHash ? 0.35 : 0,
@@ -2658,7 +2852,7 @@
 
         orbit.update();
         applyPostGradeCss();
-        renderer.render(scene, camera);
+        renderSceneFrame();
 
         if (hwInfo.isSoftware) afterDraw(tick);
         else frameId = requestAnimationFrame(tick);
@@ -2673,7 +2867,8 @@
       const prevAsp = camera.aspect;
       camera.aspect = 1; camera.updateProjectionMatrix();
       renderer.setSize(w, h, false);
-      renderer.render(scene, camera);
+      if (composer) composer.setSize(w, h);
+      renderSceneFrame();
 
       const outC = document.createElement('canvas'); outC.width = w; outC.height = h;
       const octx = outC.getContext('2d');
@@ -2810,7 +3005,9 @@
       const entry = getSelectedEntry();
       const tabTitles = {
         scene: ['view_in_ar', t('titleScene')],
+        hierarchy: ['account_tree', t('titleHierarchy')],
         model: ['architecture', t('titleModel')],
+        smoothing: ['blur_on', t('titleSmoothing')],
         material: ['palette', t('titleMaterial')],
         lighting: ['wb_sunny', t('titleLighting')],
         textures: ['texture', t('titleTextures')],
@@ -2932,6 +3129,214 @@
           bind('propRefl', 'input', (e) => { S.bsdf.reflection = Number(e.target.value); applyMaterialSystem(); });
           wireColorPicker();
         }
+      }
+
+      if (S.tab === 'hierarchy') {
+        const renderObjNode = (o) => {
+          const stats = countObjectGeometry(o.obj);
+          return `
+            <div class="hier-node ${o.id === S.selectedId ? 'selected' : ''}" data-hsel="${o.id}">
+              <div class="hier-node-left">
+                <span class="m3-icon" style="font-size:16px">deployed_code</span>
+                <span class="truncate">${o.name}</span>
+              </div>
+              <span class="hier-meta mono">${stats.faces}f</span>
+              <select data-hmove="${o.id}" title="Move to folder" style="width:74px;height:22px;font-size:10px;padding:0 3px;">
+                <option value="" ${!o.folderId ? 'selected' : ''}>Root</option>
+                ${S.folders.map((f) => `<option value="${f.id}" ${o.folderId === f.id ? 'selected' : ''}>${f.name}</option>`).join('')}
+              </select>
+              <button class="btn btn-icon" style="width:24px;height:24px" data-hvis="${o.id}" title="Visibility">
+                <span class="m3-icon" style="font-size:15px">${o.visible ? 'visibility' : 'visibility_off'}</span>
+              </button>
+              <button class="btn btn-icon" style="width:24px;height:24px" data-hdel="${o.id}" title="Delete">
+                <span class="m3-icon" style="font-size:15px">delete</span>
+              </button>
+            </div>`;
+        };
+        const rootObjs = S.objects.filter((o) => !o.folderId || !S.folders.some((f) => f.id === o.folderId));
+        bodyEl.innerHTML = `
+          <div class="row">
+            <span class="lbl">Scene Hierarchy</span>
+            <button class="btn btn-primary small-btn" id="btnNewFolder"><span class="m3-icon" style="font-size:15px">create_new_folder</span>New Folder</button>
+          </div>
+          <details class="hier-group" open>
+            <summary><span style="display:flex;align-items:center;gap:6px;"><span class="m3-icon" style="font-size:17px">folder</span>Folders &amp; Objects (${S.objects.length})</span><span class="m3-icon" style="font-size:16px">expand_more</span></summary>
+            <div class="hier-list">
+              ${S.folders.map((f) => {
+                const kids = S.objects.filter((o) => o.folderId === f.id);
+                return `
+                  <details ${f.open ? 'open' : ''} data-fdet="${f.id}">
+                    <summary class="hier-node" style="list-style:none;background:var(--md-surface-c2);border:1px solid var(--md-outline);">
+                      <div class="hier-node-left">
+                        <span class="m3-icon fill" style="font-size:16px;color:var(--md-secondary)">folder</span>
+                        <span class="truncate"><strong>${f.name}</strong></span>
+                      </div>
+                      <span class="hier-meta mono">${kids.length}</span>
+                      <button class="btn btn-icon" style="width:24px;height:24px" data-fvis="${f.id}" title="Folder visibility">
+                        <span class="m3-icon" style="font-size:15px">${f.visible ? 'visibility' : 'visibility_off'}</span>
+                      </button>
+                      <button class="btn btn-icon" style="width:24px;height:24px" data-fdel="${f.id}" title="Delete folder">
+                        <span class="m3-icon" style="font-size:15px">delete</span>
+                      </button>
+                    </summary>
+                    <div class="hier-indent">
+                      ${kids.length ? kids.map(renderObjNode).join('') : `<div style="font-size:10.5px;color:var(--md-on-surface-var);padding:4px 6px;">Empty folder</div>`}
+                    </div>
+                  </details>`;
+              }).join('')}
+              ${rootObjs.length ? `<div class="lbl" style="padding:3px 4px 0;">Root Objects</div>${rootObjs.map(renderObjNode).join('')}` : ''}
+              ${(!S.objects.length && !S.folders.length) ? `<div style="font-size:11px;color:var(--md-on-surface-var);padding:6px;">No folders or objects yet.</div>` : ''}
+            </div>
+          </details>
+          <details class="hier-group" open>
+            <summary><span style="display:flex;align-items:center;gap:6px;"><span class="m3-icon" style="font-size:17px">texture</span>Textures (${S.importedTextures.length})</span><span class="m3-icon" style="font-size:16px">expand_more</span></summary>
+            <div class="hier-list">
+              ${S.importedTextures.map((it, idx) => {
+                let thumb = '';
+                try { thumb = it.canvas ? it.canvas.toDataURL('image/png') : ''; } catch (e) {}
+                return `
+                  <div class="hier-node" data-htex="${idx}">
+                    <div class="hier-node-left">
+                      ${thumb ? `<img class="hier-thumb" src="${thumb}" alt="${it.name}" />` : `<span class="m3-icon" style="font-size:16px">image</span>`}
+                      <span class="truncate">${it.name}</span>
+                    </div>
+                    <span class="hier-meta mono">${it.canvas ? `${it.canvas.width}×${it.canvas.height}` : ''}</span>
+                  </div>`;
+              }).join('')}
+            </div>
+          </details>
+          <details class="hier-group" open>
+            <summary><span style="display:flex;align-items:center;gap:6px;"><span class="m3-icon" style="font-size:17px">auto_fix_high</span>Shaders (${SHADER_PRESETS.length + (S.customShaderActive ? 1 : 0)})</span><span class="m3-icon" style="font-size:16px">expand_more</span></summary>
+            <div class="hier-list">
+              <div class="hier-node selected" id="hActiveShd">
+                <div class="hier-node-left">
+                  <span class="m3-icon" style="font-size:16px">layers</span>
+                  <span class="truncate">Active: ${S.customShaderActive ? `Custom (${S.customShaderLang})` : S.shadingModel.toUpperCase()}</span>
+                </div>
+                <span class="hier-meta">Edit</span>
+              </div>
+              <div class="hier-indent" style="max-height:200px;overflow-y:auto;">
+                ${SHADER_PRESETS.map((p, i) => `
+                  <div class="hier-node" data-hpreset="${i}">
+                    <div class="hier-node-left">
+                      <span class="preset-swatch" style="width:12px;height:12px;background:${p.c}"></span>
+                      <span class="truncate">${p.n}</span>
+                    </div>
+                    <span class="hier-meta">${p.mode || 'pbr'}</span>
+                  </div>`).join('')}
+              </div>
+            </div>
+          </details>`;
+
+        bind('btnNewFolder', 'click', () => {
+          const id = 'fld_' + (folderCounter++);
+          S.folders.push({ id, name: `Folder ${folderCounter - 1}`, open: true, visible: true });
+          renderInspector();
+          toast('Created new folder');
+        });
+        document.querySelectorAll('[data-fdet]').forEach((d) => {
+          d.ontoggle = () => {
+            const f = S.folders.find((x) => x.id === d.dataset.fdet);
+            if (f) f.open = d.open;
+          };
+        });
+        document.querySelectorAll('[data-fvis]').forEach((b) => b.onclick = (e) => {
+          e.stopPropagation(); e.preventDefault();
+          const f = S.folders.find((x) => x.id === b.dataset.fvis);
+          if (!f) return;
+          f.visible = !f.visible;
+          S.objects.filter((o) => o.folderId === f.id).forEach((o) => { o.visible = f.visible; o.obj.visible = f.visible; });
+          requestRender(); renderInspector();
+        });
+        document.querySelectorAll('[data-fdel]').forEach((b) => b.onclick = (e) => {
+          e.stopPropagation(); e.preventDefault();
+          const id = b.dataset.fdel;
+          S.objects.forEach((o) => { if (o.folderId === id) o.folderId = null; });
+          S.folders = S.folders.filter((f) => f.id !== id);
+          renderInspector(); toast('Deleted folder (objects moved to Root)');
+        });
+        document.querySelectorAll('[data-hsel]').forEach((el) => el.onclick = (e) => {
+          if (e.target.closest('button') || e.target.closest('select')) return;
+          selectObject(el.dataset.hsel); renderInspector();
+        });
+        document.querySelectorAll('[data-hmove]').forEach((sel) => sel.onchange = () => {
+          const o = S.objects.find((x) => x.id === sel.dataset.hmove);
+          if (o) { o.folderId = sel.value || null; renderInspector(); toast(`Moved ${o.name}`); }
+        });
+        document.querySelectorAll('[data-hvis]').forEach((b) => b.onclick = () => {
+          const o = S.objects.find((x) => x.id === b.dataset.hvis);
+          if (o) { o.visible = !o.visible; o.obj.visible = o.visible; requestRender(); renderInspector(); }
+        });
+        document.querySelectorAll('[data-hdel]').forEach((b) => b.onclick = () => deleteObjectById(b.dataset.hdel));
+        document.querySelectorAll('[data-htex]').forEach((el) => el.onclick = () => {
+          const item = S.importedTextures[Number(el.dataset.htex)];
+          if (item?.canvas) openTextureViewer(item.canvas, item.name);
+        });
+        bind('hActiveShd', 'click', () => {
+          const btn = document.querySelector('.itab[data-tab="material"]');
+          if (btn) btn.click();
+        });
+        document.querySelectorAll('[data-hpreset]').forEach((el) => el.onclick = () => {
+          applyPreset(SHADER_PRESETS[Number(el.dataset.hpreset)]);
+        });
+      }
+
+      if (S.tab === 'smoothing') {
+        const isSmooth = entry ? (entry.smoothShading !== false) : S.smoothShading;
+        const stats = entry ? countObjectGeometry(entry.obj) : { verts: 0, faces: 0 };
+        bodyEl.innerHTML = `
+          <details class="sec" open>
+            <summary>Smooth Shading <span class="m3-icon">expand_more</span></summary>
+            <div class="sec-body">
+              <label class="m3-switch-row" for="smoothToggle">
+                <div class="m3-switch-label">
+                  <strong>Smooth Shading</strong>
+                  <span>${isSmooth ? 'ON · Averaged smooth vertex normals' : 'OFF · Flat faceted polygons'}</span>
+                </div>
+                <span class="m3-switch">
+                  <input type="checkbox" id="smoothToggle" ${isSmooth ? 'checked' : ''} />
+                  <span class="m3-switch-track"><span class="m3-switch-thumb"></span></span>
+                </span>
+              </label>
+              <div class="lbl mono">
+                <span>Target: ${entry ? entry.name : 'All new objects'}</span>
+                <span>${stats.verts.toLocaleString()} v · ${stats.faces.toLocaleString()} f</span>
+              </div>
+              <div class="grid-2">
+                <button class="btn btn-tonal small-btn" id="btnSmoothAllOn">Smooth All ON</button>
+                <button class="btn btn-tonal small-btn" id="btnSmoothAllOff">Smooth All OFF</button>
+              </div>
+            </div>
+          </details>
+          <details class="sec" open>
+            <summary>Refinement Helpers <span class="m3-icon">expand_more</span></summary>
+            <div class="sec-body">
+              <button class="btn btn-primary small-btn" id="btnSmCatmull">Catmull-Clark Smooth Subdivide</button>
+              <button class="btn btn-tonal small-btn" id="btnSmRecalc">Recalculate Vertex Normals</button>
+            </div>
+          </details>`;
+        bind('smoothToggle', 'change', (e) => {
+          const val = e.target.checked;
+          S.smoothShading = val;
+          if (entry) applySmoothShadingToEntry(entry, val);
+          toast(val ? 'Smooth Shading ON' : 'Smooth Shading OFF (Flat)');
+          renderInspector();
+        });
+        bind('btnSmoothAllOn', 'click', () => {
+          S.smoothShading = true;
+          S.objects.forEach((o) => applySmoothShadingToEntry(o, true));
+          toast('Smooth Shading ON for all objects'); renderInspector();
+        });
+        bind('btnSmoothAllOff', 'click', () => {
+          S.smoothShading = false;
+          S.objects.forEach((o) => applySmoothShadingToEntry(o, false));
+          toast('Smooth Shading OFF for all objects'); renderInspector();
+        });
+        bind('btnSmCatmull', 'click', () => { applyModelingOp('catmull'); renderInspector(); });
+        bind('btnSmRecalc', 'click', () => {
+          if (entry) applySmoothShadingToEntry(entry, entry.smoothShading !== false);
+          toast('Normals recalculated');
+        });
       }
 
       if (S.tab === 'model') {
@@ -3350,6 +3755,25 @@
       if (S.tab === 'effects') {
         bodyEl.innerHTML = `
           <details class="sec" open>
+            <summary>Glow / Bloom <span class="m3-icon">expand_more</span></summary>
+            <div class="sec-body">
+              <label class="m3-switch-row" for="glowSwitchFx">
+                <div class="m3-switch-label">
+                  <strong>Glow Effect</strong>
+                  <span>${S.glowEnabled ? 'ON · Real bloom &amp; emissive glow' : 'OFF · Standard render'}</span>
+                </div>
+                <span class="m3-switch">
+                  <input type="checkbox" id="glowSwitchFx" ${S.glowEnabled ? 'checked' : ''} />
+                  <span class="m3-switch-track"><span class="m3-switch-thumb"></span></span>
+                </span>
+              </label>
+              <div class="field"><label>Strength <span>${S.glowStrength.toFixed(2)}</span></label><input type="range" id="glStr" min="0" max="2.5" step="0.05" value="${S.glowStrength}" /></div>
+              <div class="field"><label>Radius <span>${S.glowRadius.toFixed(2)}</span></label><input type="range" id="glRad" min="0" max="1.2" step="0.05" value="${S.glowRadius}" /></div>
+              <div class="field"><label>Threshold <span>${S.glowThreshold.toFixed(2)}</span></label><input type="range" id="glThr" min="0" max="1" step="0.02" value="${S.glowThreshold}" /></div>
+              <div class="row"><span class="lbl">Glow Color</span><input type="color" id="glCol" value="${S.glowColor}" /></div>
+            </div>
+          </details>
+          <details class="sec" open>
             <summary>Simulations (Liquid, Cloth &amp; Collision) <span class="m3-icon">expand_more</span></summary>
             <div class="sec-body">
               <label class="check"><input type="checkbox" id="simLiq" ${S.simLiquid ? 'checked' : ''} />Liquid Wave Simulation</label>
@@ -3404,6 +3828,16 @@
               <label class="check"><input type="checkbox" id="chkSsr" ${S.ssr ? 'checked' : ''} />Screen Space Reflections Boost</label>
             </div>
           </details>`;
+        bind('glowSwitchFx', 'change', (e) => {
+          S.glowEnabled = e.target.checked;
+          document.getElementById('btnGlowTop')?.classList.toggle('active', S.glowEnabled);
+          applyMaterialSystem(); requestRender(); renderInspector();
+          toast(S.glowEnabled ? 'Glow ON' : 'Glow OFF');
+        });
+        bind('glStr', 'input', (e) => { S.glowStrength = Number(e.target.value); applyMaterialSystem(); requestRender(); });
+        bind('glRad', 'input', (e) => { S.glowRadius = Number(e.target.value); requestRender(); });
+        bind('glThr', 'input', (e) => { S.glowThreshold = Number(e.target.value); requestRender(); });
+        bind('glCol', 'input', (e) => { S.glowColor = e.target.value; applyMaterialSystem(); requestRender(); });
         bind('simLiq', 'change', (e) => { S.simLiquid = e.target.checked; syncSimMeshes(); });
         bind('simClo', 'change', (e) => { S.simCloth = e.target.checked; syncSimMeshes(); });
         bind('simCol', 'change', (e) => { S.simCollision = e.target.checked; syncSimMeshes(); });
@@ -3545,7 +3979,13 @@
         bind('selEngine', 'change', (e) => { S.renderEngine = e.target.value; toast(`Engine preference: ${S.renderEngine}`); });
         bind('selAA', 'change', (e) => { S.aaMode = e.target.value; toast(`AA set to ${S.aaMode.toUpperCase()}`); });
         bind('miSss', 'input', (e) => { S.miSubsurface = Number(e.target.value); applyMaterialSystem(); });
-        bind('miGlow', 'input', (e) => { S.miGlow = Number(e.target.value); applyMaterialSystem(); });
+        bind('miGlow', 'input', (e) => {
+          S.miGlow = Number(e.target.value);
+          S.glowStrength = S.miGlow;
+          S.glowEnabled = S.miGlow > 0.01;
+          document.getElementById('btnGlowTop')?.classList.toggle('active', S.glowEnabled);
+          applyMaterialSystem(); requestRender();
+        });
         bind('miOut', 'change', (e) => { S.miOutline = e.target.checked; applyMaterialSystem(); });
         bind('miOutC', 'input', (e) => { S.miOutlineColor = e.target.value; applyMaterialSystem(); });
         bind('miAlphaH', 'change', (e) => { S.miAlphaHash = e.target.checked; applyMaterialSystem(); });
@@ -3695,6 +4135,13 @@
         e.currentTarget.classList.toggle('active', S.shadingOn);
         applyLightingAndEnv(); applyMaterialSystem();
         toast(S.shadingOn ? 'Shading & AO ON' : 'Flat Shading (AO OFF)');
+      });
+      bind('btnGlowTop', 'click', (e) => {
+        S.glowEnabled = !S.glowEnabled;
+        e.currentTarget.classList.toggle('active', S.glowEnabled);
+        applyMaterialSystem(); requestRender();
+        if (S.tab === 'effects') renderInspector();
+        toast(S.glowEnabled ? 'Glow / Bloom ON' : 'Glow / Bloom OFF');
       });
 
       /* Desktop / Mobile UI Switch */
