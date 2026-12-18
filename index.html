@@ -4198,12 +4198,12 @@
       /* Scroll Arrow Buttons for Rail & Inspector Tab Bar */
       bind('btnRailPrev', 'click', () => {
         if (!navRailEl) return;
-        if (S.uiMode === 'mobile') navRailEl.scrollBy({ left: -140, behavior: 'smooth' });
+        if (document.documentElement.getAttribute('data-ui') === 'mobile') navRailEl.scrollBy({ left: -140, behavior: 'smooth' });
         else navRailEl.scrollBy({ top: -120, behavior: 'smooth' });
       });
       bind('btnRailNext', 'click', () => {
         if (!navRailEl) return;
-        if (S.uiMode === 'mobile') navRailEl.scrollBy({ left: 140, behavior: 'smooth' });
+        if (document.documentElement.getAttribute('data-ui') === 'mobile') navRailEl.scrollBy({ left: 140, behavior: 'smooth' });
         else navRailEl.scrollBy({ top: 120, behavior: 'smooth' });
       });
       bind('btnItabLeft', 'click', () => inspTabsEl?.scrollBy({ left: -140, behavior: 'smooth' }));
@@ -4213,7 +4213,7 @@
       const attachHWheel = (el, onlyMobile = false) => {
         if (!el) return;
         el.addEventListener('wheel', (e) => {
-          if (onlyMobile && S.uiMode !== 'mobile') return;
+          if (onlyMobile && document.documentElement.getAttribute('data-ui') !== 'mobile') return;
           if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && el.scrollWidth > el.clientWidth) {
             e.preventDefault();
             el.scrollLeft += e.deltaY;
@@ -4423,6 +4423,369 @@
       drawGraphCanvas();
       requestRender();
     }
+  </script>
+
+  <!-- Automatic Self-Healing UI Fixer -->
+  <script id="ui-autofix-script">
+    (function () {
+      'use strict';
+
+      let isFixing = false;
+      let rafId = 0;
+      let debounceTimer = 0;
+      let lastResizeDispatch = 0;
+      let autoCollapsedForHeight = false;
+      let manualUiChoice = false;
+      let lastActiveTabKey = '';
+
+      const clamp = (val, min, max) => Math.max(min, Math.min(max, val));
+
+      function getViewportSize() {
+        const vv = window.visualViewport;
+        return {
+          w: Math.round(vv ? vv.width : window.innerWidth),
+          h: Math.round(vv ? vv.height : window.innerHeight)
+        };
+      }
+
+      function safeSetStyle(el, prop, value) {
+        if (!el || el.style[prop] === value) return;
+        el.style[prop] = value;
+      }
+
+      function updateArrowState(btn, disabled, hidden) {
+        if (!btn) return;
+        const nextOpacity = hidden ? '0.2' : disabled ? '0.35' : '1';
+        const nextPe = hidden || disabled ? 'none' : 'auto';
+        safeSetStyle(btn, 'opacity', nextOpacity);
+        safeSetStyle(btn, 'pointerEvents', nextPe);
+      }
+
+      function syncThemeAndUiAttrs() {
+        const html = document.documentElement;
+        const theme = html.getAttribute('data-theme');
+        if (theme !== 'dark' && theme !== 'light') html.setAttribute('data-theme', 'dark');
+
+        const ui = html.getAttribute('data-ui');
+        if (ui !== 'desktop' && ui !== 'mobile') html.setAttribute('data-ui', 'desktop');
+
+        const currentUi = html.getAttribute('data-ui');
+        const btnDesk = document.getElementById('btnUiDesktop');
+        const btnMob = document.getElementById('btnUiMobile');
+        if (btnDesk) btnDesk.classList.toggle('active', currentUi === 'desktop');
+        if (btnMob) btnMob.classList.toggle('active', currentUi === 'mobile');
+      }
+
+      function fixViewportAndShell() {
+        const { w, h } = getViewportSize();
+        const shell = document.getElementById('appShell');
+        const ui = document.documentElement.getAttribute('data-ui') || 'desktop';
+        const inspector = document.getElementById('inspector');
+        const tlDock = document.getElementById('timelineDock');
+
+        if (!shell) return;
+
+        // Lock shell height to visual viewport so mobile toolbars / iframes never clip bottom controls
+        safeSetStyle(shell, 'height', h + 'px');
+        safeSetStyle(shell, 'width', w + 'px');
+
+        // Keep desktop inspector width sensible on narrow windows without breaking PC mode
+        if (shell.classList.contains('zen-mode')) {
+          safeSetStyle(shell, 'gridTemplateColumns', '');
+        } else if (ui === 'desktop' && !shell.classList.contains('inspector-closed')) {
+          const idealW = w < 900 ? Math.max(250, Math.min(348, Math.round(w * 0.44))) : 348;
+          const cols = `74px minmax(0, 1fr) ${idealW}px`;
+          safeSetStyle(shell, 'gridTemplateColumns', cols);
+        } else if (ui === 'desktop' && shell.classList.contains('inspector-closed')) {
+          safeSetStyle(shell, 'gridTemplateColumns', '74px minmax(0, 1fr) 0px');
+        } else if (ui === 'mobile') {
+          safeSetStyle(shell, 'gridTemplateColumns', 'minmax(0, 1fr)');
+        }
+
+        // Prevent mobile bottom-sheet inspector from overlapping top bar or bottom nav rail
+        if (inspector) {
+          if (ui === 'mobile') {
+            const avail = Math.max(160, h - 124);
+            safeSetStyle(inspector, 'maxHeight', avail + 'px');
+            safeSetStyle(inspector, 'height', Math.min(Math.round(h * 0.56), avail) + 'px');
+            const body = document.getElementById('inspectorBody');
+            if (body) safeSetStyle(body, 'paddingBottom', '34px');
+          } else {
+            safeSetStyle(inspector, 'maxHeight', '');
+            safeSetStyle(inspector, 'height', '');
+            const body = document.getElementById('inspectorBody');
+            if (body) safeSetStyle(body, 'paddingBottom', '28px');
+          }
+        }
+
+        // Auto-collapse timeline once on very cramped vertical heights so the 3D viewport stays usable
+        if (tlDock) {
+          if (h < 470 && !autoCollapsedForHeight && !tlDock.classList.contains('collapsed')) {
+            tlDock.classList.add('collapsed');
+            const chev = document.getElementById('tlChevron');
+            if (chev) chev.textContent = 'expand_less';
+            autoCollapsedForHeight = true;
+          } else if (h >= 560 && autoCollapsedForHeight) {
+            autoCollapsedForHeight = false;
+          }
+        }
+
+        // Adapt topbar spacing on tight widths
+        const topbar = document.querySelector('.topbar');
+        if (topbar) {
+          safeSetStyle(topbar, 'gap', w < 640 ? '6px' : '10px');
+          safeSetStyle(topbar, 'padding', w < 640 ? '0 8px' : '0 12px');
+        }
+
+        // Ensure viewport HUD stays within bounds and never crushes the canvas
+        const vpHint = document.getElementById('vpHint');
+        if (vpHint) {
+          if (ui === 'desktop' && w < 860) safeSetStyle(vpHint, 'display', 'none');
+          else safeSetStyle(vpHint, 'display', '');
+        }
+        const vpMeta = document.getElementById('vpMeta');
+        if (vpMeta) {
+          safeSetStyle(vpMeta, 'maxWidth', ui === 'mobile' ? Math.max(120, w - 160) + 'px' : 'none');
+          safeSetStyle(vpMeta, 'overflowX', ui === 'mobile' ? 'auto' : 'visible');
+        }
+      }
+
+      function fixFlexAndOverflowConstraints() {
+        const shrinkSafe = [
+          '.rail-shell', '.nav-rail', '.viewport-wrap', '.inspector',
+          '.insp-tabs-wrap', '.inspector-tabs', '.inspector-body',
+          '.timeline-dock', '.tl-head', '.tl-body', '.hier-node-left',
+          '.inspector-title', '.field', '.sec-body'
+        ];
+        shrinkSafe.forEach((sel) => {
+          document.querySelectorAll(sel).forEach((el) => {
+            if (getComputedStyle(el).minWidth === 'auto') safeSetStyle(el, 'minWidth', '0');
+            if (sel === '.nav-rail' || sel === '.inspector-body' || sel === '.rail-shell' || sel === '.viewport-wrap' || sel === '.inspector') {
+              if (getComputedStyle(el).minHeight === 'auto') safeSetStyle(el, 'minHeight', '0');
+            }
+          });
+        });
+
+        // Prevent controls inside inspector/modal from overflowing horizontally
+        document.querySelectorAll('#inspectorBody input, #inspectorBody select, #inspectorBody textarea, #inspectorBody canvas, #modalBody img, #modalBody canvas').forEach((el) => {
+          if (el.type === 'checkbox' || el.type === 'radio' || el.type === 'color') return;
+          safeSetStyle(el, 'maxWidth', '100%');
+        });
+      }
+
+      function fixScrollStripsAndArrows() {
+        const ui = document.documentElement.getAttribute('data-ui') || 'desktop';
+        const navRail = document.getElementById('navRail');
+        const btnRailPrev = document.getElementById('btnRailPrev');
+        const btnRailNext = document.getElementById('btnRailNext');
+
+        if (navRail) {
+          if (ui === 'mobile') {
+            const overflowX = navRail.scrollWidth > navRail.clientWidth + 2;
+            safeSetStyle(navRail, 'justifyContent', overflowX ? 'flex-start' : 'center');
+            updateArrowState(btnRailPrev, navRail.scrollLeft <= 2, !overflowX);
+            updateArrowState(btnRailNext, navRail.scrollLeft + navRail.clientWidth >= navRail.scrollWidth - 2, !overflowX);
+          } else {
+            const overflowY = navRail.scrollHeight > navRail.clientHeight + 2;
+            safeSetStyle(navRail, 'justifyContent', 'flex-start');
+            updateArrowState(btnRailPrev, navRail.scrollTop <= 2, !overflowY);
+            updateArrowState(btnRailNext, navRail.scrollTop + navRail.clientHeight >= navRail.scrollHeight - 2, !overflowY);
+          }
+        }
+
+        const inspTabs = document.getElementById('inspectorTabs');
+        const btnItabLeft = document.getElementById('btnItabLeft');
+        const btnItabRight = document.getElementById('btnItabRight');
+        if (inspTabs) {
+          const overflow = inspTabs.scrollWidth > inspTabs.clientWidth + 2;
+          updateArrowState(btnItabLeft, inspTabs.scrollLeft <= 2, !overflow);
+          updateArrowState(btnItabRight, inspTabs.scrollLeft + inspTabs.clientWidth >= inspTabs.scrollWidth - 2, !overflow);
+
+          // Keep newly activated tab scrolled cleanly into view
+          const activeTab = inspTabs.querySelector('.itab.active');
+          if (activeTab && activeTab.dataset.tab !== lastActiveTabKey) {
+            lastActiveTabKey = activeTab.dataset.tab || '';
+            activeTab.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            const activeRail = navRail?.querySelector(`.rail-btn[data-tab="${lastActiveTabKey}"]`);
+            if (activeRail) activeRail.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+          }
+        }
+      }
+
+      function fixFloatingOverlays() {
+        const { w, h } = getViewportSize();
+
+        // Clamp open context menu so it never clips off-screen
+        const ctx = document.getElementById('ctxMenu');
+        if (ctx && ctx.classList.contains('open')) {
+          const rect = ctx.getBoundingClientRect();
+          if (rect.width > 0 && rect.height > 0) {
+            const clampedL = clamp(rect.left, 8, Math.max(8, w - rect.width - 8));
+            const clampedT = clamp(rect.top, 8, Math.max(8, h - rect.height - 8));
+            if (Math.abs(clampedL - rect.left) > 1) safeSetStyle(ctx, 'left', Math.round(clampedL) + 'px');
+            if (Math.abs(clampedT - rect.top) > 1) safeSetStyle(ctx, 'top', Math.round(clampedT) + 'px');
+          }
+        }
+
+        // Clamp open modal to always fit inside visual viewport
+        const modalBg = document.getElementById('modalBg');
+        if (modalBg && modalBg.classList.contains('open')) {
+          const modal = modalBg.querySelector('.modal');
+          if (modal) {
+            safeSetStyle(modal, 'maxHeight', Math.max(220, h - 28) + 'px');
+            safeSetStyle(modal, 'maxWidth', Math.max(260, w - 20) + 'px');
+          }
+        }
+      }
+
+      function syncWebGLCanvasSize() {
+        const vp = document.getElementById('viewportWrap');
+        const canvas = document.querySelector('#gl-canvas-mount canvas');
+        if (!vp || !canvas) return;
+        const vr = vp.getBoundingClientRect();
+        const cr = canvas.getBoundingClientRect();
+        if (vr.width < 10 || vr.height < 10) return;
+
+        const now = performance.now();
+        if ((Math.abs(vr.width - cr.width) > 2 || Math.abs(vr.height - cr.height) > 2) && now - lastResizeDispatch > 140) {
+          lastResizeDispatch = now;
+          window.dispatchEvent(new Event('resize'));
+        }
+      }
+
+      function fixBrokenOrEmptyMedia() {
+        document.querySelectorAll('img').forEach((img) => {
+          if (img.dataset.autofixBound) return;
+          img.dataset.autofixBound = '1';
+          img.addEventListener('error', () => {
+            img.style.opacity = '0.25';
+            img.style.background = 'rgba(211,47,47,0.12)';
+          });
+        });
+      }
+
+      function runAutoFix() {
+        if (isFixing) return;
+        isFixing = true;
+        try {
+          syncThemeAndUiAttrs();
+          fixViewportAndShell();
+          fixFlexAndOverflowConstraints();
+          fixScrollStripsAndArrows();
+          fixFloatingOverlays();
+          fixBrokenOrEmptyMedia();
+          syncWebGLCanvasSize();
+        } catch (_err) {
+          // Keep auto-fix silent and resilient
+        } finally {
+          isFixing = false;
+        }
+      }
+
+      function scheduleFix(delayMs) {
+        if (delayMs > 0) {
+          clearTimeout(debounceTimer);
+          debounceTimer = setTimeout(() => {
+            if (rafId) cancelAnimationFrame(rafId);
+            rafId = requestAnimationFrame(runAutoFix);
+          }, delayMs);
+        } else {
+          if (rafId) cancelAnimationFrame(rafId);
+          rafId = requestAnimationFrame(runAutoFix);
+        }
+      }
+
+      // Respect explicit manual PC / Mobile switches
+      document.addEventListener('click', (e) => {
+        if (e.target.closest('#btnUiDesktop, #btnUiMobile')) {
+          manualUiChoice = true;
+          scheduleFix(50);
+        } else if (e.target.closest('#btnCloseInspector, #btnToggleInspector, #btnZen, #btnTlToggle, .rail-btn, .itab')) {
+          scheduleFix(40);
+        }
+      }, true);
+
+      // Keep scroll arrows accurate while scrolling
+      ['navRail', 'inspectorTabs'].forEach((id) => {
+        const attach = () => {
+          const el = document.getElementById(id);
+          if (el && !el.dataset.afScroll) {
+            el.dataset.afScroll = '1';
+            el.addEventListener('scroll', () => scheduleFix(0), { passive: true });
+          }
+        };
+        attach();
+        document.addEventListener('DOMContentLoaded', attach);
+      });
+
+      // Handle window / mobile visual viewport / orientation changes
+      window.addEventListener('resize', () => {
+        if (!manualUiChoice) {
+          const wantMobile = window.innerWidth <= 768;
+          const curUi = document.documentElement.getAttribute('data-ui');
+          const shell = document.getElementById('appShell');
+          if (wantMobile && curUi !== 'mobile') {
+            document.documentElement.setAttribute('data-ui', 'mobile');
+            shell?.classList.add('inspector-closed');
+          } else if (!wantMobile && curUi !== 'desktop') {
+            document.documentElement.setAttribute('data-ui', 'desktop');
+            shell?.classList.remove('inspector-closed');
+          }
+        }
+        scheduleFix(30);
+      }, { passive: true });
+      window.addEventListener('orientationchange', () => scheduleFix(120), { passive: true });
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', () => scheduleFix(20), { passive: true });
+      }
+
+      // Observe viewport container size directly
+      if (typeof ResizeObserver !== 'undefined') {
+        const ro = new ResizeObserver(() => scheduleFix(30));
+        const attachRo = () => {
+          const vp = document.getElementById('viewportWrap');
+          const shell = document.getElementById('appShell');
+          if (vp) ro.observe(vp);
+          if (shell) ro.observe(shell);
+        };
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', attachRo);
+        else attachRo();
+      }
+
+      // Self-heal dynamic UI updates (inspector re-renders, modals, context menu, hierarchy)
+      if (typeof MutationObserver !== 'undefined') {
+        const mo = new MutationObserver((mutations) => {
+          if (isFixing) return;
+          const meaningful = mutations.some((m) =>
+            m.type === 'childList' ||
+            (m.type === 'attributes' && (m.attributeName === 'class' || m.attributeName === 'data-ui' || m.attributeName === 'data-theme'))
+          );
+          if (meaningful) scheduleFix(50);
+        });
+        const startMo = () => {
+          if (document.body) {
+            mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-ui', 'data-theme'] });
+            mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+          }
+        };
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startMo);
+        else startMo();
+      }
+
+      // Run on boot and once fonts finish loading
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => scheduleFix(0));
+      else scheduleFix(0);
+      window.addEventListener('load', () => scheduleFix(80));
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => scheduleFix(40)).catch(() => {});
+      }
+
+      // Expose safe hook for manual re-check if ever needed
+      window.__uiAutoFix = {
+        run: () => scheduleFix(0),
+        fixNow: runAutoFix
+      };
+    })();
   </script>
 </body>
 </html>
