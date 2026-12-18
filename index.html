@@ -265,27 +265,37 @@
 
     .vp-hud-top {
       position: absolute; top: 10px; left: 10px; right: 10px;
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 6px; pointer-events: none; z-index: 10; flex-wrap: nowrap;
-      overflow-x: auto; overflow-y: hidden;
+      display: flex; align-items: flex-start; justify-content: space-between;
+      gap: 6px; pointer-events: none; z-index: 10; flex-wrap: wrap;
     }
     .vp-hud-top > * { pointer-events: auto; flex-shrink: 0; }
     .vp-bar {
       display: flex; align-items: center; gap: 3px; padding: 3px;
       background: var(--md-scrim); border: 1px solid var(--md-outline);
-      border-radius: 12px; flex-shrink: 0;
+      border-radius: 12px; flex-shrink: 0; max-width: 100%; overflow-x: auto;
     }
     .vp-meta {
       padding: 5px 10px; border-radius: 10px; background: var(--md-scrim);
       border: 1px solid var(--md-outline); font-size: 11px; color: var(--md-on-surface-var);
       display: flex; align-items: center; gap: 6px; white-space: nowrap; flex-shrink: 0;
+      max-width: 100%; overflow-x: auto;
     }
     .vp-hud-bottom {
       position: absolute; bottom: 10px; left: 10px; right: 10px;
       display: flex; align-items: flex-end; justify-content: space-between;
-      gap: 8px; pointer-events: none; z-index: 10; flex-wrap: nowrap;
+      gap: 8px; pointer-events: none; z-index: 10; flex-wrap: wrap;
     }
     .vp-hud-bottom > * { pointer-events: auto; }
+    @media (max-width: 960px) {
+      .vp-hud-top .vp-meta { order: 3; }
+    }
+    @media (max-width: 520px) {
+      .brand span { display: none; }
+      .touch-pad {
+        grid-template-columns: repeat(3, 36px); grid-template-rows: repeat(3, 36px);
+        gap: 3px; padding: 4px;
+      }
+    }
 
     .touch-pad {
       display: grid; grid-template-columns: repeat(3, 40px); grid-template-rows: repeat(3, 40px);
@@ -307,8 +317,8 @@
       overflow: hidden; z-index: 24; min-width: 0; min-height: 0;
     }
     .sheet-handle {
-      width: 40px; height: 4px; border-radius: 999px;
-      background: var(--md-outline-strong); margin: 6px auto 2px; flex-shrink: 0;
+      width: 44px; height: 5px; border-radius: 999px; cursor: pointer;
+      background: var(--md-outline-strong); margin: 8px auto 3px; flex-shrink: 0;
     }
     .inspector-head {
       display: flex; align-items: center; justify-content: space-between;
@@ -368,8 +378,8 @@
       font-weight: 600; font-size: 12px; color: var(--md-on-surface);
       background: var(--md-surface-c2); user-select: none; gap: 6px;
     }
-    .sec > summary .m3-icon { transition: transform 0.16s ease; }
-    .sec[open] > summary .m3-icon { transform: rotate(180deg); }
+    .sec > summary > .m3-icon:last-child { transition: transform 0.16s ease; }
+    .sec[open] > summary > .m3-icon:last-child { transform: rotate(180deg); }
     .sec > summary::-webkit-details-marker { display: none; }
     .sec[open] > summary { border-bottom: 1px solid var(--md-outline); }
     .sec-body { padding: 10px 11px; display: flex; flex-direction: column; gap: 8px; }
@@ -411,9 +421,10 @@
     /* Outliner */
     .outliner-item {
       display: flex; align-items: center; justify-content: space-between; gap: 6px;
-      padding: 6px 8px; border-radius: 8px; cursor: pointer;
-      border: 1px solid transparent; font-size: 12px;
+      padding: 6px 8px; border-radius: 8px; cursor: pointer; flex-shrink: 0;
+      border: 1px solid transparent; font-size: 12px; min-width: 0;
     }
+    .outliner-item > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1; }
     .outliner-item:hover { background: var(--md-surface-c3); }
     .outliner-item.selected {
       background: var(--md-primary-container); color: var(--md-on-primary-container);
@@ -579,21 +590,24 @@
     /* Hierarchy Tree */
     .hier-group {
       border: 1px solid var(--md-outline); border-radius: 10px;
-      background: var(--md-surface-c1); overflow: hidden;
+      background: var(--md-surface-c1); overflow: hidden; flex-shrink: 0;
     }
     .hier-group > summary {
-      list-style: none; padding: 7px 10px; cursor: pointer;
-      display: flex; align-items: center; justify-content: space-between;
+      list-style: none; padding: 8px 10px; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
       font-size: 12px; font-weight: 600; color: var(--md-on-surface);
       background: var(--md-surface-c2);
     }
+    .hier-group > summary > .m3-icon:last-child { transition: transform 0.16s ease; }
+    .hier-group[open] > summary > .m3-icon:last-child { transform: rotate(180deg); }
     .hier-group > summary::-webkit-details-marker { display: none; }
     .hier-group[open] > summary { border-bottom: 1px solid var(--md-outline); }
+    details[data-fdet] > summary::-webkit-details-marker { display: none; }
     .hier-list { padding: 6px; display: flex; flex-direction: column; gap: 4px; }
     .hier-node {
-      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      display: flex; align-items: center; justify-content: space-between; gap: 5px;
       padding: 5px 7px; border-radius: 8px; border: 1px solid transparent;
-      font-size: 11.5px; cursor: pointer; min-width: 0;
+      font-size: 11.5px; cursor: pointer; min-width: 0; flex-shrink: 0;
     }
     .hier-node:hover { background: var(--md-surface-c3); }
     .hier-node.selected {
@@ -601,12 +615,14 @@
       border-color: rgba(211, 47, 47, 0.45);
     }
     .hier-node-left {
-      display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1;
+      display: flex; align-items: center; gap: 6px; min-width: 48px; flex: 1 1 80px;
     }
     .hier-node-left > span.truncate {
       overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
-    .hier-indent { margin-left: 14px; border-left: 1px solid var(--md-outline); padding-left: 6px; display: flex; flex-direction: column; gap: 3px; }
+    .hier-node > button { flex-shrink: 0; padding: 0; }
+    .hier-node > select { flex-shrink: 0; }
+    .hier-indent { margin-left: 12px; border-left: 1px solid var(--md-outline); padding-left: 6px; display: flex; flex-direction: column; gap: 3px; }
     .hier-thumb {
       width: 22px; height: 22px; border-radius: 5px; object-fit: cover;
       border: 1px solid var(--md-outline-strong); flex-shrink: 0; background: #181415;
@@ -851,9 +867,9 @@
       </div>
       <div class="tl-body">
         <div style="min-width:0;">
-          <div class="lbl" style="margin-bottom:3px;">
+          <div class="lbl" style="margin-bottom:4px;flex-wrap:wrap;gap:6px;">
             <span data-i18n="frameAnim">Frame-Based Animation (Shaded + CACAO)</span>
-            <input type="range" id="tlScrubber" min="0" max="1" step="0.001" value="0" style="width:160px;" />
+            <input type="range" id="tlScrubber" min="0" max="1" step="0.001" value="0" style="width:clamp(100px,38%,180px);" />
           </div>
           <div class="frames-strip scroll-m3" id="framesStrip"></div>
         </div>
@@ -1475,15 +1491,30 @@
 
       orbit = new OrbitControls(camera, renderer.domElement);
       orbit.enableDamping = !hwInfo.isSoftware;
-      orbit.dampingFactor = 0.08;
+      orbit.dampingFactor = 0.085;
+      orbit.enableZoom = true;
+      orbit.enablePan = true;
+      orbit.enableRotate = true;
+      orbit.screenSpacePanning = true;
+      orbit.rotateSpeed = 0.85;
+      orbit.panSpeed = 0.9;
+      orbit.zoomSpeed = 1.05;
+      orbit.minDistance = 0.25;
+      orbit.maxDistance = 180;
+      orbit.maxPolarAngle = Math.PI - 0.04;
+      orbit.autoRotateSpeed = 1.8;
       orbit.target.set(0, 1.0, 0);
       orbit.mouseButtons = { LEFT: THREE.MOUSE.ROTATE, MIDDLE: THREE.MOUSE.PAN, RIGHT: null };
       orbit.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
       orbit.addEventListener('change', () => requestRender());
+      orbit.update();
 
       xform = new TransformControls(camera, renderer.domElement);
       xform.setSize(0.75);
-      xform.addEventListener('dragging-changed', (ev) => { orbit.enabled = !ev.value; });
+      xform.addEventListener('dragging-changed', (ev) => {
+        orbit.enabled = !ev.value && S.camType !== 'Fixed';
+        window.__cfXformDragging = !!ev.value;
+      });
       xform.addEventListener('change', () => {
         if (bboxHelper && xform.object) bboxHelper.update();
         requestRender();
@@ -1600,18 +1631,99 @@
       frameId = setTimeout(poll, 6);
     }
 
+    let savedCamPose = null;
+    let lastMode7Active = false;
+    const _prevCamPos = new THREE.Vector3();
+    const _prevCamTgt = new THREE.Vector3();
+
+    function applyCameraSettings() {
+      if (!camera || !orbit) return;
+      const fov = S.mode7 ? 78 : S.bidimMode ? 12 : clamp(Number(S.camFov) || 50, 10, 140);
+      const near = clamp(Number(S.camNear) || 0.1, 0.01, 50);
+      const far = clamp(Number(S.camFar) || 500, Math.max(near + 1, 20), 2000);
+      camera.fov = fov;
+      camera.near = near;
+      camera.far = far;
+      camera.updateProjectionMatrix();
+
+      if (S.mode7 && !lastMode7Active) {
+        camera.position.set(0, 2.1, 8.5);
+        orbit.target.set(0, 0.2, 0);
+      }
+      lastMode7Active = !!S.mode7;
+
+      const isLockedFp = S.camMode === 'LockFirstPerson';
+      orbit.enabled = !window.__cfXformDragging && S.camType !== 'Fixed';
+      orbit.enablePan = S.camType !== 'Fixed' && S.camType !== 'Watch' && !isLockedFp;
+      orbit.enableZoom = S.camType !== 'Fixed' && !isLockedFp;
+      orbit.autoRotate = S.camType === 'Orbital';
+      orbit.minDistance = isLockedFp ? 0.15 : 0.25;
+      orbit.maxDistance = isLockedFp ? 1.2 : 180;
+
+      if (isLockedFp) {
+        const dir = new THREE.Vector3();
+        camera.getWorldDirection(dir);
+        orbit.target.copy(camera.position).addScaledVector(dir, 0.6);
+      }
+      orbit.update();
+      if (S.camType === 'Orbital' || S.camType === 'Follow' || S.camType === 'Watch') ensureLoop();
+      requestRender();
+    }
+
+    function frameCamera(entry = null, preset = null) {
+      if (!camera || !orbit) return;
+      const center = new THREE.Vector3(0, 1.0, 0);
+      let radius = 3.6;
+
+      if (entry && entry.obj) {
+        const box = new THREE.Box3().setFromObject(entry.obj);
+        if (!box.isEmpty()) {
+          box.getCenter(center);
+          const sphere = new THREE.Sphere();
+          box.getBoundingSphere(sphere);
+          radius = Math.max(0.6, sphere.radius);
+        }
+      }
+
+      const vFovRad = THREE.MathUtils.degToRad(Math.max(10, camera.fov || 50));
+      const dist = clamp((radius / Math.sin(vFovRad / 2)) * 1.18, 1.6, 80);
+
+      if (preset === 'front') camera.position.set(center.x, center.y + radius * 0.12, center.z + dist);
+      else if (preset === 'back') camera.position.set(center.x, center.y + radius * 0.12, center.z - dist);
+      else if (preset === 'side') camera.position.set(center.x + dist, center.y + radius * 0.12, center.z);
+      else if (preset === 'top') camera.position.set(center.x, center.y + dist, center.z + 0.08);
+      else {
+        const d = dist * 0.68;
+        camera.position.set(center.x + d, center.y + Math.max(1.2, d * 0.58), center.z + d * 1.1);
+      }
+
+      orbit.target.copy(center);
+      orbit.update();
+      requestRender();
+    }
+
     function requestRender() {
       if (!renderer) return;
       if (renderBusy) { renderDirty = true; return; }
       renderBusy = true;
       frameId = requestAnimationFrame(() => {
         renderDirty = false;
-        if (orbit) orbit.update();
+        let dampingMoving = false;
+        if (orbit) {
+          _prevCamPos.copy(camera.position);
+          _prevCamTgt.copy(orbit.target);
+          orbit.update();
+          if (orbit.enableDamping && !hwInfo.isSoftware) {
+            const dp = _prevCamPos.distanceToSquared(camera.position);
+            const dt = _prevCamTgt.distanceToSquared(orbit.target);
+            dampingMoving = (dp > 1e-6 || dt > 1e-6);
+          }
+        }
         applyPostGradeCss();
         renderSceneFrame();
         const done = () => {
           renderBusy = false;
-          if (renderDirty) requestRender();
+          if (renderDirty || dampingMoving) requestRender();
         };
         if (hwInfo.isSoftware) afterDraw(done);
         else done();
@@ -1912,11 +2024,7 @@
 
       /* Camera FOV / Mode 7 / 2D Bidimensional Mode */
       if (camera) {
-        camera.fov = S.mode7 ? 78 : S.bidimMode ? 12 : S.camFov;
-        camera.near = Math.max(0.05, S.camNear);
-        camera.far = Math.max(20, S.camFar);
-        camera.updateProjectionMatrix();
-        if (S.mode7) { camera.position.set(0, 2.1, 8.5); orbit.target.set(0, 0.2, 0); }
+        applyCameraSettings();
       }
       scene.environment = (lightActive && S.rblxEnvSpec > 0.05) ? envTex : null;
       if (floorPlane && floorPlane.material) {
@@ -2770,7 +2878,7 @@
     const keysDown = new Set();
     let loopRunning = false;
     function needsContinuousLoop() {
-      return S.playing || S.simLiquid || S.simCloth || S.simCollision || S.particles3d || S.fireEnabled || S.smokeEnabled || keysDown.size > 0;
+      return S.playing || S.simLiquid || S.simCloth || S.simCollision || S.particles3d || S.fireEnabled || S.smokeEnabled || keysDown.size > 0 || S.camType === 'Orbital' || S.camType === 'Follow' || S.camType === 'Watch';
     }
     function ensureLoop() {
       if (loopRunning || !needsContinuousLoop()) return;
@@ -2783,17 +2891,46 @@
 
         if (skyMat) skyMat.uniforms.uTime.value = elapsed;
 
-        /* WASD / Arrow Keys Camera Movement */
-        const spd = 4.8 * dt;
+        /* WASD / Arrow Keys Camera Movement (safe from top-down & floor clamping) */
+        const moveSpd = (keysDown.has('ShiftLeft') || keysDown.has('ShiftRight') ? 9.5 : 4.8) * dt;
         const fwd = _v3.set(0, 0, 0);
-        camera.getWorldDirection(fwd); fwd.y = 0; fwd.normalize();
+        camera.getWorldDirection(fwd);
+        fwd.y = 0;
+        if (fwd.lengthSq() < 1e-6) {
+          fwd.copy(camera.up);
+          fwd.y = 0;
+          if (fwd.lengthSq() < 1e-6) fwd.set(0, 0, -1);
+        }
+        fwd.normalize();
         const right = _v3b.crossVectors(fwd, THREE.Object3D.DEFAULT_UP).normalize();
-        if (keysDown.has('KeyW') || keysDown.has('ArrowUp')) { camera.position.addScaledVector(fwd, spd); orbit.target.addScaledVector(fwd, spd); }
-        if (keysDown.has('KeyS') || keysDown.has('ArrowDown')) { camera.position.addScaledVector(fwd, -spd); orbit.target.addScaledVector(fwd, -spd); }
-        if (keysDown.has('KeyA') || keysDown.has('ArrowLeft')) { camera.position.addScaledVector(right, -spd); orbit.target.addScaledVector(right, -spd); }
-        if (keysDown.has('KeyD') || keysDown.has('ArrowRight')) { camera.position.addScaledVector(right, spd); orbit.target.addScaledVector(right, spd); }
-        if (keysDown.has('KeyE')) { camera.position.y += spd; orbit.target.y += spd; }
-        if (keysDown.has('KeyQ')) { camera.position.y = Math.max(0.2, camera.position.y - spd); orbit.target.y -= spd; }
+
+        let dx = 0, dy = 0, dz = 0;
+        if (keysDown.has('KeyW') || keysDown.has('ArrowUp')) { dx += fwd.x * moveSpd; dz += fwd.z * moveSpd; }
+        if (keysDown.has('KeyS') || keysDown.has('ArrowDown')) { dx -= fwd.x * moveSpd; dz -= fwd.z * moveSpd; }
+        if (keysDown.has('KeyA') || keysDown.has('ArrowLeft')) { dx -= right.x * moveSpd; dz -= right.z * moveSpd; }
+        if (keysDown.has('KeyD') || keysDown.has('ArrowRight')) { dx += right.x * moveSpd; dz += right.z * moveSpd; }
+        if (keysDown.has('KeyE')) dy += moveSpd;
+        if (keysDown.has('KeyQ')) dy += Math.max(-moveSpd, 0.2 - camera.position.y);
+
+        if (dx !== 0 || dy !== 0 || dz !== 0) {
+          camera.position.x += dx; camera.position.y += dy; camera.position.z += dz;
+          orbit.target.x += dx; orbit.target.y += dy; orbit.target.z += dz;
+        }
+
+        /* Follow / Watch selected object smoothly */
+        if (S.camType === 'Follow' || S.camType === 'Watch') {
+          const sel = getSelectedEntry();
+          if (sel && sel.obj) {
+            const box = new THREE.Box3().setFromObject(sel.obj);
+            if (!box.isEmpty()) {
+              const tgt = new THREE.Vector3();
+              box.getCenter(tgt);
+              const prevT = orbit.target.clone();
+              orbit.target.lerp(tgt, Math.min(1, dt * 6));
+              if (S.camType === 'Follow') camera.position.add(orbit.target.clone().sub(prevT));
+            }
+          }
+        }
 
         /* Animation playback */
         if (S.playing) {
@@ -3215,7 +3352,7 @@
                 </div>
                 <span class="hier-meta">Edit</span>
               </div>
-              <div class="hier-indent" style="max-height:200px;overflow-y:auto;">
+              <div class="hier-indent scroll-m3" style="max-height:200px;overflow-y:auto;">
                 ${SHADER_PRESETS.map((p, i) => `
                   <div class="hier-node" data-hpreset="${i}">
                     <div class="hier-node-left">
@@ -3909,19 +4046,22 @@
               </div>
             </div>
           </details>`;
-        bind('camType', 'change', (e) => { S.camType = e.target.value; toast(`CameraType: ${S.camType}`); });
-        bind('camMode', 'change', (e) => { S.camMode = e.target.value; if (e.target.value === 'LockFirstPerson') { camera.position.set(0, 1.5, 2.5); requestRender(); } });
-        bind('camFov', 'input', (e) => { S.camFov = Number(e.target.value); applyLightingAndEnv(); });
-        bind('camNear', 'change', (e) => { S.camNear = Number(e.target.value); applyLightingAndEnv(); });
-        bind('camFar', 'change', (e) => { S.camFar = Number(e.target.value); applyLightingAndEnv(); });
+        bind('camType', 'change', (e) => { S.camType = e.target.value; applyCameraSettings(); toast(`CameraType: ${S.camType}`); });
+        bind('camMode', 'change', (e) => {
+          S.camMode = e.target.value;
+          if (e.target.value === 'LockFirstPerson') {
+            camera.position.set(0, 1.65, 3.2);
+            orbit.target.set(0, 1.65, 2.6);
+          }
+          applyCameraSettings();
+        });
+        bind('camFov', 'input', (e) => { S.camFov = Number(e.target.value); applyCameraSettings(); });
+        bind('camNear', 'change', (e) => { S.camNear = Number(e.target.value); applyCameraSettings(); });
+        bind('camFar', 'change', (e) => { S.camFar = Number(e.target.value); applyCameraSettings(); });
         document.querySelectorAll('[data-camview]').forEach((b) => b.onclick = () => {
           const v = b.dataset.camview;
-          if (v === 'front') camera.position.set(0, 1.5, 7.5);
-          if (v === 'back') camera.position.set(0, 1.5, -7.5);
-          if (v === 'side') camera.position.set(7.5, 1.5, 0);
-          if (v === 'top') camera.position.set(0, 9.5, 0.2);
-          if (v === 'iso' || v === 'reset') camera.position.set(5.6, 3.8, 6.2);
-          orbit.target.set(0, 1.0, 0); orbit.update(); requestRender();
+          if (v === 'reset') frameCamera(null, 'iso');
+          else frameCamera(getSelectedEntry(), v);
         });
         bind('btnAddText', 'click', () => addTextObject(document.getElementById('txtVal').value, document.getElementById('txtFont').value, document.getElementById('txtCol').value));
         bind('btnImpFont', 'click', () => document.getElementById('fileFont').click());
@@ -4085,7 +4225,7 @@
           <div><strong>Left Click + Drag</strong> — Orbit / Select</div>
           <div><strong>Middle Mouse + Drag</strong> — Pan Camera</div>
           <div><strong>Right Click</strong> — Quick Context Menu</div>
-          <div><strong>1 / G, 2 / R, 3 / S</strong> — Move / Rotate / Scale</div>
+          <div><strong>1 / G, 2 / R, 3 / Shift+S</strong> — Move / Rotate / Scale</div>
           <div><strong>F</strong> — Frame Selected</div>
           <div><strong>B</strong> — Toggle Bounding Box</div>
           <div><strong>C</strong> — Toggle Camera View</div>
@@ -4227,6 +4367,7 @@
       attachHWheel(navRailEl, true);
 
       bind('btnCloseInspector', 'click', () => { shell.classList.add('inspector-closed'); setTimeout(resizeViewport, 40); });
+      document.querySelector('.sheet-handle')?.addEventListener('click', () => { shell.classList.add('inspector-closed'); setTimeout(resizeViewport, 40); });
       bind('btnToggleInspector', 'click', () => { shell.classList.toggle('inspector-closed'); setTimeout(resizeViewport, 40); });
 
       /* Viewport Tools */
@@ -4239,13 +4380,22 @@
         requestRender();
       };
       document.querySelectorAll('[data-tool]').forEach((b) => b.onclick = () => setTool(b.dataset.tool));
-      bind('btnResetView', 'click', () => { camera.position.set(5.6, 3.8, 6.2); orbit.target.set(0, 1, 0); orbit.update(); requestRender(); });
+      bind('btnResetView', 'click', () => frameCamera(getSelectedEntry(), 'iso'));
       bind('btnToggleBBox', 'click', () => { S.showBBox = !S.showBBox; selectObject(S.selectedId); });
       bind('btnToggleCamView', 'click', (e) => {
         S.cameraView = !S.cameraView;
         e.currentTarget.classList.toggle('active', S.cameraView);
-        if (S.cameraView) { camera.position.set(0, 2.0, 6.0); orbit.target.set(0, 1.2, 0); }
-        else { camera.position.set(5.6, 3.8, 6.2); orbit.target.set(0, 1.0, 0); }
+        if (S.cameraView) {
+          savedCamPose = { pos: camera.position.clone(), tgt: orbit.target.clone() };
+          camera.position.set(0, 2.0, 6.2);
+          orbit.target.set(0, 1.1, 0);
+        } else if (savedCamPose) {
+          camera.position.copy(savedCamPose.pos);
+          orbit.target.copy(savedCamPose.tgt);
+        } else {
+          frameCamera(null, 'iso');
+          return;
+        }
         orbit.update(); requestRender();
       });
       bind('btnZen', 'click', () => { S.zenMode = !S.zenMode; shell.classList.toggle('zen-mode', S.zenMode); setTimeout(resizeViewport, 40); });
@@ -4264,7 +4414,7 @@
       };
       holdKey('tpadW', 'KeyW'); holdKey('tpadS', 'KeyS'); holdKey('tpadA', 'KeyA');
       holdKey('tpadD', 'KeyD'); holdKey('tpadQ', 'KeyQ'); holdKey('tpadE', 'KeyE');
-      bind('tpadCenter', 'click', () => { camera.position.set(5.6, 3.8, 6.2); orbit.target.set(0, 1, 0); requestRender(); });
+      bind('tpadCenter', 'click', () => frameCamera(getSelectedEntry(), 'iso'));
 
       /* Timeline Dock */
       bind('btnTlToggle', 'click', () => {
@@ -4325,6 +4475,7 @@
       const vpWrap = document.getElementById('viewportWrap');
       vpWrap.addEventListener('contextmenu', (e) => {
         e.preventDefault();
+        keysDown.clear();
         ctxMenu.style.left = Math.min(window.innerWidth - 220, e.clientX) + 'px';
         ctxMenu.style.top = Math.min(window.innerHeight - 320, e.clientY) + 'px';
         ctxMenu.classList.add('open');
@@ -4338,16 +4489,22 @@
         if (a === 'subdivide') applyModelingOp('catmull');
         if (a === 'tri2quad') applyModelingOp('tri2quad');
         if (a === 'bbox') { S.showBBox = !S.showBBox; selectObject(S.selectedId); }
-        if (a === 'frame') { camera.position.set(5.6, 3.8, 6.2); orbit.target.set(0, 1, 0); requestRender(); }
+        if (a === 'frame') frameCamera(getSelectedEntry(), 'iso');
         if (a === 'delete' && S.selectedId) deleteObjectById(S.selectedId);
       });
 
       /* Left-click Raycast Object Selection */
       let downPos = null;
-      mount.addEventListener('pointerdown', (e) => { if (e.button === 0) downPos = [e.clientX, e.clientY]; });
+      mount.addEventListener('pointerdown', (e) => {
+        if (e.button === 0 && !window.__cfXformDragging) downPos = [e.clientX, e.clientY];
+        else downPos = null;
+      });
+      mount.addEventListener('pointercancel', () => { downPos = null; });
       mount.addEventListener('pointerup', (e) => {
-        if (!downPos || e.button !== 0) return;
-        if (Math.hypot(e.clientX - downPos[0], e.clientY - downPos[1]) > 5) return;
+        if (!downPos || e.button !== 0 || window.__cfXformDragging) { downPos = null; return; }
+        const moved = Math.hypot(e.clientX - downPos[0], e.clientY - downPos[1]);
+        downPos = null;
+        if (moved > 5) return;
         const rect = mount.getBoundingClientRect();
         _ptr.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
         _ptr.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
@@ -4361,25 +4518,32 @@
       });
 
       /* Keyboard Shortcuts */
+      const moveKeys = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyQ', 'KeyE', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ShiftLeft', 'ShiftRight']);
       window.addEventListener('keydown', (e) => {
         if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
-        keysDown.add(e.code);
-        if (['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyQ', 'KeyE', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) {
+        const hasMod = e.ctrlKey || e.metaKey || e.altKey;
+        const isShiftShortcut = e.shiftKey && (e.code === 'KeyS' || e.code === 'KeyD');
+        if (!hasMod && !isShiftShortcut && moveKeys.has(e.code)) {
+          if (e.code.startsWith('Arrow')) e.preventDefault();
+          keysDown.add(e.code);
           ensureLoop();
         }
         if ((e.ctrlKey || e.metaKey) && e.code === 'KeyZ') { e.preventDefault(); doUndo(); }
         else if ((e.ctrlKey || e.metaKey) && e.code === 'KeyY') { e.preventDefault(); doRedo(); }
         else if (e.shiftKey && e.code === 'KeyD') { e.preventDefault(); duplicateSelected(); }
-        else if (e.code === 'Digit1' || e.code === 'KeyG') setTool('move');
-        else if (e.code === 'Digit2' || e.code === 'KeyR') setTool('rotate');
-        else if (e.code === 'Digit3' || e.code === 'KeyS') setTool('scale');
-        else if (e.code === 'KeyH') { S.zenMode = !S.zenMode; shell.classList.toggle('zen-mode', S.zenMode); setTimeout(resizeViewport, 40); }
-        else if (e.code === 'KeyB') { S.showBBox = !S.showBBox; selectObject(S.selectedId); }
-        else if (e.code === 'KeyF') { camera.position.set(5.6, 3.8, 6.2); orbit.target.set(0, 1, 0); requestRender(); }
-        else if (e.code === 'KeyC') document.getElementById('btnToggleCamView').click();
-        else if (e.code === 'Delete' && S.selectedId) deleteObjectById(S.selectedId);
+        else if (e.shiftKey && e.code === 'KeyS') { e.preventDefault(); setTool('scale'); }
+        else if (!hasMod && (e.code === 'Digit1' || e.code === 'KeyG')) setTool('move');
+        else if (!hasMod && (e.code === 'Digit2' || e.code === 'KeyR')) setTool('rotate');
+        else if (!hasMod && e.code === 'Digit3') setTool('scale');
+        else if (!hasMod && e.code === 'KeyH') { S.zenMode = !S.zenMode; shell.classList.toggle('zen-mode', S.zenMode); setTimeout(resizeViewport, 40); }
+        else if (!hasMod && e.code === 'KeyB') { S.showBBox = !S.showBBox; selectObject(S.selectedId); }
+        else if (!hasMod && e.code === 'KeyF') frameCamera(getSelectedEntry(), 'iso');
+        else if (!hasMod && e.code === 'KeyC') document.getElementById('btnToggleCamView').click();
+        else if (!hasMod && e.code === 'Delete' && S.selectedId) deleteObjectById(S.selectedId);
       });
       window.addEventListener('keyup', (e) => { keysDown.delete(e.code); });
+      window.addEventListener('blur', () => { keysDown.clear(); });
+      document.addEventListener('visibilitychange', () => { if (document.hidden) keysDown.clear(); });
 
       /* File Inputs */
       document.getElementById('fileMesh').onchange = (e) => { if (e.target.files[0]) importMeshFile(e.target.files[0]); e.target.value = ''; };
@@ -4564,6 +4728,11 @@
               if (getComputedStyle(el).minHeight === 'auto') safeSetStyle(el, 'minHeight', '0');
             }
           });
+        });
+
+        // Never let inspector accordion/hierarchy cards squash vertically inside flex columns
+        document.querySelectorAll('#inspectorBody > .sec, #inspectorBody > .hier-group, .outliner-item, .hier-node').forEach((el) => {
+          safeSetStyle(el, 'flexShrink', '0');
         });
 
         // Prevent controls inside inspector/modal from overflowing horizontally
