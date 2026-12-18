@@ -628,6 +628,102 @@
       border: 1px solid var(--md-outline-strong); flex-shrink: 0; background: #181415;
     }
     .hier-meta { font-size: 10px; color: var(--md-on-surface-var); white-space: nowrap; flex-shrink: 0; }
+
+    /* UI Style Presets */
+    html[data-uistyle="Blender"] {
+      --radius-sm: 4px; --radius-md: 4px; --radius-lg: 6px;
+      --md-surface-dim: #1d1d1d; --md-surface: #232323;
+      --md-surface-c1: #2b2b2b; --md-surface-c2: #333333;
+      --md-surface-c3: #3e3e3e; --md-surface-c4: #494949;
+    }
+    html[data-uistyle="Blender"][data-theme="light"] {
+      --md-surface-dim: #d6d6d6; --md-surface: #e0e0e0;
+      --md-surface-c1: #ececec; --md-surface-c2: #f4f4f4;
+      --md-surface-c3: #e3e3e3; --md-surface-c4: #d4d4d4;
+    }
+    html[data-uistyle="Cinema 4D"] {
+      --radius-sm: 3px; --radius-md: 5px; --radius-lg: 8px;
+      --md-surface-dim: #1b1e23; --md-surface: #21252b;
+      --md-surface-c1: #262a31; --md-surface-c2: #2f343d;
+      --md-surface-c3: #393f4a; --md-surface-c4: #454d5b;
+      --md-outline: rgba(210, 224, 245, 0.14);
+      --md-outline-strong: rgba(210, 224, 245, 0.28);
+    }
+    html[data-uistyle="Cinema 4D"][data-theme="light"] {
+      --md-surface-dim: #d5dbe4; --md-surface: #e1e6ed;
+      --md-surface-c1: #eaeef4; --md-surface-c2: #f5f7fa;
+      --md-surface-c3: #dfe5ee; --md-surface-c4: #ced6e2;
+    }
+    html[data-uistyle="Autodesk Maya"] {
+      --radius-sm: 2px; --radius-md: 3px; --radius-lg: 4px;
+      --md-surface-dim: #2b2b2b; --md-surface: #343434;
+      --md-surface-c1: #3b3b3b; --md-surface-c2: #444444;
+      --md-surface-c3: #4e4e4e; --md-surface-c4: #5a5a5a;
+      --md-outline: rgba(255, 255, 255, 0.12);
+      --md-outline-strong: rgba(255, 255, 255, 0.24);
+    }
+    html[data-uistyle="Autodesk Maya"][data-theme="light"] {
+      --md-surface-dim: #c9ccd1; --md-surface: #d7dade;
+      --md-surface-c1: #e4e6e9; --md-surface-c2: #f1f2f4;
+      --md-surface-c3: #dbdee2; --md-surface-c4: #cbcfd4;
+    }
+    html[data-uistyle="3ds Max"] {
+      --radius-sm: 2px; --radius-md: 2px; --radius-lg: 3px;
+      --md-surface-dim: #212121; --md-surface: #2b2b2b;
+      --md-surface-c1: #323232; --md-surface-c2: #3c3c3c;
+      --md-surface-c3: #474747; --md-surface-c4: #555555;
+      --md-outline: rgba(255, 255, 255, 0.18);
+      --md-outline-strong: rgba(255, 255, 255, 0.32);
+    }
+    html[data-uistyle="3ds Max"][data-theme="light"] {
+      --md-surface-dim: #ceccc8; --md-surface: #dbd9d5;
+      --md-surface-c1: #e5e3df; --md-surface-c2: #f0eeea;
+      --md-surface-c3: #dad8d3; --md-surface-c4: #c8c6c1;
+    }
+    html[data-uistyle="Seamless 3D"] {
+      --radius-sm: 0px; --radius-md: 2px; --radius-lg: 4px;
+      --md-surface-dim: #101215; --md-surface: #15181c;
+      --md-surface-c1: #1a1e23; --md-surface-c2: #21262d;
+      --md-surface-c3: #2a3038; --md-surface-c4: #353d47;
+      --md-outline: rgba(255, 255, 255, 0.16);
+      --md-outline-strong: rgba(255, 255, 255, 0.34);
+    }
+    html[data-uistyle="Seamless 3D"][data-theme="light"] {
+      --md-surface-dim: #e2e5e9; --md-surface: #eceef1;
+      --md-surface-c1: #f4f5f7; --md-surface-c2: #ffffff;
+      --md-surface-c3: #e8ebef; --md-surface-c4: #d8dde4;
+    }
+
+    /* Studio Settings Theme Color Swatches */
+    .theme-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+    }
+    .theme-chip {
+      display: flex; align-items: center; gap: 7px; padding: 7px 8px;
+      border-radius: var(--radius-sm); border: 1px solid var(--md-outline-strong);
+      background: var(--md-surface-c1); color: var(--md-on-surface);
+      font-size: 11.5px; cursor: pointer; text-align: left; min-width: 0;
+    }
+    .theme-chip:hover { background: var(--md-surface-c3); }
+    .theme-chip.active {
+      border-color: var(--md-primary);
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+    }
+    .theme-dot {
+      width: 16px; height: 16px; border-radius: 50%; flex-shrink: 0;
+      border: 1px solid rgba(128, 128, 128, 0.55);
+    }
+    .theme-chip span.tlabel {
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .scroll-m3 {
+      scrollbar-color: var(--md-primary) transparent;
+    }
+    .scroll-m3::-webkit-scrollbar-thumb {
+      background: var(--md-primary);
+      opacity: 0.65;
+    }
   </style>
 </head>
 <body>
@@ -639,6 +735,9 @@
           <div class="brand-mark"><span class="m3-icon fill">deployed_code</span></div>
           <span>CrimsonForge 3D</span>
         </div>
+        <button class="btn btn-icon" id="btnStudioSettings" title="Settings" aria-label="Settings">
+          <span class="m3-icon">settings</span>
+        </button>
         <button class="btn btn-tonal desktop-only" id="btnImportMeshTop" title="Import Mesh">
           <span class="m3-icon">upload_file</span><span data-i18n="import">Import</span>
         </button>
@@ -998,11 +1097,16 @@
       activeFrameIdx: -1,
       graphProp: 'rotY',
       graphKeys: {
-        rotY: [{ t: 0, v: 0.1 }, { t: 0.5, v: 0.85 }, { t: 1, v: 0.1 }],
-        posY: [{ t: 0, v: 0.2 }, { t: 0.5, v: 0.78 }, { t: 1, v: 0.2 }],
-        scale: [{ t: 0, v: 0.5 }, { t: 0.5, v: 0.68 }, { t: 1, v: 0.5 }],
-        weight: [{ t: 0, v: 0.0 }, { t: 0.5, v: 1.0 }, { t: 1, v: 0.0 }],
+        rotY: [],
+        posY: [],
+        scale: [],
+        weight: [],
       },
+      /* Studio Preferences (saved in localStorage) */
+      hideGizmosWhileRender: true,
+      uiStyle: 'CF3',
+      allowPbr: true,
+      themeColor: 'Crimson',
       /* Graphics & Hardware */
       forceDefaults: true,
       qualityLevel: 15,
@@ -1074,7 +1178,7 @@
       /* Smooth Shading */
       smoothShading: true,
       /* Hierarchy Folders */
-      folders: [{ id: 'fld_models', name: 'Models', open: true, visible: true }],
+      folders: [],
       /* Mine-imator Render Settings */
       miSubsurface: 0.2,
       miGlow: 0.25,
@@ -1731,6 +1835,17 @@
     }
 
     function buildBaseMaterial(colorHex = S.bsdf.baseColor, opts = {}) {
+      if (!S.allowPbr) {
+        return new THREE.MeshPhongMaterial({
+          color: new THREE.Color(colorHex),
+          shininess: clamp((1 - (opts.roughness ?? S.bsdf.roughness)) * 180, 4, 240),
+          specular: new THREE.Color('#ffffff').multiplyScalar(0.35 + S.bsdf.reflection * 0.65),
+          emissive: new THREE.Color(S.bsdf.emission),
+          emissiveIntensity: S.bsdf.emissionStrength,
+          transparent: (opts.opacity ?? S.bsdf.alpha) < 0.99,
+          opacity: opts.opacity ?? S.bsdf.alpha,
+        });
+      }
       return new THREE.MeshPhysicalMaterial({
         color: new THREE.Color(colorHex),
         metalness: opts.metalness ?? S.bsdf.metallic,
@@ -2026,10 +2141,10 @@
       if (camera) {
         applyCameraSettings();
       }
-      scene.environment = (lightActive && S.rblxEnvSpec > 0.05) ? envTex : null;
+      scene.environment = (S.allowPbr && lightActive && S.rblxEnvSpec > 0.05) ? envTex : null;
       if (floorPlane && floorPlane.material) {
         floorPlane.material.color.set(S.theme === 'light' ? '#ddd2d4' : '#201a1c');
-        floorPlane.material.envMapIntensity = S.rblxEnvSpec;
+        floorPlane.material.envMapIntensity = S.allowPbr ? S.rblxEnvSpec : 0;
       }
       resizeViewport();
       requestRender();
@@ -2194,7 +2309,6 @@
       entry.obj.traverse((c) => {
         if (!c.isMesh || c.userData?.isOutline) return;
         const baseHex = c.userData.origColor || S.bsdf.baseColor;
-        const isHeroCore = entry.type === 'Composite' && c.geometry?.type === 'IcosahedronGeometry';
         let mat;
 
         if (pmode === 'color' || S.renderMode === 'flat') {
@@ -2209,14 +2323,20 @@
             map: texCache.paintTex || texCache.albedo,
           });
         } else if (pmode === 'shading') {
-          mat = new THREE.MeshStandardMaterial({
-            color: 0xd6d1d2, roughness: 0.7, metalness: 0.05,
-            aoMap: texCache.ao, aoMapIntensity: S.aoIntensity,
-            flatShading: flat,
-          });
+          mat = S.allowPbr
+            ? new THREE.MeshStandardMaterial({
+                color: 0xd6d1d2, roughness: 0.7, metalness: 0.05,
+                aoMap: texCache.ao, aoMapIntensity: S.aoIntensity,
+                flatShading: flat,
+              })
+            : new THREE.MeshLambertMaterial({
+                color: 0xd6d1d2,
+                aoMap: texCache.ao, aoMapIntensity: S.aoIntensity,
+                flatShading: flat,
+              });
         } else if (['gouraud', 'henry_gouraud', 'tev', 'minnaert', 'cooktorr', 'blinn_phong', 'custom'].includes(customMode)) {
           mat = compileCustomOrSpecialShader(customMode, baseHex);
-        } else if (customMode === 'phong') {
+        } else if (customMode === 'phong' || !S.allowPbr) {
           mat = new THREE.MeshPhongMaterial({
             color: new THREE.Color(baseHex),
             shininess: clamp((1 - S.bsdf.roughness) * 180, 4, 240),
@@ -2234,8 +2354,8 @@
           });
         } else {
           mat = new THREE.MeshPhysicalMaterial({
-            color: new THREE.Color(isHeroCore ? '#ff453a' : baseHex),
-            metalness: isHeroCore ? 0.1 : S.bsdf.metallic,
+            color: new THREE.Color(baseHex),
+            metalness: S.bsdf.metallic,
             roughness: clamp(S.bsdf.roughness * S.roughnessIntensity, 0.03, 1),
             clearcoat: S.bsdf.clearcoat,
             clearcoatRoughness: S.bsdf.clearcoatRough,
@@ -2244,7 +2364,7 @@
             ior: S.bsdf.ior,
             iridescence: S.bsdf.iridescence,
             anisotropy: S.bsdf.anisotropy,
-            transmission: hwInfo.isSoftware ? 0 : (isHeroCore ? 0.5 : S.bsdf.transmission),
+            transmission: hwInfo.isSoftware ? 0 : S.bsdf.transmission,
             thickness: 1.2 + S.miSubsurface * 1.5,
             attenuationColor: new THREE.Color(baseHex),
             flatShading: flat,
@@ -2257,8 +2377,8 @@
             bumpScale: S.bumpScale * (S.bumpMethod === 'parallax_occlusion' ? 1.6 : S.bumpMethod === 'relief' ? 2.0 : 1.0),
             roughnessMap: S.paintDirty ? null : (S.roughnessIntensity !== 1 ? texCache.roughness : null),
             envMapIntensity: S.bsdf.reflection * (S.ssr ? 1.45 : 1.0),
-            emissive: new THREE.Color(isHeroCore ? '#ff2b2b' : glowEmColor),
-            emissiveIntensity: (isHeroCore ? 0.45 : glowEmInt),
+            emissive: new THREE.Color(glowEmColor),
+            emissiveIntensity: glowEmInt,
             transparent: S.bsdf.alpha < 0.99 || S.bsdf.transparency > 0.01 || S.miAlphaHash,
             opacity: clamp(S.bsdf.alpha * (1 - S.bsdf.transparency), 0.05, 1),
             alphaTest: S.miAlphaHash ? 0.35 : 0,
@@ -2730,6 +2850,8 @@
 
     /* 3D Text with Detected TTF/OTF/WOFF/FNT Fonts */
     function addTextObject(textStr, fontName, colorHex = '#ff453a') {
+      const clean = (textStr || '').trim();
+      if (!clean) { toast('Enter text first'); return; }
       const c = document.createElement('canvas'); c.width = 512; c.height = 160;
       const ctx = c.getContext('2d');
       ctx.clearRect(0, 0, c.width, c.height);
@@ -2737,13 +2859,15 @@
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillStyle = colorHex;
       ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 10;
-      ctx.fillText(textStr || 'CrimsonForge', 256, 80);
+      ctx.fillText(clean, 256, 80);
       const tx = new THREE.CanvasTexture(c);
       tx.colorSpace = THREE.SRGBColorSpace;
-      const mat = new THREE.MeshStandardMaterial({ map: tx, transparent: true, side: THREE.DoubleSide, roughness: 0.3 });
+      const mat = S.allowPbr
+        ? new THREE.MeshStandardMaterial({ map: tx, transparent: true, side: THREE.DoubleSide, roughness: 0.3 })
+        : new THREE.MeshBasicMaterial({ map: tx, transparent: true, side: THREE.DoubleSide });
       const mesh = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 1.0), mat);
       mesh.position.set(0, 2.35, 1.4);
-      registerSceneObject(mesh, `Text_${(textStr || 'Label').slice(0, 12)}`, 'Text3D');
+      registerSceneObject(mesh, `Text_${clean.slice(0, 12)}`, 'Text3D');
       toast(`Added 3D Text (${fontName})`);
       renderInspector();
     }
@@ -2772,7 +2896,8 @@
 
     /* ---------- Graph-Based & Frame-Based Animation ---------- */
     function sampleGraph(prop, tNorm) {
-      const keys = S.graphKeys[prop] || [{ t: 0, v: 0 }, { t: 1, v: 1 }];
+      const keys = S.graphKeys[prop];
+      if (!keys || !keys.length) return 0.5;
       const sorted = [...keys].sort((a, b) => a.t - b.t);
       if (tNorm <= sorted[0].t) return sorted[0].v;
       if (tNorm >= sorted[sorted.length - 1].t) return sorted[sorted.length - 1].v;
@@ -2792,12 +2917,13 @@
       if (!cv) return;
       const ctx = cv.getContext('2d');
       const w = cv.width, h = cv.height;
+      const primary = getComputedStyle(document.documentElement).getPropertyValue('--md-primary').trim() || '#d32f2f';
       ctx.clearRect(0, 0, w, h);
       ctx.strokeStyle = 'rgba(255,255,255,0.08)'; ctx.lineWidth = 1;
       for (let x = 0; x <= w; x += w / 4) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
       for (let y = 0; y <= h; y += h / 2) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
       /* Curve */
-      ctx.strokeStyle = '#ff453a'; ctx.lineWidth = 2; ctx.beginPath();
+      ctx.strokeStyle = primary; ctx.lineWidth = 2; ctx.beginPath();
       for (let x = 0; x <= w; x += 2) {
         const val = sampleGraph(S.graphProp, x / w);
         const py = h - 8 - val * (h - 16);
@@ -2811,7 +2937,7 @@
       (S.graphKeys[S.graphProp] || []).forEach((k) => {
         ctx.fillStyle = '#ffffff'; ctx.beginPath();
         ctx.arc(k.t * w, h - 8 - k.v * (h - 16), 4, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = '#d32f2f'; ctx.lineWidth = 1.5; ctx.stroke();
+        ctx.strokeStyle = primary; ctx.lineWidth = 1.5; ctx.stroke();
       });
     }
 
@@ -2998,39 +3124,58 @@
     }
 
     /* ---------- Export: Custom Image (PNG/JPG/BIN RGB) & Video (MOV BT.709 / WebM) ---------- */
+    function captureGizmoVisibility() {
+      const xh = xform ? (xform.getHelper ? xform.getHelper() : xform) : null;
+      return {
+        grid: floorGrid ? floorGrid.visible : false,
+        gizmo: xh ? xh.visible : false,
+        bbox: bboxHelper ? bboxHelper.visible : false,
+      };
+    }
+    function setGizmoVisibility(vis, prev) {
+      const xh = xform ? (xform.getHelper ? xform.getHelper() : xform) : null;
+      if (floorGrid) floorGrid.visible = vis ? (prev?.grid ?? true) : false;
+      if (xh) xh.visible = vis ? (prev?.gizmo ?? true) : false;
+      if (bboxHelper) bboxHelper.visible = vis ? (prev?.bbox ?? true) : false;
+    }
+
     function exportImageRender(fmt, res) {
       const w = res, h = res;
-      const prevW = renderer.domElement.width, prevH = renderer.domElement.height;
       const prevAsp = camera.aspect;
-      camera.aspect = 1; camera.updateProjectionMatrix();
-      renderer.setSize(w, h, false);
-      if (composer) composer.setSize(w, h);
-      renderSceneFrame();
+      const prevVis = captureGizmoVisibility();
+      try {
+        if (S.hideGizmosWhileRender) setGizmoVisibility(false, prevVis);
+        camera.aspect = 1; camera.updateProjectionMatrix();
+        renderer.setSize(w, h, false);
+        if (composer) composer.setSize(w, h);
+        renderSceneFrame();
 
-      const outC = document.createElement('canvas'); outC.width = w; outC.height = h;
-      const octx = outC.getContext('2d');
-      octx.filter = renderer.domElement.style.filter || 'none';
-      octx.drawImage(renderer.domElement, 0, 0, w, h);
+        const outC = document.createElement('canvas'); outC.width = w; outC.height = h;
+        const octx = outC.getContext('2d');
+        octx.filter = renderer.domElement.style.filter || 'none';
+        octx.drawImage(renderer.domElement, 0, 0, w, h);
 
-      let url, name = `crimsonforge_${w}x${h}.${fmt}`;
-      if (fmt === 'bin') {
-        const id = octx.getImageData(0, 0, w, h).data;
-        const rgb = new Uint8Array(w * h * 3);
-        for (let i = 0; i < w * h; i++) {
-          rgb[i * 3] = id[i * 4];
-          rgb[i * 3 + 1] = id[i * 4 + 1];
-          rgb[i * 3 + 2] = id[i * 4 + 2];
+        let url, name = `crimsonforge_${w}x${h}.${fmt}`;
+        if (fmt === 'bin') {
+          const id = octx.getImageData(0, 0, w, h).data;
+          const rgb = new Uint8Array(w * h * 3);
+          for (let i = 0; i < w * h; i++) {
+            rgb[i * 3] = id[i * 4];
+            rgb[i * 3 + 1] = id[i * 4 + 1];
+            rgb[i * 3 + 2] = id[i * 4 + 2];
+          }
+          url = URL.createObjectURL(new Blob([rgb], { type: 'application/octet-stream' }));
+        } else {
+          url = outC.toDataURL(fmt === 'jpg' ? 'image/jpeg' : 'image/png', 0.94);
         }
-        url = URL.createObjectURL(new Blob([rgb], { type: 'application/octet-stream' }));
-      } else {
-        url = outC.toDataURL(fmt === 'jpg' ? 'image/jpeg' : 'image/png', 0.94);
+        const a = document.createElement('a'); a.href = url; a.download = name; a.click();
+        setTimeout(() => { if (fmt === 'bin') URL.revokeObjectURL(url); }, 1500);
+        toast(`Rendered ${name} (RGB)`);
+      } finally {
+        if (S.hideGizmosWhileRender) setGizmoVisibility(true, prevVis);
+        camera.aspect = prevAsp; camera.updateProjectionMatrix();
+        resizeViewport();
       }
-      const a = document.createElement('a'); a.href = url; a.download = name; a.click();
-      setTimeout(() => { if (fmt === 'bin') URL.revokeObjectURL(url); }, 1500);
-
-      camera.aspect = prevAsp; camera.updateProjectionMatrix();
-      resizeViewport();
-      toast(`Rendered ${name} (RGB)`);
     }
 
     function exportVideoRender(resH, secs = 3) {
@@ -3044,8 +3189,12 @@
       try { rec = new MediaRecorder(stream, { mimeType: mime }); }
       catch (e) { rec = new MediaRecorder(stream); }
       const chunks = [];
+      const prevVis = captureGizmoVisibility();
+      if (S.hideGizmosWhileRender) setGizmoVisibility(false, prevVis);
       rec.ondataavailable = (ev) => { if (ev.data.size) chunks.push(ev.data); };
       rec.onstop = () => {
+        if (S.hideGizmosWhileRender) setGizmoVisibility(true, prevVis);
+        requestRender();
         const blob = new Blob(chunks, { type: rec.mimeType || 'video/webm' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
@@ -3080,7 +3229,7 @@
       return `
         <div class="row">
           <input type="color" id="cpSwatch" value="${S.bsdf.baseColor}" />
-          <input type="text" id="cpHex" value="${S.bsdf.baseColor}" placeholder="#d32f2f" />
+          <input type="text" id="cpHex" value="${S.bsdf.baseColor}" />
         </div>
         <div class="color-palette">
           ${swatches.map((c) => `<button class="swatch-dot" data-sw="${c}" style="background:${c}" title="${c}"></button>`).join('')}
@@ -3622,7 +3771,7 @@
           <details class="sec" open>
             <summary>50 Shader Presets <span class="m3-icon">expand_more</span></summary>
             <div class="sec-body">
-              <input type="text" id="presetFilter" placeholder="Filter 50 presets..." />
+              <input type="text" id="presetFilter" aria-label="Filter presets" />
               <div class="preset-grid" id="presetGrid">
                 ${SHADER_PRESETS.map((p, i) => `
                   <button class="preset-card" data-preset="${i}">
@@ -3644,7 +3793,7 @@
                 </select>
                 <button class="btn btn-tonal small-btn" id="btnLoadShdFile">Load File</button>
               </div>
-              <textarea id="shdCode" placeholder="uniform vec3 uColor; varying vec3 vN; void main(){ gl_FragColor=vec4(uColor,1.0); }">${S.customShaderCode}</textarea>
+              <textarea id="shdCode" aria-label="Shader source">${S.customShaderCode}</textarea>
               <div class="grid-2">
                 <button class="btn btn-primary small-btn" id="btnCompileShd">Compile Shader</button>
                 <button class="btn btn-tonal small-btn" id="btnClearShd">Use Standard</button>
@@ -4035,7 +4184,7 @@
           <details class="sec" open>
             <summary>3D Text (TTF / OTF / WOFF / FNT Only) <span class="m3-icon">expand_more</span></summary>
             <div class="sec-body">
-              <div class="field"><label>Text</label><input type="text" id="txtVal" value="CrimsonForge" /></div>
+              <div class="field"><label>Text</label><input type="text" id="txtVal" value="" /></div>
               <div class="row">
                 <select id="txtFont" style="flex:1">${S.detectedFonts.map((f) => `<option>${f}</option>`).join('')}</select>
                 <input type="color" id="txtCol" value="#ff453a" />
@@ -4216,6 +4365,300 @@
       });
     }
 
+    /* ---------- Studio Settings: Themes, UI Styles, 256 Languages & localStorage ---------- */
+    const STORAGE_KEY_SETTINGS = 'cf3_studio_settings';
+    const UI_STYLES = ['CF3', 'Blender', 'Cinema 4D', 'Autodesk Maya', '3ds Max', 'Seamless 3D'];
+    const THEME_COLORS = {
+      'Crimson':            { dark: '#d32f2f', light: '#c62828', onDark: '#ffffff', onLight: '#ffffff', contDark: '#5c1010', contLight: '#ffdad6', onContDark: '#ffd9d6', onContLight: '#410002', secDark: '#ff6e66', secLight: '#9c2b27' },
+      'Orange':             { dark: '#f97316', light: '#ea580c', onDark: '#1b0d00', onLight: '#ffffff', contDark: '#5e2704', contLight: '#ffedd5', onContDark: '#fed7aa', onContLight: '#431407', secDark: '#fdba74', secLight: '#c2410c' },
+      'Hillsworth Yellow':  { dark: '#eab308', light: '#ca8a04', onDark: '#1c1500', onLight: '#1c1500', contDark: '#543e00', contLight: '#fef3c7', onContDark: '#fde68a', onContLight: '#422006', secDark: '#facc15', secLight: '#a16207' },
+      'Limi Green':         { dark: '#84cc16', light: '#65a30d', onDark: '#112000', onLight: '#ffffff', contDark: '#2f4d00', contLight: '#ecfccb', onContDark: '#d9f99d', onContLight: '#1a2e05', secDark: '#a3e635', secLight: '#4d7c0f' },
+      'Verde':              { dark: '#16a34a', light: '#15803d', onDark: '#ffffff', onLight: '#ffffff', contDark: '#0b4420', contLight: '#dcfce7', onContDark: '#bbf7d0', onContLight: '#052e16', secDark: '#4ade80', secLight: '#166534' },
+      'Blue':               { dark: '#2563eb', light: '#1d4ed8', onDark: '#ffffff', onLight: '#ffffff', contDark: '#102c6e', contLight: '#dbeafe', onContDark: '#bfdbfe', onContLight: '#172554', secDark: '#60a5fa', secLight: '#1e40af' },
+      'Russian Indigo':     { dark: '#4b49a8', light: '#3730a3', onDark: '#ffffff', onLight: '#ffffff', contDark: '#1e1c4d', contLight: '#e0e7ff', onContDark: '#c7d2fe', onContLight: '#1e1b4b', secDark: '#818cf8', secLight: '#312e81' },
+      'Imagination purple': { dark: '#9333ea', light: '#7e22ce', onDark: '#ffffff', onLight: '#ffffff', contDark: '#3f1266', contLight: '#f3e8ff', onContDark: '#e9d5ff', onContLight: '#3b0764', secDark: '#c084fc', secLight: '#6b21a8' },
+      'Chinese white':      { dark: '#f0f0ec', light: '#d4d4ce', onDark: '#18181b', onLight: '#18181b', contDark: '#3b3b37', contLight: '#f4f4f0', onContDark: '#fafaf7', onContLight: '#18181b', secDark: '#e4e4de', secLight: '#52524c' },
+    };
+
+    const RTL_LANGS = new Set(['ar', 'he', 'fa', 'ur', 'ps', 'ku', 'ckb', 'sd', 'dv', 'yi', 'ug', 'syc', 'arc', 'phn', 'xpu']);
+
+    const LANGUAGES_256 = [
+      // Living major & regional languages (1-192)
+      ['en', 'English'], ['pt', 'Português (Portuguese)'], ['es', 'Español (Spanish)'], ['fr', 'Français (French)'],
+      ['de', 'Deutsch (German)'], ['it', 'Italiano (Italian)'], ['nl', 'Nederlands (Dutch)'], ['ru', 'Русский (Russian)'],
+      ['uk', 'Українська (Ukrainian)'], ['pl', 'Polski (Polish)'], ['cs', 'Čeština (Czech)'], ['sk', 'Slovenčina (Slovak)'],
+      ['hu', 'Magyar (Hungarian)'], ['ro', 'Română (Romanian)'], ['bg', 'Български (Bulgarian)'], ['el', 'Ελληνικά (Greek)'],
+
+      ['zh', '中文 (Chinese)'], ['ja', '日本語 (Japanese)'], ['ko', '한국어 (Korean)'], ['vi', 'Tiếng Việt (Vietnamese)'],
+      ['th', 'ไทย (Thai)'], ['id', 'Bahasa Indonesia'], ['ms', 'Bahasa Melayu (Malay)'], ['tl', 'Tagalog'],
+      ['hi', 'हिन्दी (Hindi)'], ['bn', 'বাংলা (Bengali)'], ['pa', 'ਪੰਜਾਬੀ (Punjabi)'], ['gu', 'ગુજરાતી (Gujarati)'],
+      ['mr', 'मराठी (Marathi)'], ['ta', 'தமிழ் (Tamil)'], ['te', 'తెలుగు (Telugu)'], ['kn', 'ಕನ್ನಡ (Kannada)'],
+
+      ['ml', 'മലയാളം (Malayalam)'], ['si', 'සිංහල (Sinhala)'], ['ne', 'नेपाली (Nepali)'], ['my', 'မြန်မာ (Burmese)'],
+      ['km', 'ភាសាខ្មែរ (Khmer)'], ['lo', 'ລາວ (Lao)'], ['ar', 'العربية (Arabic)'], ['he', 'עברית (Hebrew)'],
+      ['fa', 'فارسی (Persian)'], ['ur', 'اردو (Urdu)'], ['tr', 'Türkçe (Turkish)'], ['az', 'Azərbaycan (Azerbaijani)'],
+      ['ka', 'ქართული (Georgian)'], ['hy', 'Հայերեն (Armenian)'], ['kk', 'Қазақ (Kazakh)'], ['uz', 'Oʻzbek (Uzbek)'],
+
+      ['ky', 'Кыргызча (Kyrgyz)'], ['tk', 'Türkmençe (Turkmen)'], ['tg', 'Тоҷикӣ (Tajik)'], ['mn', 'Монгол (Mongolian)'],
+      ['sw', 'Kiswahili (Swahili)'], ['am', 'አማርኛ (Amharic)'], ['ti', 'ትግርኛ (Tigrinya)'], ['so', 'Soomaali (Somali)'],
+      ['ha', 'Hausa'], ['yo', 'Yorùbá'], ['ig', 'Igbo'], ['zu', 'isiZulu (Zulu)'],
+      ['xh', 'isiXhosa (Xhosa)'], ['af', 'Afrikaans'], ['mg', 'Malagasy'], ['rw', 'Kinyarwanda'],
+
+      ['rn', 'Kirundi'], ['lg', 'Luganda'], ['ny', 'Chichewa'], ['sn', 'chiShona (Shona)'],
+      ['st', 'Sesotho'], ['tn', 'Setswana'], ['ts', 'Xitsonga'], ['ve', 'Tshivenḓa'],
+      ['ss', 'siSwati'], ['nr', 'isiNdebele'], ['wo', 'Wolof'], ['ff', 'Fulfulde (Fula)'],
+      ['bm', 'Bamanankan (Bambara)'], ['ee', 'Eʋegbe (Ewe)'], ['tw', 'Twi'], ['ak', 'Akan'],
+
+      ['sv', 'Svenska (Swedish)'], ['da', 'Dansk (Danish)'], ['nb', 'Norsk Bokmål'], ['nn', 'Norsk Nynorsk'],
+      ['is', 'Íslenska (Icelandic)'], ['fo', 'Føroyskt (Faroese)'], ['fi', 'Suomi (Finnish)'], ['et', 'Eesti (Estonian)'],
+      ['lv', 'Latviešu (Latvian)'], ['lt', 'Lietuvių (Lithuanian)'], ['ga', 'Gaeilge (Irish)'], ['gd', 'Gàidhlig (Scottish Gaelic)'],
+      ['cy', 'Cymraeg (Welsh)'], ['br', 'Brezhoneg (Breton)'], ['kw', 'Kernewek (Cornish)'], ['gv', 'Gaelg (Manx)'],
+
+      ['eu', 'Euskara (Basque)'], ['ca', 'Català (Catalan)'], ['gl', 'Galego (Galician)'], ['oc', 'Occitan'],
+      ['ast', 'Asturianu (Asturian)'], ['an', 'Aragonés (Aragonese)'], ['scn', 'Sicilianu (Sicilian)'], ['vec', 'Vèneto (Venetian)'],
+      ['nap', 'Nnapulitano (Neapolitan)'], ['lmo', 'Lombard'], ['pms', 'Piemontèis (Piedmontese)'], ['fur', 'Furlan (Friulian)'],
+      ['sc', 'Sardu (Sardinian)'], ['co', 'Corsu (Corsican)'], ['rm', 'Rumantsch (Romansh)'], ['lb', 'Lëtzebuergesch (Luxembourgish)'],
+
+      ['fy', 'Frysk (West Frisian)'], ['nds', 'Plattdüütsch (Low German)'], ['bar', 'Boarisch (Bavarian)'], ['gsw', 'Schwiizerdütsch (Swiss German)'],
+      ['ksh', 'Kölsch (Colognian)'], ['yi', 'ייִדיש (Yiddish)'], ['mt', 'Malti (Maltese)'], ['sq', 'Shqip (Albanian)'],
+      ['mk', 'Македонски (Macedonian)'], ['sr', 'Српски (Serbian)'], ['hr', 'Hrvatski (Croatian)'], ['bs', 'Bosanski (Bosnian)'],
+      ['sl', 'Slovenščina (Slovenian)'], ['be', 'Беларуская (Belarusian)'], ['cv', 'Чӑваш (Chuvash)'], ['tt', 'Татар (Tatar)'],
+
+      ['ba', 'Башҡорт (Bashkir)'], ['ce', 'Нохчийн (Chechen)'], ['av', 'Авар (Avar)'], ['os', 'Ирон (Ossetian)'],
+      ['ab', 'Аҧсшәа (Abkhaz)'], ['kbd', 'Адыгэбзэ (Kabardian)'], ['sah', 'Саха тыла (Yakut)'], ['tyv', 'Тыва (Tuvan)'],
+      ['bua', 'Буряад (Buryat)'], ['xal', 'Хальмг (Kalmyk)'], ['kv', 'Коми (Komi)'], ['udm', 'Удмурт (Udmurt)'],
+      ['mhr', 'Марий (Meadow Mari)'], ['myv', 'Эрзянь (Erzya)'], ['mdf', 'Мокшень (Moksha)'], ['se', 'Davvisámegiella (Northern Sami)'],
+
+      ['ps', 'پښتو (Pashto)'], ['ku', 'Kurdî (Kurmanji)'], ['ckb', 'کوردیی ناوەندی (Sorani)'], ['bal', 'بلوچی (Balochi)'],
+      ['sd', 'سنڌي (Sindhi)'], ['dv', 'ދިވެހި (Dhivehi)'], ['bo', 'བོད་ཡིག (Tibetan)'], ['dz', 'རྫོང་ཁ (Dzongkha)'],
+      ['ug', 'ئۇيغۇرچە (Uyghur)'], ['jv', 'Basa Jawa (Javanese)'], ['su', 'Basa Sunda (Sundanese)'], ['ceb', 'Cebuano'],
+      ['ilo', 'Ilokano'], ['hil', 'Hiligaynon'], ['war', 'Waray'], ['pam', 'Kapampangan'],
+
+      ['mi', 'Te Reo Māori'], ['sm', 'Gagana Samoa (Samoan)'], ['to', 'Lea Faka-Tonga (Tongan)'], ['fj', 'Na Vosa Vakaviti (Fijian)'],
+      ['haw', 'ʻŌlelo Hawaiʻi (Hawaiian)'], ['ty', 'Reo Tahiti (Tahitian)'], ['mh', 'Kajin M̧ajeļ (Marshallese)'], ['gil', 'Taetae ni Kiribati'],
+      ['ch', 'Chamoru (Chamorro)'], ['bi', 'Bislama'], ['tpi', 'Tok Pisin'], ['ht', 'Kreyòl Ayisyen (Haitian)'],
+      ['pap', 'Papiamentu'], ['srn', 'Sranantongo'], ['qu', 'Runasimi (Quechua)'], ['ay', 'Aymar Aru (Aymara)'],
+
+      ['gn', 'Avañeʼẽ (Guarani)'], ['nah', 'Nāhuatl (Nahuatl)'], ['yua', 'Maaya Tʼaan (Yucatec Maya)'], ['quc', 'Kʼicheʼ'],
+      ['nv', 'Diné Bizaad (Navajo)'], ['chr', 'ᏣᎳᎩ (Cherokee)'], ['oj', 'Anishinaabemowin (Ojibwe)'], ['cr', 'Nēhiyawēwin (Cree)'],
+      ['iu', 'ᐃᓄᒃᑎᑐᑦ (Inuktitut)'], ['kl', 'Kalaallisut (Greenlandic)'], ['dak', 'Dakhótiyapi (Dakota)'], ['lkt', 'Lakȟótiyapi (Lakota)'],
+      ['moh', 'Kanienʼkéha (Mohawk)'], ['mus', 'Mvskoke (Muscogee)'], ['cho', 'Chahta (Choctaw)'], ['arn', 'Mapudungun'],
+
+      // Classical & Dead languages (193-224)
+      ['la', 'Latina (Latin) †'], ['grc', 'Ἀρχαία Ἑλληνική (Ancient Greek) †'], ['sa', 'संस्कृतम् (Sanskrit) †'], ['pi', 'पालि (Pali) †'],
+      ['sux', 'EME.GIR (Sumerian) †'], ['akk', 'Akkadû (Akkadian) †'], ['egy', 'r n kmt (Ancient Egyptian) †'], ['hit', 'nešili (Hittite) †'],
+      ['got', '𐌲𐌿𐍄𐌹𐍃𐌺 (Gothic) †'], ['non', 'Dǫnsk tunga (Old Norse) †'], ['ang', 'Ænglisc (Old English) †'], ['cu', 'Словѣньскъ (Old Church Slavonic) †'],
+      ['syc', 'ܠܫܢܐ ܣܘܪܝܝܐ (Classical Syriac) †'], ['arc', 'ארמית (Aramaic) †'], ['phn', 'Phoenician †'], ['ett', 'Rasna (Etruscan) †'],
+
+      ['xto', 'Tocharian A †'], ['txb', 'Tocharian B †'], ['gmy', 'Mycenaean Greek (Linear B) †'], ['xlu', 'Cuneiform Luwian †'],
+      ['hlu', 'Hieroglyphic Luwian †'], ['xly', 'Lydian †'], ['xlc', 'Lycian †'], ['xpg', 'Phrygian †'],
+      ['xpu', 'Punic †'], ['osc', 'Oscan †'], ['xum', 'Umbrian †'], ['xve', 'Venetic †'],
+      ['xlp', 'Lepontic †'], ['xga', 'Galatian †'], ['xct', 'Classical Tibetan †'], ['prg', 'Prūsiskan (Old Prussian) †'],
+
+      // Dead, Historical & Endangered languages (225-240)
+      ['pox', 'Polabian †'], ['dlm', 'Dalmatian †'], ['liv', 'Līvõ kēļ (Livonian)'], ['nrn', 'Norn †'],
+      ['yol', 'Yola †'], ['xbm', 'Middle Breton †'], ['fro', 'Ancien Français (Old French) †'], ['pro', 'Old Occitan †'],
+      ['goh', 'Old High German †'], ['gmh', 'Middle High German †'], ['enm', 'Middle English †'], ['osx', 'Old Saxon †'],
+      ['odt', 'Old Dutch †'], ['pgl', 'Primitive Irish †'], ['sga', 'Old Irish †'], ['owl', 'Old Welsh †'],
+
+      // Obscure, Isolates & Constructed languages (241-256)
+      ['uby', 'Ubykh †'], ['ain', 'Ainu Itak (Ainu)'], ['ket', 'Ket'], ['bsk', 'Burushaski'],
+      ['yux', 'Southern Yukaghir'], ['niv', 'Nivkh'], ['ckt', 'Chukchi'], ['kpy', 'Koryak'],
+      ['pid', 'Pirahã'], ['hts', 'Hadza'], ['sad', 'Sandawe'], ['nmn', 'Taa (!Xóõ)'],
+      ['tli', 'Lingít (Tlingit)'], ['eo', 'Esperanto'], ['ia', 'Interlingua'], ['tlh', 'tlhIngan Hol (Klingon)']
+    ];
+
+    /* Extended core UI translations for key living & classical languages */
+    Object.assign(I18N, {
+      es: { import: 'Importar', flat: 'Plano', shading: 'Sombreado', rendered: 'Renderizado', desktop: 'PC', mobile: 'Móvil', render: 'Renderizar', tabScene: 'Escena', tabHierarchy: 'Jerarquía', tabModel: 'Modelo', tabSmoothing: 'Suavizar', tabMaterial: 'Mat/BSDF', tabLighting: 'Iluminación', tabTextures: 'UV/Tex', tabEffects: 'FX/Sim', tabCamera: 'Cámara', tabSettings: 'Ajustes', addFrame: 'Fotograma', addKey: 'Clave', weightAnim: 'Anim Peso', frameAnim: 'Animación por Fotogramas (CACAO)', graphAnim: 'Curva Gráfica', titleScene: 'Escena y Propiedades', titleHierarchy: 'Jerarquía', titleModel: 'Modelado y Modificadores', titleSmoothing: 'Sombreado Suave', titleMaterial: 'Material, Shaders y BSDF', titleLighting: 'Iluminación y Entorno', titleTextures: 'UV, Texturas y Pintura', titleEffects: 'Efectos, Partículas y Sims', titleCamera: 'Cámara y Texto', titleSettings: 'Renderizado y Calidad' },
+      fr: { import: 'Importer', flat: 'Plat', shading: 'Ombrage', rendered: 'Rendu', desktop: 'PC', mobile: 'Mobile', render: 'Rendre', tabScene: 'Scène', tabHierarchy: 'Hiérarchie', tabModel: 'Modèle', tabSmoothing: 'Lissage', tabMaterial: 'Mat/BSDF', tabLighting: 'Éclairage', tabTextures: 'UV/Tex', tabEffects: 'FX/Sim', tabCamera: 'Caméra', tabSettings: 'Réglages', addFrame: 'Image', addKey: 'Clé', weightAnim: 'Anim Poids', frameAnim: 'Animation Image par Image (CACAO)', graphAnim: 'Courbe', titleScene: 'Scène et Propriétés', titleHierarchy: 'Hiérarchie', titleModel: 'Modélisation et Modificateurs', titleSmoothing: 'Ombrage Lissé', titleMaterial: 'Matériau, Shaders et BSDF', titleLighting: 'Éclairage et Environnement', titleTextures: 'UV, Textures et Peinture', titleEffects: 'Effets, Particules et Sims', titleCamera: 'Caméra et Texte', titleSettings: 'Rendu et Qualité' },
+      de: { import: 'Import', flat: 'Flach', shading: 'Shading', rendered: 'Gerendert', desktop: 'PC', mobile: 'Mobil', render: 'Rendern', tabScene: 'Szene', tabHierarchy: 'Hierarchie', tabModel: 'Modell', tabSmoothing: 'Glätten', tabMaterial: 'Mat/BSDF', tabLighting: 'Licht', tabTextures: 'UV/Tex', tabEffects: 'FX/Sim', tabCamera: 'Kamera', tabSettings: 'Optionen', addFrame: 'Frame', addKey: 'Keyframe', weightAnim: 'Gewicht', frameAnim: 'Frame-Animation (CACAO)', graphAnim: 'Kurve', titleScene: 'Szene & Eigenschaften', titleHierarchy: 'Hierarchie', titleModel: 'Modellierung & Modifikatoren', titleSmoothing: 'Glattes Shading', titleMaterial: 'Material, Shader & BSDF', titleLighting: 'Beleuchtung & Umwelt', titleTextures: 'UV, Texturen & Malen', titleEffects: 'Effekte, Partikel & Sims', titleCamera: 'Kamera & Text', titleSettings: 'Rendering & Qualität' },
+      la: { import: 'Inferre', flat: 'Planum', shading: 'Umbra', rendered: 'Redditum', desktop: 'PC', mobile: 'Mobile', render: 'Redde', tabScene: 'Scena', tabHierarchy: 'Ordo', tabModel: 'Forma', tabSmoothing: 'Levis', tabMaterial: 'Materia', tabLighting: 'Lux', tabTextures: 'UV/Tex', tabEffects: 'Effectus', tabCamera: 'Camera', tabSettings: 'Modi', addFrame: 'Tabula', addKey: 'Clavis', weightAnim: 'Pondus', frameAnim: 'Animatio per Tabulas (CACAO)', graphAnim: 'Curva', titleScene: 'Scena et Proprietates', titleHierarchy: 'Ordo Rerum', titleModel: 'Forma et Mutatores', titleSmoothing: 'Umbra Levis', titleMaterial: 'Materia et BSDF', titleLighting: 'Lux et Caelum', titleTextures: 'UV et Texturae', titleEffects: 'Effectus et Physica', titleCamera: 'Camera et Textus', titleSettings: 'Redditio et Qualitas' },
+      ru: { import: 'Импорт', flat: 'Плоский', shading: 'Шейдинг', rendered: 'Рендер', desktop: 'ПК', mobile: 'Моб.', render: 'Рендер', tabScene: 'Сцена', tabHierarchy: 'Иерархия', tabModel: 'Модель', tabSmoothing: 'Сглаж.', tabMaterial: 'Мат/BSDF', tabLighting: 'Свет', tabTextures: 'UV/Текс', tabEffects: 'FX/Сим', tabCamera: 'Камера', tabSettings: 'Опции', addFrame: 'Кадр', addKey: 'Ключ', weightAnim: 'Вес Аним', frameAnim: 'Покадровая анимация (CACAO)', graphAnim: 'Кривая', titleScene: 'Сцена и свойства', titleHierarchy: 'Иерархия', titleModel: 'Моделирование', titleSmoothing: 'Сглаживание', titleMaterial: 'Материал и BSDF', titleLighting: 'Освещение и среда', titleTextures: 'UV и текстуры', titleEffects: 'Эффекты и симуляции', titleCamera: 'Камера и текст', titleSettings: 'Рендеринг и качество' },
+      ja: { import: '読込', flat: 'フラット', shading: 'シェード', rendered: 'レンダー', desktop: 'PC', mobile: 'モバイル', render: 'レンダー', tabScene: 'シーン', tabHierarchy: '階層', tabModel: 'モデル', tabSmoothing: 'スムーズ', tabMaterial: '質感', tabLighting: 'ライト', tabTextures: 'UV/画', tabEffects: 'FX/物理', tabCamera: 'カメラ', tabSettings: '設定', addFrame: 'フレーム', addKey: 'キー', weightAnim: 'ウェイト', frameAnim: 'フレームアニメーション (CACAO)', graphAnim: 'グラフ曲線', titleScene: 'シーンとプロパティ', titleHierarchy: '階層', titleModel: 'モデリング', titleSmoothing: 'スムーズシェーディング', titleMaterial: 'マテリアル & BSDF', titleLighting: '照明と環境', titleTextures: 'UV / テクスチャ', titleEffects: 'エフェクト / シム', titleCamera: 'カメラとテキスト', titleSettings: 'レンダー設定' },
+      zh: { import: '导入', flat: '平面', shading: '着色', rendered: '渲染', desktop: '电脑', mobile: '手机', render: '渲染', tabScene: '场景', tabHierarchy: '层级', tabModel: '模型', tabSmoothing: '平滑', tabMaterial: '材质', tabLighting: '灯光', tabTextures: 'UV/贴图', tabEffects: '特效', tabCamera: '相机', tabSettings: '设置', addFrame: '加帧', addKey: '关键帧', weightAnim: '权重动画', frameAnim: '逐帧动画 (CACAO)', graphAnim: '曲线图', titleScene: '场景与属性', titleHierarchy: '层级', titleModel: '建模与修改器', titleSmoothing: '平滑着色', titleMaterial: '材质与 BSDF', titleLighting: '灯光与环境', titleTextures: 'UV 与纹理', titleEffects: '特效与模拟', titleCamera: '相机与文字', titleSettings: '渲染与画质' },
+      ar: { import: 'استيراد', flat: 'مسطح', shading: 'تظليل', rendered: 'عرض', desktop: 'حاسوب', mobile: 'جوال', render: 'تصيير', tabScene: 'المشهد', tabHierarchy: 'التسلسل', tabModel: 'النموذج', tabSmoothing: 'تنعيم', tabMaterial: 'المادة', tabLighting: 'الإضاءة', tabTextures: 'الخامات', tabEffects: 'المؤثرات', tabCamera: 'الكاميرا', tabSettings: 'الإعدادات', addFrame: 'إطار', addKey: 'مفتاح', weightAnim: 'تحريك الوزن', frameAnim: 'تحريك الإطارات (CACAO)', graphAnim: 'المنحنى', titleScene: 'المشهد والخصائص', titleHierarchy: 'التسلسل', titleModel: 'النمذجة والمعدلات', titleSmoothing: 'التظليل الناعم', titleMaterial: 'المادة و BSDF', titleLighting: 'الإضاءة والبيئة', titleTextures: 'UV والخامات', titleEffects: 'المؤثرات والمحاكاة', titleCamera: 'الكاميرا والنص', titleSettings: 'الإعدادات والجودة' },
+      grc: { import: 'Εἰσαγωγή', flat: 'Πλάγιον', shading: 'Σκιά', rendered: 'Τέλος', desktop: 'PC', mobile: 'Κινητόν', render: 'Ποίει', tabScene: 'Σκηνή', tabHierarchy: 'Τάξις', tabModel: 'Εἶδος', tabSmoothing: 'Λεῖον', tabMaterial: 'Ὕλη', tabLighting: 'Φῶς', tabTextures: 'UV', tabEffects: 'Ἔργα', tabCamera: 'Κάμερα', tabSettings: 'Τρόποι', addFrame: 'Πίναξ', addKey: 'Κλείς', weightAnim: 'Βάρος', frameAnim: 'Κίνησις κατὰ Πίνακας (CACAO)', graphAnim: 'Καμπύλη', titleScene: 'Σκηνὴ καὶ Ἰδιότητες', titleHierarchy: 'Τάξις', titleModel: 'Πλαστική', titleSmoothing: 'Λεία Σκιά', titleMaterial: 'Ὕλη καὶ BSDF', titleLighting: 'Φῶς', titleTextures: 'UV καὶ Ὑφαί', titleEffects: 'Ἔργα καὶ Κίνησις', titleCamera: 'Κάμερα καὶ Γράμματα', titleSettings: 'Ἀπόδοσις' },
+    });
+
+    function applyThemeColor(colorName) {
+      const name = THEME_COLORS[colorName] ? colorName : 'Crimson';
+      S.themeColor = name;
+      const p = THEME_COLORS[name];
+      const isLight = S.theme === 'light';
+      const r = document.documentElement.style;
+      r.setProperty('--md-primary', isLight ? p.light : p.dark);
+      r.setProperty('--md-on-primary', isLight ? p.onLight : p.onDark);
+      r.setProperty('--md-primary-container', isLight ? p.contLight : p.contDark);
+      r.setProperty('--md-on-primary-container', isLight ? p.onContLight : p.onContDark);
+      r.setProperty('--md-secondary', isLight ? p.secLight : p.secDark);
+      r.setProperty('--md-tertiary', isLight ? p.secLight : p.onContDark);
+      if (floorGrid && Array.isArray(floorGrid.material)) {
+        floorGrid.material[0].color.set(isLight ? p.light : p.dark);
+      } else if (floorGrid && floorGrid.material && floorGrid.geometry?.attributes?.color) {
+        const colAttr = floorGrid.geometry.attributes.color;
+        const cObj = new THREE.Color(isLight ? p.light : p.dark);
+        for (let i = 0; i < Math.min(8, colAttr.count); i++) {
+          colAttr.setXYZ(i, cObj.r, cObj.g, cObj.b);
+        }
+        colAttr.needsUpdate = true;
+      }
+      drawGraphCanvas();
+    }
+
+    function applyStudioPreferences() {
+      const styleName = UI_STYLES.includes(S.uiStyle) ? S.uiStyle : 'CF3';
+      S.uiStyle = styleName;
+      document.documentElement.setAttribute('data-uistyle', styleName);
+      document.documentElement.setAttribute('lang', S.lang || 'en');
+      document.documentElement.setAttribute('dir', RTL_LANGS.has(S.lang) ? 'rtl' : 'ltr');
+      applyThemeColor(S.themeColor);
+      applyLightingAndEnv();
+      applyMaterialSystem();
+      requestRender();
+    }
+
+    function saveStudioPreferences() {
+      try {
+        localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify({
+          hideGizmosWhileRender: !!S.hideGizmosWhileRender,
+          uiStyle: S.uiStyle,
+          allowPbr: !!S.allowPbr,
+          themeColor: S.themeColor,
+          lang: S.lang,
+        }));
+        toast('Settings saved to local storage');
+      } catch (err) {
+        toast('Could not save settings');
+      }
+    }
+
+    function loadStudioPreferences() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_SETTINGS);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (typeof data.hideGizmosWhileRender === 'boolean') S.hideGizmosWhileRender = data.hideGizmosWhileRender;
+        if (data.uiStyle && UI_STYLES.includes(data.uiStyle)) S.uiStyle = data.uiStyle;
+        if (typeof data.allowPbr === 'boolean') S.allowPbr = data.allowPbr;
+        if (data.themeColor && THEME_COLORS[data.themeColor]) S.themeColor = data.themeColor;
+        if (data.lang && LANGUAGES_256.some(([code]) => code === data.lang)) S.lang = data.lang;
+      } catch (err) {}
+    }
+
+    function openStudioSettingsModal() {
+      let pendingHideGizmos = !!S.hideGizmosWhileRender;
+      let pendingUiStyle = S.uiStyle;
+      let pendingAllowPbr = !!S.allowPbr;
+      let pendingThemeColor = S.themeColor;
+      let pendingLang = S.lang;
+
+      const buildLangOptions = (filter = '') => {
+        const q = filter.trim().toLowerCase();
+        const items = q
+          ? LANGUAGES_256.filter(([c, n]) => c.toLowerCase().includes(q) || n.toLowerCase().includes(q))
+          : LANGUAGES_256;
+        return items.map(([c, n]) => `<option value="${c}" ${c === pendingLang ? 'selected' : ''}>${n} [${c}]</option>`).join('');
+      };
+
+      modalTitle.textContent = 'Settings';
+      modalBody.innerHTML = `
+        <label class="m3-switch-row" for="setHideGizmos">
+          <div class="m3-switch-label">
+            <strong>Remove gizmos &amp; grids while rendering</strong>
+            <span>Hides grid, transform gizmos, and bounding box during image and video renders</span>
+          </div>
+          <span class="m3-switch">
+            <input type="checkbox" id="setHideGizmos" ${pendingHideGizmos ? 'checked' : ''} />
+            <span class="m3-switch-track"><span class="m3-switch-thumb"></span></span>
+          </span>
+        </label>
+
+        <label class="m3-switch-row" for="setAllowPbr">
+          <div class="m3-switch-label">
+            <strong>Allow PBR</strong>
+            <span>Enables physically based materials and environment reflections</span>
+          </div>
+          <span class="m3-switch">
+            <input type="checkbox" id="setAllowPbr" ${pendingAllowPbr ? 'checked' : ''} />
+            <span class="m3-switch-track"><span class="m3-switch-thumb"></span></span>
+          </span>
+        </label>
+
+        <div class="field">
+          <label for="setUiStyle">UI Style</label>
+          <select id="setUiStyle">
+            ${UI_STYLES.map((st) => `<option value="${st}" ${st === pendingUiStyle ? 'selected' : ''}>${st}</option>`).join('')}
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Theme Color</label>
+          <div class="theme-grid" id="setThemeGrid">
+            ${Object.keys(THEME_COLORS).map((name) => {
+              const sw = THEME_COLORS[name][S.theme === 'light' ? 'light' : 'dark'];
+              return `
+                <button type="button" class="theme-chip ${name === pendingThemeColor ? 'active' : ''}" data-tcol="${name}">
+                  <span class="theme-dot" style="background:${sw}"></span>
+                  <span class="tlabel">${name}</span>
+                </button>`;
+            }).join('')}
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="setLangFilter">Language (${LANGUAGES_256.length} languages)</label>
+          <input type="text" id="setLangFilter" aria-label="Filter languages" />
+          <select id="setLangSelect" size="6" style="height:142px;padding:4px;" class="scroll-m3">
+            ${buildLangOptions('')}
+          </select>
+        </div>`;
+
+      modalFoot.innerHTML = `
+        <button class="btn btn-tonal" id="btnCancelStudioSet">Cancel</button>
+        <button class="btn btn-primary" id="btnSaveStudioSet"><span class="m3-icon" style="font-size:16px">save</span>Save</button>`;
+
+      bind('setHideGizmos', 'change', (e) => { pendingHideGizmos = e.target.checked; });
+      bind('setAllowPbr', 'change', (e) => { pendingAllowPbr = e.target.checked; });
+      bind('setUiStyle', 'change', (e) => {
+        pendingUiStyle = e.target.value;
+        document.documentElement.setAttribute('data-uistyle', pendingUiStyle);
+      });
+      document.querySelectorAll('#setThemeGrid [data-tcol]').forEach((btn) => {
+        btn.onclick = () => {
+          pendingThemeColor = btn.dataset.tcol;
+          document.querySelectorAll('#setThemeGrid [data-tcol]').forEach((x) => x.classList.toggle('active', x === btn));
+          applyThemeColor(pendingThemeColor);
+        };
+      });
+      bind('setLangFilter', 'input', (e) => {
+        const sel = document.getElementById('setLangSelect');
+        if (sel) sel.innerHTML = buildLangOptions(e.target.value);
+      });
+      bind('setLangSelect', 'change', (e) => {
+        if (e.target.value) pendingLang = e.target.value;
+      });
+      bind('btnCancelStudioSet', 'click', () => {
+        applyStudioPreferences();
+        modalBg.classList.remove('open');
+      });
+      bind('btnSaveStudioSet', 'click', () => {
+        const sel = document.getElementById('setLangSelect');
+        if (sel && sel.value) pendingLang = sel.value;
+        S.hideGizmosWhileRender = pendingHideGizmos;
+        S.uiStyle = pendingUiStyle;
+        S.allowPbr = pendingAllowPbr;
+        S.themeColor = pendingThemeColor;
+        S.lang = pendingLang;
+        applyStudioPreferences();
+        applyI18n();
+        saveStudioPreferences();
+        modalBg.classList.remove('open');
+      });
+
+      modalBg.classList.add('open');
+    }
+
     function openShortcutsModal() {
       modalTitle.textContent = 'Shortcuts & Controls';
       modalBody.innerHTML = `
@@ -4242,7 +4685,9 @@
     /* ---------- Global UI & Input Wiring ---------- */
     function applyI18n() {
       document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
-      document.getElementById('btnLang').textContent = S.lang.toUpperCase();
+      document.getElementById('btnLang').textContent = (S.lang || 'en').toUpperCase().slice(0, 4);
+      document.documentElement.setAttribute('lang', S.lang || 'en');
+      document.documentElement.setAttribute('dir', RTL_LANGS.has(S.lang) ? 'rtl' : 'ltr');
       renderInspector();
     }
 
@@ -4298,6 +4743,8 @@
       bind('btnUiDesktop', 'click', () => setUi('desktop'));
       bind('btnUiMobile', 'click', () => setUi('mobile'));
 
+      bind('btnStudioSettings', 'click', openStudioSettingsModal);
+
       /* Light / Dark Theme */
       bind('btnTheme', 'click', () => {
         S.theme = S.theme === 'dark' ? 'light' : 'dark';
@@ -4305,15 +4752,12 @@
         document.getElementById('themeIcon').textContent = S.theme === 'dark' ? 'dark_mode' : 'light_mode';
         if (S.theme === 'light') { S.skyTop = '#a9b8cf'; S.skyBottom = '#f0e2e3'; S.rblxFogColor = '#ebdcdc'; }
         else { S.skyTop = '#241820'; S.skyBottom = '#4e1f24'; S.rblxFogColor = '#261e20'; }
+        applyThemeColor(S.themeColor);
         applyLightingAndEnv();
       });
 
-      /* Portuguese / English Switch */
-      bind('btnLang', 'click', () => {
-        S.lang = S.lang === 'en' ? 'pt' : 'en';
-        applyI18n();
-        toast(S.lang === 'pt' ? 'Idioma: Português' : 'Language: English');
-      });
+      /* Language quick button opens full 256-language selector in Settings */
+      bind('btnLang', 'click', openStudioSettingsModal);
 
       /* Synced Scrollable Tabs (Rail + Horizontal Inspector Strip) */
       const navRailEl = document.getElementById('navRail');
@@ -4571,6 +5015,7 @@
     }
 
     /* ---------- Boot ---------- */
+    loadStudioPreferences();
     if (window.innerWidth <= 768) {
       S.uiMode = 'mobile';
       document.documentElement.setAttribute('data-ui', 'mobile');
@@ -4582,7 +5027,8 @@
       wireGlobalEvents();
       document.getElementById('btnLightSwitch').classList.add('active');
       document.getElementById('btnShadeSwitch').classList.add('active');
-      renderInspector();
+      applyStudioPreferences();
+      applyI18n();
       renderFramesStrip();
       drawGraphCanvas();
       requestRender();
