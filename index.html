@@ -4925,69 +4925,7 @@
       }
 
       if (S.tab === 'ai') {
-        tickChipCurrency(true);
-        const locked = isAiLocked();
-        const msgHtml = S.aiMessages.length
-          ? S.aiMessages.map((m) => {
-              const acts = Array.isArray(m.actions) && m.actions.length
-                ? `<div class="ai-msg-actions">${m.actions.map((a) => `<span class="ai-act-tag">${escAiHtml(a)}</span>`).join('')}</div>`
-                : '';
-              return `<div class="ai-msg ${m.role}">${escAiHtml(m.text)}${acts}</div>`;
-            }).join('')
-          : `<div class="ai-empty"><span class="m3-icon" style="font-size:28px;color:var(--md-primary)">smart_toy</span><span>Describe any scene, object, light, material, shader, or camera change and press Send.</span></div>`;
-        bodyEl.innerHTML = `
-          <div class="ai-wrap">
-            <div class="ai-chip-card">
-              <div class="ai-chip-main">
-                ${chipSvg(28)}
-                <div>
-                  <div class="ai-chip-count" id="aiChipCount">${chipState.chips}</div>
-                  <div class="ai-chip-sub">Chips · ${CHIP_COST} per message</div>
-                </div>
-              </div>
-              <div class="ai-chip-timer">
-                <span id="aiTimerLabel">${chipState.chips === 0 ? 'Reset to 128 in' : '+700 chips in'}</span>
-                <strong id="aiChipTimer">${formatChipTimer()}</strong>
-              </div>
-            </div>
-            <div class="ai-lock-banner ${locked ? '' : 'hidden'}" id="aiLockBanner">
-              <span class="m3-icon" style="font-size:18px;flex-shrink:0">lock</span>
-              <span id="aiLockText">Out of chips. AI messaging unlocks in ${formatChipTimer()} (resets to ${CHIP_DEFAULT} chips).</span>
-            </div>
-            <div class="ai-messages scroll-m3" id="aiMessages">${msgHtml}</div>
-            <div class="ai-composer">
-              <label for="aiPrompt" style="font-size:11px;font-weight:700;color:var(--md-on-surface-var);">Message Gemini AI</label>
-              <textarea id="aiPrompt" class="ai-prompt" rows="3" ${locked || S.aiBusy ? 'disabled' : ''}></textarea>
-              <div class="ai-composer-bar">
-                <button class="btn btn-tonal small-btn" id="btnAiClear" type="button"><span class="m3-icon" style="font-size:15px">delete_sweep</span>Clear</button>
-                <button class="btn btn-primary small-btn ai-send-btn" id="btnAiSend" type="button" ${locked || S.aiBusy ? 'disabled' : ''}>
-                  <span class="m3-icon" style="font-size:16px">${S.aiBusy ? 'hourglass_top' : 'send'}</span>
-                  <span>${S.aiBusy ? 'Sending...' : 'Send'}</span>
-                  ${chipSvg(13)}
-                  <span>${CHIP_COST}</span>
-                </button>
-              </div>
-            </div>
-          </div>`;
-        const promptEl = document.getElementById('aiPrompt');
-        const listEl = document.getElementById('aiMessages');
-        if (listEl) listEl.scrollTop = listEl.scrollHeight;
-        if (promptEl) {
-          promptEl.value = S.aiDraft || '';
-          promptEl.addEventListener('input', (e) => { S.aiDraft = e.target.value; });
-          promptEl.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' && !e.shiftKey) {
-              e.preventDefault();
-              sendAiMessage();
-            }
-          });
-        }
-        bind('btnAiSend', 'click', sendAiMessage);
-        bind('btnAiClear', 'click', () => {
-          S.aiMessages = [];
-          renderInspector();
-          toast('AI chat cleared');
-        });
+        if (window.__cf3AiEngine) window.__cf3AiEngine.renderTab(bodyEl);
       }
 
       if (S.tab === 'settings') {
@@ -5077,418 +5015,34 @@
       toast(`Duplicated ${entry.name}`);
     }
 
-    /* ---------- Chip Currency & Gemini AI Assistant ---------- */
-    const STORAGE_KEY_CHIPS = 'cf3_ai_chips_v1';
-    const CHIP_DEFAULT = 128;
-    const CHIP_COST = 5;
-    const CHIP_BONUS = 700;
-    const CHIP_INTERVAL_MS = 20 * 60 * 1000;
-    let chipState = { chips: CHIP_DEFAULT, nextRefillAt: Date.now() + CHIP_INTERVAL_MS, lockUntil: 0 };
-    let chipIntervalId = 0;
-
-    const chipSvg = (size = 16) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5" fill="currentColor" fill-opacity="0.18"></rect><rect x="9.5" y="9.5" width="5" height="5" rx="0.8" fill="currentColor"></rect><line x1="9" y1="2.5" x2="9" y2="6"></line><line x1="15" y1="2.5" x2="15" y2="6"></line><line x1="9" y1="18" x2="9" y2="21.5"></line><line x1="15" y1="18" x2="15" y2="21.5"></line><line x1="2.5" y1="9" x2="6" y2="9"></line><line x1="2.5" y1="15" x2="6" y2="15"></line><line x1="18" y1="9" x2="21.5" y2="9"></line><line x1="18" y1="15" x2="21.5" y2="15"></line></svg>`;
-    const escAiHtml = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-
-    function saveChipState() {
-      try { localStorage.setItem(STORAGE_KEY_CHIPS, JSON.stringify(chipState)); } catch (_e) {}
-    }
-
-    function loadChipState() {
-      const now = Date.now();
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY_CHIPS);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          const chips = Number.isFinite(Number(parsed.chips)) ? Math.max(0, Math.floor(Number(parsed.chips))) : CHIP_DEFAULT;
-          const nextRefillAt = Number.isFinite(Number(parsed.nextRefillAt)) ? Number(parsed.nextRefillAt) : now + CHIP_INTERVAL_MS;
-          const lockUntil = Number.isFinite(Number(parsed.lockUntil)) ? Math.max(0, Number(parsed.lockUntil)) : 0;
-          chipState = { chips, nextRefillAt, lockUntil };
-          if (chipState.chips === 0 && chipState.lockUntil === 0) {
-            chipState.lockUntil = now + CHIP_INTERVAL_MS;
-            chipState.nextRefillAt = chipState.lockUntil;
-          }
-          return;
-        }
-      } catch (_e) {}
-      chipState = { chips: CHIP_DEFAULT, nextRefillAt: now + CHIP_INTERVAL_MS, lockUntil: 0 };
-      saveChipState();
-    }
-
-    function isAiLocked() {
-      return chipState.chips <= 0 || chipState.lockUntil > Date.now();
-    }
-
-    function formatChipTimer() {
-      const now = Date.now();
-      const target = chipState.chips === 0 && chipState.lockUntil > 0 ? chipState.lockUntil : chipState.nextRefillAt;
-      const ms = Math.max(0, target - now);
-      const totalSec = Math.ceil(ms / 1000);
-      const mm = Math.floor(totalSec / 60);
-      const ss = totalSec % 60;
-      return `${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
-    }
-
-    function syncChipUi() {
-      const locked = isAiLocked();
-      const low = !locked && chipState.chips < CHIP_COST;
-      const hdrCnt = document.getElementById('hdrChipCount');
-      const hdrBadge = document.getElementById('btnChipBadge');
-      if (hdrCnt) hdrCnt.textContent = String(chipState.chips);
-      if (hdrBadge) {
-        hdrBadge.classList.toggle('locked', locked);
-        hdrBadge.classList.toggle('low', low);
-        hdrBadge.title = locked
-          ? `Out of chips · Unlocks in ${formatChipTimer()}`
-          : `${chipState.chips} chips · ${chipState.chips === 0 ? 'Reset' : '+700'} in ${formatChipTimer()}`;
-      }
-      const aiCnt = document.getElementById('aiChipCount');
-      const aiTimer = document.getElementById('aiChipTimer');
-      const aiTimerLbl = document.getElementById('aiTimerLabel');
-      const lockBanner = document.getElementById('aiLockBanner');
-      const lockText = document.getElementById('aiLockText');
-      const promptEl = document.getElementById('aiPrompt');
-      const sendBtn = document.getElementById('btnAiSend');
-      const formatted = formatChipTimer();
-      if (aiCnt) aiCnt.textContent = String(chipState.chips);
-      if (aiTimer) aiTimer.textContent = formatted;
-      if (aiTimerLbl) aiTimerLbl.textContent = chipState.chips === 0 ? 'Reset to 128 in' : '+700 chips in';
-      if (lockBanner) lockBanner.classList.toggle('hidden', !locked);
-      if (lockText) lockText.textContent = `Out of chips. AI messaging unlocks in ${formatted} (resets to ${CHIP_DEFAULT} chips).`;
-      if (promptEl) promptEl.disabled = locked || S.aiBusy;
-      if (sendBtn) sendBtn.disabled = locked || S.aiBusy;
-    }
-
-    function tickChipCurrency(silent = false) {
-      const now = Date.now();
-      let changed = false;
-      if (chipState.lockUntil > 0 && now >= chipState.lockUntil) {
-        chipState.lockUntil = 0;
-        if (chipState.chips === 0) {
-          chipState.chips = CHIP_DEFAULT;
-          chipState.nextRefillAt = now + CHIP_INTERVAL_MS;
-          if (!silent) toast(`AI unlocked · Chips reset to ${CHIP_DEFAULT}`);
-        }
-        changed = true;
-      } else if (now >= chipState.nextRefillAt) {
-        if (chipState.chips === 0) {
-          if (chipState.lockUntil <= now) {
-            chipState.chips = CHIP_DEFAULT;
-            chipState.lockUntil = 0;
-            chipState.nextRefillAt = now + CHIP_INTERVAL_MS;
-            if (!silent) toast(`Chips reset to ${CHIP_DEFAULT}`);
-            changed = true;
-          }
-        } else {
-          chipState.chips += CHIP_BONUS;
-          chipState.nextRefillAt = now + CHIP_INTERVAL_MS;
-          if (!silent) toast(`+${CHIP_BONUS} chips added`);
-          changed = true;
-        }
-      }
-      if (changed) saveChipState();
-      syncChipUi();
-    }
-
-    function spendChipsForMessage() {
-      const cost = Math.min(chipState.chips, CHIP_COST);
-      chipState.chips = Math.max(0, chipState.chips - cost);
-      if (chipState.chips === 0) {
-        const unlockAt = Date.now() + CHIP_INTERVAL_MS;
-        chipState.lockUntil = unlockAt;
-        chipState.nextRefillAt = unlockAt;
-        toast('Out of chips · AI locked for 20 minutes');
-      }
-      saveChipState();
-      syncChipUi();
-    }
-
-    function initChipCurrency() {
-      loadChipState();
-      tickChipCurrency(true);
-      if (chipIntervalId) clearInterval(chipIntervalId);
-      chipIntervalId = setInterval(() => tickChipCurrency(false), 1000);
-    }
-
-    function findObjectForAi(target) {
-      if (!target) return getSelectedEntry();
-      const q = String(target).trim().toLowerCase();
-      return S.objects.find((o) => o.id.toLowerCase() === q)
-        || S.objects.find((o) => o.name.toLowerCase() === q)
-        || S.objects.find((o) => o.name.toLowerCase().includes(q))
-        || null;
-    }
-
-    function applyColorToEntryObj(entry, hex) {
-      if (!entry || !hex) return;
-      if (entry.obj?.userData?.pointLight) {
-        entry.obj.userData.pointLight.color.set(hex);
-      } else if (entry.obj?.userData?.hemiLight) {
-        entry.obj.userData.hemiLight.color.set(hex);
-      } else {
-        entry.baseColor = hex;
-        S.bsdf.baseColor = hex;
-        entry.obj?.traverse?.((c) => {
-          if (c.isMesh && !c.userData?.isGizmo && c.material && c.material.color) {
-            c.material.color.set(hex);
-          }
-        });
-      }
-    }
-
-    function buildAiSceneSnapshot() {
-      const r2 = (n) => Math.round((Number(n) || 0) * 100) / 100;
-      const objects = S.objects.slice(0, 40).map((o) => {
-        const info = {
-          id: o.id,
-          name: o.name,
-          type: o.type,
-          visible: o.visible !== false,
-          position: [r2(o.obj.position.x), r2(o.obj.position.y), r2(o.obj.position.z)],
-          rotationDeg: [
-            r2(THREE.MathUtils.radToDeg(o.obj.rotation.x)),
-            r2(THREE.MathUtils.radToDeg(o.obj.rotation.y)),
-            r2(THREE.MathUtils.radToDeg(o.obj.rotation.z)),
-          ],
-          scale: [r2(o.obj.scale.x), r2(o.obj.scale.y), r2(o.obj.scale.z)],
-        };
-        if (o.obj.userData?.pointLight) {
-          info.color = '#' + o.obj.userData.pointLight.color.getHexString();
-          info.intensity = r2(o.obj.userData.pointLight.intensity);
-        } else if (o.obj.userData?.hemiLight) {
-          info.skyColor = '#' + o.obj.userData.hemiLight.color.getHexString();
-          info.groundColor = '#' + o.obj.userData.hemiLight.groundColor.getHexString();
-          info.intensity = r2(o.obj.userData.hemiLight.intensity);
-        } else if (o.obj.userData?.camObj) {
-          info.fov = r2(o.obj.userData.camObj.fov);
-        } else {
-          info.color = o.baseColor || S.bsdf.baseColor;
-        }
-        return info;
-      });
-      return {
-        selectedId: S.selectedId,
-        objectCount: S.objects.length,
-        objects,
-        folders: S.folders.map((f) => ({ id: f.id, name: f.name })),
-        shadingModel: S.shadingModel,
-        smoothShading: !!S.smoothShading,
-        allowPbr: !!S.allowPbr,
-        themeColor: S.themeColor,
-        glow: { enabled: !!S.glowEnabled, strength: r2(S.glowStrength), radius: r2(S.glowRadius), threshold: r2(S.glowThreshold), color: S.glowColor },
-        lighting: { skyTop: S.skyTop, skyBottom: S.skyBottom, fogColor: S.rblxFogColor, fogDensity: S.fogDensity, brightness: r2(S.rblxBrightness), clockTime: r2(S.rblxClockTime), exposure: r2(S.rblxExposure) },
-        material: { baseColor: S.bsdf.baseColor, roughness: r2(S.bsdf.roughness), metallic: r2(S.bsdf.metallic), transparency: r2(S.bsdf.transparency), reflection: r2(S.bsdf.reflection) },
-        camera: camera ? { position: [r2(camera.position.x), r2(camera.position.y), r2(camera.position.z)], fov: r2(camera.fov), target: orbit ? [r2(orbit.target.x), r2(orbit.target.y), r2(orbit.target.z)] : [0, 1, 0] } : null,
-        shader: { lang: S.customShaderLang, active: !!S.customShaderActive },
-      };
-    }
-
-    function applyAiActions(actions) {
-      const done = [];
-      if (!Array.isArray(actions)) return done;
-      let needsMat = false;
-      let needsLight = false;
-      for (const act of actions) {
-        if (!act || !act.type) continue;
-        const type = String(act.type).toLowerCase();
-        try {
-          if (type === 'add_object') {
-            const k = String(act.kind || 'cube').toLowerCase();
-            if (k === 'pointlight' || k === 'point_light' || k === 'light') addPointLightObject();
-            else if (k === 'hemilight' || k === 'hemi_light' || k === 'hemispherelight') addHemiLightObject();
-            else if (k === 'camera' || k === 'cam') addCameraObject();
-            else if (k === 'text') addTextObject(act.text || 'Text', S.detectedFonts[0] || 'Plus Jakarta Sans', act.color || '#ff453a');
-            else if (k === 'sphere' || k === 'cone' || k === 'pyramid' || k === 'bspline' || k === 'cube') addPrimitive(k);
-            else addPrimitive('cube');
-            const created = getSelectedEntry();
-            if (created) {
-              if (act.name) created.name = String(act.name);
-              if (Array.isArray(act.position) && act.position.length >= 3) created.obj.position.set(Number(act.position[0]) || 0, Number(act.position[1]) || 0, Number(act.position[2]) || 0);
-              if (Array.isArray(act.rotation) && act.rotation.length >= 3) created.obj.rotation.set(THREE.MathUtils.degToRad(Number(act.rotation[0]) || 0), THREE.MathUtils.degToRad(Number(act.rotation[1]) || 0), THREE.MathUtils.degToRad(Number(act.rotation[2]) || 0));
-              if (Array.isArray(act.scale) && act.scale.length >= 3) created.obj.scale.set(Math.max(0.05, Number(act.scale[0]) || 1), Math.max(0.05, Number(act.scale[1]) || 1), Math.max(0.05, Number(act.scale[2]) || 1));
-              if (act.color) applyColorToEntryObj(created, act.color);
-              if (act.skyColor && created.obj.userData?.hemiLight) created.obj.userData.hemiLight.color.set(act.skyColor);
-              if (act.groundColor && created.obj.userData?.hemiLight) created.obj.userData.hemiLight.groundColor.set(act.groundColor);
-              if (Number.isFinite(Number(act.intensity))) {
-                if (created.obj.userData?.pointLight) created.obj.userData.pointLight.intensity = Number(act.intensity);
-                if (created.obj.userData?.hemiLight) created.obj.userData.hemiLight.intensity = Number(act.intensity);
-              }
-              if (Number.isFinite(Number(act.fov)) && created.obj.userData?.camObj) {
-                created.obj.userData.camObj.fov = clamp(Number(act.fov), 15, 120);
-                created.obj.userData.camObj.updateProjectionMatrix();
-              }
-              done.push(`Added ${created.name}`);
-              needsMat = true;
-            }
-          } else if (type === 'update_object') {
-            const entry = findObjectForAi(act.target);
-            if (!entry) continue;
-            if (act.name) entry.name = String(act.name);
-            if (Array.isArray(act.position) && act.position.length >= 3) entry.obj.position.set(Number(act.position[0]) || 0, Number(act.position[1]) || 0, Number(act.position[2]) || 0);
-            if (Array.isArray(act.rotation) && act.rotation.length >= 3) entry.obj.rotation.set(THREE.MathUtils.degToRad(Number(act.rotation[0]) || 0), THREE.MathUtils.degToRad(Number(act.rotation[1]) || 0), THREE.MathUtils.degToRad(Number(act.rotation[2]) || 0));
-            if (Array.isArray(act.scale) && act.scale.length >= 3) entry.obj.scale.set(Math.max(0.05, Number(act.scale[0]) || 1), Math.max(0.05, Number(act.scale[1]) || 1), Math.max(0.05, Number(act.scale[2]) || 1));
-            if (typeof act.flag === 'boolean') { entry.visible = act.flag; entry.obj.visible = act.flag; }
-            if (act.color) applyColorToEntryObj(entry, act.color);
-            if (act.skyColor && entry.obj.userData?.hemiLight) entry.obj.userData.hemiLight.color.set(act.skyColor);
-            if (act.groundColor && entry.obj.userData?.hemiLight) entry.obj.userData.hemiLight.groundColor.set(act.groundColor);
-            if (Number.isFinite(Number(act.intensity))) {
-              if (entry.obj.userData?.pointLight) entry.obj.userData.pointLight.intensity = Number(act.intensity);
-              if (entry.obj.userData?.hemiLight) entry.obj.userData.hemiLight.intensity = Number(act.intensity);
-            }
-            if (Number.isFinite(Number(act.fov)) && entry.obj.userData?.camObj) {
-              entry.obj.userData.camObj.fov = clamp(Number(act.fov), 15, 120);
-              entry.obj.userData.camObj.updateProjectionMatrix();
-            }
-            if (Number.isFinite(Number(act.roughness))) S.bsdf.roughness = clamp(Number(act.roughness), 0, 1);
-            if (Number.isFinite(Number(act.metalness))) S.bsdf.metallic = clamp(Number(act.metalness), 0, 1);
-            done.push(`Updated ${entry.name}`);
-            needsMat = true;
-          } else if (type === 'delete_object') {
-            const entry = findObjectForAi(act.target);
-            if (entry) { const nm = entry.name; deleteObjectById(entry.id); done.push(`Deleted ${nm}`); }
-          } else if (type === 'duplicate_object') {
-            const entry = findObjectForAi(act.target);
-            if (entry) { selectObject(entry.id); duplicateSelected(); done.push(`Duplicated ${entry.name}`); }
-          } else if (type === 'select_object') {
-            const entry = findObjectForAi(act.target);
-            if (entry) { selectObject(entry.id); done.push(`Selected ${entry.name}`); }
-          } else if (type === 'set_material') {
-            if (act.shadingModel) S.shadingModel = String(act.shadingModel).toLowerCase();
-            if (act.color) S.bsdf.baseColor = act.color;
-            if (Number.isFinite(Number(act.roughness))) S.bsdf.roughness = clamp(Number(act.roughness), 0, 1);
-            if (Number.isFinite(Number(act.metalness))) S.bsdf.metallic = clamp(Number(act.metalness), 0, 1);
-            if (Number.isFinite(Number(act.transparency))) S.bsdf.transparency = clamp(Number(act.transparency), 0, 1);
-            if (Number.isFinite(Number(act.reflection))) S.bsdf.reflection = clamp(Number(act.reflection), 0, 1);
-            S.customShaderActive = false;
-            needsMat = true;
-            done.push(`Material updated`);
-          } else if (type === 'set_glow') {
-            if (typeof act.flag === 'boolean') S.glowEnabled = act.flag;
-            if (Number.isFinite(Number(act.strength))) S.glowStrength = clamp(Number(act.strength), 0, 3);
-            if (Number.isFinite(Number(act.radius))) S.glowRadius = clamp(Number(act.radius), 0, 1.5);
-            if (Number.isFinite(Number(act.threshold))) S.glowThreshold = clamp(Number(act.threshold), 0, 1.5);
-            if (act.color) S.glowColor = act.color;
-            const glowBtn = document.getElementById('btnGlowTop');
-            if (glowBtn) glowBtn.classList.toggle('active', S.glowEnabled);
-            needsMat = true;
-            done.push(S.glowEnabled ? 'Glow ON' : 'Glow OFF');
-          } else if (type === 'set_lighting') {
-            if (act.skyColor) S.skyTop = act.skyColor;
-            if (act.groundColor) S.skyBottom = act.groundColor;
-            if (act.color) S.rblxFogColor = act.color;
-            if (Number.isFinite(Number(act.intensity))) S.rblxBrightness = clamp(Number(act.intensity), 0, 10);
-            if (Number.isFinite(Number(act.exposure))) S.rblxExposure = clamp(Number(act.exposure), -2, 2);
-            if (Number.isFinite(Number(act.fogDensity))) S.fogDensity = clamp(Number(act.fogDensity), 0, 0.25);
-            needsLight = true;
-            done.push('Lighting updated');
-          } else if (type === 'set_smoothing') {
-            if (typeof act.flag === 'boolean') {
-              S.smoothShading = act.flag;
-              S.objects.forEach((o) => applySmoothShadingToEntry(o, act.flag));
-              done.push(act.flag ? 'Smooth shading ON' : 'Smooth shading OFF');
-            }
-            if (String(act.kind || '').toLowerCase() === 'subdivide') {
-              applyModelingOp('catmull');
-              done.push('Subdivided mesh');
-            }
-          } else if (type === 'set_camera') {
-            if (Number.isFinite(Number(act.fov)) && camera) {
-              S.camFov = clamp(Number(act.fov), 15, 120);
-              camera.fov = S.camFov;
-              camera.updateProjectionMatrix();
-            }
-            if (act.preset) {
-              const p = String(act.preset).toLowerCase();
-              frameCamera(getSelectedEntry(), p === 'iso' || p === 'reset' ? null : p);
-            } else if (Array.isArray(act.position) && act.position.length >= 3 && camera) {
-              camera.position.set(Number(act.position[0]) || 0, Number(act.position[1]) || 0, Number(act.position[2]) || 0);
-              if (Array.isArray(act.target) && act.target.length >= 3 && orbit) {
-                orbit.target.set(Number(act.target[0]) || 0, Number(act.target[1]) || 0, Number(act.target[2]) || 0);
-              }
-              orbit?.update();
-            }
-            done.push('Camera updated');
-          } else if (type === 'set_shader') {
-            if (act.lang) S.customShaderLang = String(act.lang);
-            if (typeof act.text === 'string') S.customShaderCode = act.text;
-            S.customShaderActive = typeof act.flag === 'boolean' ? act.flag : true;
-            needsMat = true;
-            done.push(`${S.customShaderLang} shader applied`);
-          } else if (type === 'add_folder') {
-            const fname = String(act.name || 'Folder');
-            S.folders.push({ id: 'fld_' + Date.now() + '_' + Math.floor(Math.random() * 100), name: fname });
-            done.push(`Folder: ${fname}`);
-          } else if (type === 'set_theme') {
-            if (act.color && THEME_COLORS[act.color]) {
-              applyThemeColor(act.color);
-              done.push(`Theme: ${act.color}`);
-            }
-          } else if (type === 'clear_scene') {
-            const ids = S.objects.map((o) => o.id);
-            ids.forEach((id) => deleteObjectById(id));
-            done.push('Scene cleared');
-          }
-        } catch (_e) {}
-      }
-      if (needsLight) applyLightingAndEnv();
-      if (needsMat) applyMaterialSystem();
-      requestRender();
-      return done;
-    }
-
-    async function sendAiMessage() {
-      if (S.aiBusy) return;
-      tickChipCurrency(false);
-      if (isAiLocked()) {
-        toast(`Out of chips · Unlocks in ${formatChipTimer()}`);
-        return;
-      }
-      const promptEl = document.getElementById('aiPrompt');
-      const text = String(promptEl ? promptEl.value : S.aiDraft).trim();
-      if (!text) return;
-
-      const historySnapshot = S.aiMessages
-        .filter((m) => m.role === 'user' || m.role === 'assistant')
-        .slice(-8)
-        .map((m) => ({ role: m.role, text: m.text }));
-
-      S.aiDraft = '';
-      S.aiMessages.push({ role: 'user', text });
-      S.aiBusy = true;
-      renderInspector();
-
-      try {
-        const resp = await fetch('/api/ai', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            prompt: text,
-            history: historySnapshot,
-            sceneState: buildAiSceneSnapshot(),
-          }),
-        });
-        const data = await resp.json().catch(() => ({}));
-        if (!resp.ok) {
-          throw new Error(data.error || `Request failed (${resp.status})`);
-        }
-        const applied = applyAiActions(data.actions || []);
-        spendChipsForMessage();
-        S.aiMessages.push({
-          role: 'assistant',
-          text: String(data.reply || 'Done.'),
-          actions: applied,
-        });
-      } catch (err) {
-        S.aiMessages.push({
-          role: 'error',
-          text: err?.message || 'Could not reach Gemini AI.',
-        });
-      } finally {
-        S.aiBusy = false;
-        syncChipUi();
-        if (S.tab === 'ai') renderInspector();
-        else renderInspector();
-      }
-    }
+    /* ---------- Bridge for Dedicated AI Engine Script Tag ---------- */
+    window.__cf3Bridge = {
+      getState: () => S,
+      getThree: () => THREE,
+      getCamera: () => camera,
+      getOrbit: () => orbit,
+      getThemeColors: () => THEME_COLORS,
+      clamp,
+      toast,
+      pushUndo,
+      requestRender,
+      renderInspector,
+      getSelectedEntry,
+      selectObject,
+      deleteObjectById,
+      duplicateSelected,
+      addPrimitive,
+      addPointLightObject,
+      addHemiLightObject,
+      addCameraObject,
+      addTextObject,
+      applyMaterialSystem,
+      applyLightingAndEnv,
+      applySmoothShadingToEntry,
+      applyModelingOp,
+      applyThemeColor,
+      frameCamera,
+    };
 
     /* ---------- Modals ---------- */
     const modalBg = document.getElementById('modalBg');
@@ -6387,7 +5941,7 @@
       document.getElementById('btnShadeSwitch').classList.add('active');
       applyStudioPreferences();
       applyI18n();
-      initChipCurrency();
+      if (window.__cf3AiEngine) window.__cf3AiEngine.init();
       renderFramesStrip();
       drawGraphCanvas();
       requestRender();
@@ -6397,6 +5951,729 @@
         }
       } catch (_e) {}
     }
+  </script>
+
+  <!-- Dedicated Gemini AI & Chip Currency Engine -->
+  <script id="cf3-ai-engine-script">
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY_CHIPS = 'cf3_ai_chips_v1';
+      const CHIP_DEFAULT = 128;
+      const CHIP_COST = 5;
+      const CHIP_BONUS = 700;
+      const CHIP_INTERVAL_MS = 20 * 60 * 1000;
+      const MAX_RETRIES = 2;
+      const REQUEST_TIMEOUT_MS = 35000;
+      const HISTORY_LIMIT = 10;
+
+      const NAMED_COLORS = {
+        red: '#ef4444', crimson: '#d32f2f', scarlet: '#ff2400', ruby: '#e0115f',
+        orange: '#f97316', amber: '#f59e0b', gold: '#eab308', yellow: '#facc15',
+        lime: '#84cc16', green: '#22c55e', emerald: '#10b981', teal: '#14b8a6',
+        cyan: '#06b6d4', aqua: '#00ffff', sky: '#38bdf8', blue: '#3b82f6',
+        indigo: '#4f46e5', violet: '#7c3aed', purple: '#9333ea', magenta: '#d946ef',
+        pink: '#ec4899', rose: '#f43f5e', white: '#f8fafc', silver: '#cbd5e1',
+        gray: '#64748b', grey: '#64748b', charcoal: '#334155', black: '#0f172a',
+        brown: '#92400e', copper: '#b87333', bronze: '#cd7f32', beige: '#d6c6b2'
+      };
+
+      const INTENT_LEXICON = [
+        { key: 'object_create', re: /\b(add|create|spawn|make|place|insert|new)\b/i },
+        { key: 'object_modify', re: /\b(move|rotate|turn|spin|scale|resize|bigger|smaller|hide|show|rename|color|paint|recolor)\b/i },
+        { key: 'object_delete', re: /\b(delete|remove|destroy|erase|clear)\b/i },
+        { key: 'lighting', re: /\b(light|bright|dark|dim|shadow|exposure|sky|fog|hemi|pointlight|point light|sun|night|day)\b/i },
+        { key: 'glow', re: /\b(glow|bloom|neon|emissive|halo|flare)\b/i },
+        { key: 'material', re: /\b(material|shader|metal|metallic|rough|roughness|shiny|gloss|matte|glass|transparent|toon|pbr|phong|blinn|unlit|shaderlab|glsl|hlsl|wgsl)\b/i },
+        { key: 'smoothing', re: /\b(smooth|flat|subdiv|subdivide|catmull|bevel|normal)\b/i },
+        { key: 'camera', re: /\b(camera|zoom|fov|angle|frame|front|back|side|top|iso|orbit|reset view)\b/i },
+        { key: 'theme', re: /\b(theme|accent|ui color|hillsworth|limi|verde|russian indigo|imagination|chinese white)\b/i },
+        { key: 'hierarchy', re: /\b(folder|group|hierarchy|organize)\b/i }
+      ];
+
+      const ALLOWED_ACTIONS = new Set([
+        'add_object', 'update_object', 'delete_object', 'duplicate_object',
+        'select_object', 'set_material', 'set_glow', 'set_lighting',
+        'set_smoothing', 'set_camera', 'set_shader', 'add_folder',
+        'set_theme', 'clear_scene'
+      ]);
+
+      const ALLOWED_SHADING = new Set(['pbr', 'phong', 'blinn', 'gouraud', 'flat', 'toon', 'tev', 'unlit']);
+
+      let chipState = { chips: CHIP_DEFAULT, nextRefillAt: Date.now() + CHIP_INTERVAL_MS, lockUntil: 0 };
+      let intervalId = 0;
+      let initialized = false;
+      let activeAbort = null;
+
+      const B = () => window.__cf3Bridge || null;
+      const escHtml = (s) => String(s == null ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      const round2 = (n) => Math.round((Number(n) || 0) * 100) / 100;
+      const clampNum = (v, min, max) => Math.max(min, Math.min(max, v));
+
+      function chipSvg(size) {
+        const sz = Number(size) || 16;
+        return `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">`
+          + `<rect x="6" y="6" width="12" height="12" rx="2.5" fill="currentColor" fill-opacity="0.18"></rect>`
+          + `<rect x="9.5" y="9.5" width="5" height="5" rx="0.8" fill="currentColor"></rect>`
+          + `<line x1="9" y1="2.5" x2="9" y2="6"></line><line x1="15" y1="2.5" x2="15" y2="6"></line>`
+          + `<line x1="9" y1="18" x2="9" y2="21.5"></line><line x1="15" y1="18" x2="15" y2="21.5"></line>`
+          + `<line x1="2.5" y1="9" x2="6" y2="9"></line><line x1="2.5" y1="15" x2="6" y2="15"></line>`
+          + `<line x1="18" y1="9" x2="21.5" y2="9"></line><line x1="18" y1="15" x2="21.5" y2="15"></line>`
+          + `</svg>`;
+      }
+
+      /* ---- Chip Currency State Machine (localStorage + cross-tab sync) ---- */
+      function normalizeChipState(raw, now) {
+        const chips = Number.isFinite(Number(raw?.chips))
+          ? Math.max(0, Math.floor(Number(raw.chips)))
+          : CHIP_DEFAULT;
+        let nextRefillAt = Number.isFinite(Number(raw?.nextRefillAt))
+          ? Number(raw.nextRefillAt)
+          : now + CHIP_INTERVAL_MS;
+        let lockUntil = Number.isFinite(Number(raw?.lockUntil))
+          ? Math.max(0, Number(raw.lockUntil))
+          : 0;
+        if (nextRefillAt > now + CHIP_INTERVAL_MS * 2) nextRefillAt = now + CHIP_INTERVAL_MS;
+        if (lockUntil > now + CHIP_INTERVAL_MS * 2) lockUntil = now + CHIP_INTERVAL_MS;
+        if (chips === 0 && lockUntil === 0) {
+          lockUntil = now + CHIP_INTERVAL_MS;
+          nextRefillAt = lockUntil;
+        }
+        return { chips, nextRefillAt, lockUntil };
+      }
+
+      function saveChipState() {
+        try { localStorage.setItem(STORAGE_KEY_CHIPS, JSON.stringify(chipState)); } catch (_e) {}
+      }
+
+      function loadChipState() {
+        const now = Date.now();
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY_CHIPS);
+          if (raw) {
+            chipState = normalizeChipState(JSON.parse(raw), now);
+            return;
+          }
+        } catch (_e) {}
+        chipState = { chips: CHIP_DEFAULT, nextRefillAt: now + CHIP_INTERVAL_MS, lockUntil: 0 };
+        saveChipState();
+      }
+
+      function isLocked() {
+        return chipState.chips <= 0 || chipState.lockUntil > Date.now();
+      }
+
+      function formatTimer() {
+        const now = Date.now();
+        const target = chipState.chips === 0 && chipState.lockUntil > 0 ? chipState.lockUntil : chipState.nextRefillAt;
+        const totalSec = Math.ceil(Math.max(0, target - now) / 1000);
+        return `${String(Math.floor(totalSec / 60)).padStart(2, '0')}:${String(totalSec % 60).padStart(2, '0')}`;
+      }
+
+      function syncUi() {
+        const bridge = B();
+        const busy = !!bridge?.getState?.()?.aiBusy;
+        const locked = isLocked();
+        const low = !locked && chipState.chips < CHIP_COST;
+        const formatted = formatTimer();
+
+        const hdrCnt = document.getElementById('hdrChipCount');
+        const hdrBadge = document.getElementById('btnChipBadge');
+        if (hdrCnt) hdrCnt.textContent = String(chipState.chips);
+        if (hdrBadge) {
+          hdrBadge.classList.toggle('locked', locked);
+          hdrBadge.classList.toggle('low', low);
+          hdrBadge.title = locked
+            ? `Out of chips · Unlocks in ${formatted}`
+            : `${chipState.chips} chips · ${chipState.chips === 0 ? 'Reset' : '+700'} in ${formatted}`;
+        }
+
+        const aiCnt = document.getElementById('aiChipCount');
+        const aiTimer = document.getElementById('aiChipTimer');
+        const aiTimerLbl = document.getElementById('aiTimerLabel');
+        const lockBanner = document.getElementById('aiLockBanner');
+        const lockText = document.getElementById('aiLockText');
+        const promptEl = document.getElementById('aiPrompt');
+        const sendBtn = document.getElementById('btnAiSend');
+        if (aiCnt) aiCnt.textContent = String(chipState.chips);
+        if (aiTimer) aiTimer.textContent = formatted;
+        if (aiTimerLbl) aiTimerLbl.textContent = chipState.chips === 0 ? `Reset to ${CHIP_DEFAULT} in` : `+${CHIP_BONUS} chips in`;
+        if (lockBanner) lockBanner.classList.toggle('hidden', !locked);
+        if (lockText) lockText.textContent = `Out of chips. AI messaging unlocks in ${formatted} (resets to ${CHIP_DEFAULT} chips).`;
+        if (promptEl) promptEl.disabled = locked || busy;
+        if (sendBtn) sendBtn.disabled = locked || busy;
+      }
+
+      function tick(silent) {
+        const bridge = B();
+        const now = Date.now();
+        let changed = false;
+
+        if (chipState.lockUntil > 0 && now >= chipState.lockUntil) {
+          chipState.lockUntil = 0;
+          if (chipState.chips === 0) {
+            chipState.chips = CHIP_DEFAULT;
+            chipState.nextRefillAt = now + CHIP_INTERVAL_MS;
+            if (!silent && bridge) bridge.toast(`AI unlocked · Chips reset to ${CHIP_DEFAULT}`);
+          }
+          changed = true;
+        } else if (now >= chipState.nextRefillAt) {
+          if (chipState.chips === 0) {
+            if (chipState.lockUntil <= now) {
+              chipState.chips = CHIP_DEFAULT;
+              chipState.lockUntil = 0;
+              chipState.nextRefillAt = now + CHIP_INTERVAL_MS;
+              if (!silent && bridge) bridge.toast(`Chips reset to ${CHIP_DEFAULT}`);
+              changed = true;
+            }
+          } else {
+            chipState.chips += CHIP_BONUS;
+            chipState.nextRefillAt = now + CHIP_INTERVAL_MS;
+            if (!silent && bridge) bridge.toast(`+${CHIP_BONUS} chips added`);
+            changed = true;
+          }
+        }
+        if (changed) saveChipState();
+        syncUi();
+      }
+
+      function spendForMessage() {
+        const bridge = B();
+        const deduct = Math.min(chipState.chips, CHIP_COST);
+        chipState.chips = Math.max(0, chipState.chips - deduct);
+        if (chipState.chips === 0) {
+          const unlockAt = Date.now() + CHIP_INTERVAL_MS;
+          chipState.lockUntil = unlockAt;
+          chipState.nextRefillAt = unlockAt;
+          if (bridge) bridge.toast('Out of chips · AI locked for 20 minutes');
+        }
+        saveChipState();
+        syncUi();
+      }
+
+      /* ---- Color & Vector Sanitizers ---- */
+      function normalizeColor(raw) {
+        if (!raw) return null;
+        const s = String(raw).trim().toLowerCase();
+        if (NAMED_COLORS[s]) return NAMED_COLORS[s];
+        const m3 = /^#?([0-9a-f]{3})$/i.exec(s);
+        if (m3) return '#' + m3[1].split('').map((c) => c + c).join('');
+        const m6 = /^#?([0-9a-f]{6})$/i.exec(s);
+        if (m6) return '#' + m6[1];
+        return null;
+      }
+
+      function normalizeVec3(arr, minVal, maxVal, fallback) {
+        if (!Array.isArray(arr) || arr.length < 3) return null;
+        return [0, 1, 2].map((i) => {
+          const n = Number(arr[i]);
+          return Number.isFinite(n) ? clampNum(n, minVal, maxVal) : fallback;
+        });
+      }
+
+      /* ---- NLP Intent & Scene Context Analyzer ---- */
+      function analyzePromptContext(text, S) {
+        const intents = [];
+        for (const item of INTENT_LEXICON) {
+          if (item.re.test(text)) intents.push(item.key);
+        }
+        const lower = text.toLowerCase();
+        const referencedObjects = (S.objects || [])
+          .filter((o) => {
+            const nm = String(o.name || '').toLowerCase();
+            const id = String(o.id || '').toLowerCase();
+            return (nm && lower.includes(nm)) || (id && lower.includes(id));
+          })
+          .map((o) => o.name);
+        return { intents, referencedObjects };
+      }
+
+      function buildSceneSnapshot() {
+        const bridge = B();
+        if (!bridge) return {};
+        const S = bridge.getState();
+        const THREE = bridge.getThree();
+        const camera = bridge.getCamera();
+        const orbit = bridge.getOrbit();
+        const objects = (S.objects || []).slice(0, 48).map((o) => {
+          const info = {
+            id: o.id,
+            name: o.name,
+            type: o.type,
+            visible: o.visible !== false,
+            position: [round2(o.obj.position.x), round2(o.obj.position.y), round2(o.obj.position.z)],
+            rotationDeg: [
+              round2(THREE.MathUtils.radToDeg(o.obj.rotation.x)),
+              round2(THREE.MathUtils.radToDeg(o.obj.rotation.y)),
+              round2(THREE.MathUtils.radToDeg(o.obj.rotation.z)),
+            ],
+            scale: [round2(o.obj.scale.x), round2(o.obj.scale.y), round2(o.obj.scale.z)],
+          };
+          if (o.obj.userData?.pointLight) {
+            info.color = '#' + o.obj.userData.pointLight.color.getHexString();
+            info.intensity = round2(o.obj.userData.pointLight.intensity);
+          } else if (o.obj.userData?.hemiLight) {
+            info.skyColor = '#' + o.obj.userData.hemiLight.color.getHexString();
+            info.groundColor = '#' + o.obj.userData.hemiLight.groundColor.getHexString();
+            info.intensity = round2(o.obj.userData.hemiLight.intensity);
+          } else if (o.obj.userData?.camObj) {
+            info.fov = round2(o.obj.userData.camObj.fov);
+          } else {
+            info.color = o.baseColor || S.bsdf.baseColor;
+          }
+          return info;
+        });
+        return {
+          selectedId: S.selectedId,
+          objectCount: (S.objects || []).length,
+          objects,
+          folders: (S.folders || []).map((f) => ({ id: f.id, name: f.name })),
+          shadingModel: S.shadingModel,
+          smoothShading: !!S.smoothShading,
+          allowPbr: !!S.allowPbr,
+          themeColor: S.themeColor,
+          glow: { enabled: !!S.glowEnabled, strength: round2(S.glowStrength), radius: round2(S.glowRadius), threshold: round2(S.glowThreshold), color: S.glowColor },
+          lighting: { skyTop: S.skyTop, skyBottom: S.skyBottom, fogColor: S.rblxFogColor, fogDensity: S.fogDensity, brightness: round2(S.rblxBrightness), clockTime: round2(S.rblxClockTime), exposure: round2(S.rblxExposure) },
+          material: { baseColor: S.bsdf.baseColor, roughness: round2(S.bsdf.roughness), metallic: round2(S.bsdf.metallic), transparency: round2(S.bsdf.transparency), reflection: round2(S.bsdf.reflection) },
+          camera: camera ? { position: [round2(camera.position.x), round2(camera.position.y), round2(camera.position.z)], fov: round2(camera.fov), target: orbit ? [round2(orbit.target.x), round2(orbit.target.y), round2(orbit.target.z)] : [0, 1, 0] } : null,
+          shader: { lang: S.customShaderLang, active: !!S.customShaderActive },
+        };
+      }
+
+      /* ---- Schema Validation & Atomic Scene Action Executor ---- */
+      function findTargetEntry(S, target) {
+        if (!target) return B().getSelectedEntry();
+        const q = String(target).trim().toLowerCase();
+        return S.objects.find((o) => o.id.toLowerCase() === q)
+          || S.objects.find((o) => o.name.toLowerCase() === q)
+          || S.objects.find((o) => o.name.toLowerCase().includes(q))
+          || null;
+      }
+
+      function applyEntryColor(S, entry, rawColor) {
+        const hex = normalizeColor(rawColor);
+        if (!entry || !hex) return false;
+        if (entry.obj?.userData?.pointLight) {
+          entry.obj.userData.pointLight.color.set(hex);
+        } else if (entry.obj?.userData?.hemiLight) {
+          entry.obj.userData.hemiLight.color.set(hex);
+        } else {
+          entry.baseColor = hex;
+          S.bsdf.baseColor = hex;
+          entry.obj?.traverse?.((c) => {
+            if (c.isMesh && !c.userData?.isGizmo && c.material && c.material.color) c.material.color.set(hex);
+          });
+        }
+        return true;
+      }
+
+      function sanitizeActions(rawActions) {
+        if (!Array.isArray(rawActions)) return [];
+        const clean = [];
+        for (const a of rawActions.slice(0, 30)) {
+          if (!a || typeof a !== 'object') continue;
+          const t = String(a.type || '').trim().toLowerCase();
+          if (!ALLOWED_ACTIONS.has(t)) continue;
+          clean.push(Object.assign({}, a, { type: t }));
+        }
+        return clean;
+      }
+
+      function executeActions(rawActions) {
+        const bridge = B();
+        if (!bridge) return [];
+        const S = bridge.getState();
+        const THREE = bridge.getThree();
+        const camera = bridge.getCamera();
+        const orbit = bridge.getOrbit();
+        const themeColors = bridge.getThemeColors();
+        const actions = sanitizeActions(rawActions);
+        if (!actions.length) return [];
+
+        try { bridge.pushUndo('AI Assistant Edit'); } catch (_e) {}
+
+        const applied = [];
+        let needsMat = false;
+        let needsLight = false;
+
+        for (const act of actions) {
+          try {
+            if (act.type === 'add_object') {
+              const k = String(act.kind || 'cube').toLowerCase();
+              if (k === 'pointlight' || k === 'point_light' || k === 'light') bridge.addPointLightObject();
+              else if (k === 'hemilight' || k === 'hemi_light' || k === 'hemispherelight') bridge.addHemiLightObject();
+              else if (k === 'camera' || k === 'cam') bridge.addCameraObject();
+              else if (k === 'text') bridge.addTextObject(String(act.text || 'Text').slice(0, 48), S.detectedFonts[0] || 'Plus Jakarta Sans', normalizeColor(act.color) || '#ff453a');
+              else if (k === 'sphere' || k === 'cone' || k === 'pyramid' || k === 'bspline' || k === 'cube') bridge.addPrimitive(k);
+              else bridge.addPrimitive('cube');
+              const created = bridge.getSelectedEntry();
+              if (created) {
+                if (act.name) created.name = String(act.name).slice(0, 40);
+                const pos = normalizeVec3(act.position, -80, 80, 0);
+                const rot = normalizeVec3(act.rotation, -3600, 3600, 0);
+                const scl = normalizeVec3(act.scale, 0.05, 50, 1);
+                if (pos) created.obj.position.set(pos[0], pos[1], pos[2]);
+                if (rot) created.obj.rotation.set(THREE.MathUtils.degToRad(rot[0]), THREE.MathUtils.degToRad(rot[1]), THREE.MathUtils.degToRad(rot[2]));
+                if (scl) created.obj.scale.set(scl[0], scl[1], scl[2]);
+                if (act.color) applyEntryColor(S, created, act.color);
+                const skyH = normalizeColor(act.skyColor);
+                const gndH = normalizeColor(act.groundColor);
+                if (skyH && created.obj.userData?.hemiLight) created.obj.userData.hemiLight.color.set(skyH);
+                if (gndH && created.obj.userData?.hemiLight) created.obj.userData.hemiLight.groundColor.set(gndH);
+                if (Number.isFinite(Number(act.intensity))) {
+                  const val = clampNum(Number(act.intensity), 0, 20);
+                  if (created.obj.userData?.pointLight) created.obj.userData.pointLight.intensity = val;
+                  if (created.obj.userData?.hemiLight) created.obj.userData.hemiLight.intensity = val;
+                }
+                if (Number.isFinite(Number(act.fov)) && created.obj.userData?.camObj) {
+                  created.obj.userData.camObj.fov = clampNum(Number(act.fov), 15, 120);
+                  created.obj.userData.camObj.updateProjectionMatrix();
+                }
+                needsMat = true;
+                applied.push(`+ ${created.name}`);
+              }
+            } else if (act.type === 'update_object') {
+              const entry = findTargetEntry(S, act.target);
+              if (!entry) continue;
+              if (act.name) entry.name = String(act.name).slice(0, 40);
+              const pos = normalizeVec3(act.position, -80, 80, 0);
+              const rot = normalizeVec3(act.rotation, -3600, 3600, 0);
+              const scl = normalizeVec3(act.scale, 0.05, 50, 1);
+              if (pos) entry.obj.position.set(pos[0], pos[1], pos[2]);
+              if (rot) entry.obj.rotation.set(THREE.MathUtils.degToRad(rot[0]), THREE.MathUtils.degToRad(rot[1]), THREE.MathUtils.degToRad(rot[2]));
+              if (scl) entry.obj.scale.set(scl[0], scl[1], scl[2]);
+              if (typeof act.flag === 'boolean') { entry.visible = act.flag; entry.obj.visible = act.flag; }
+              if (act.color) applyEntryColor(S, entry, act.color);
+              const skyH = normalizeColor(act.skyColor);
+              const gndH = normalizeColor(act.groundColor);
+              if (skyH && entry.obj.userData?.hemiLight) entry.obj.userData.hemiLight.color.set(skyH);
+              if (gndH && entry.obj.userData?.hemiLight) entry.obj.userData.hemiLight.groundColor.set(gndH);
+              if (Number.isFinite(Number(act.intensity))) {
+                const val = clampNum(Number(act.intensity), 0, 20);
+                if (entry.obj.userData?.pointLight) entry.obj.userData.pointLight.intensity = val;
+                if (entry.obj.userData?.hemiLight) entry.obj.userData.hemiLight.intensity = val;
+              }
+              if (Number.isFinite(Number(act.fov)) && entry.obj.userData?.camObj) {
+                entry.obj.userData.camObj.fov = clampNum(Number(act.fov), 15, 120);
+                entry.obj.userData.camObj.updateProjectionMatrix();
+              }
+              if (Number.isFinite(Number(act.roughness))) S.bsdf.roughness = clampNum(Number(act.roughness), 0, 1);
+              if (Number.isFinite(Number(act.metalness))) S.bsdf.metallic = clampNum(Number(act.metalness), 0, 1);
+              needsMat = true;
+              applied.push(`Updated ${entry.name}`);
+            } else if (act.type === 'delete_object') {
+              const entry = findTargetEntry(S, act.target);
+              if (entry) { const nm = entry.name; bridge.deleteObjectById(entry.id); applied.push(`Deleted ${nm}`); }
+            } else if (act.type === 'duplicate_object') {
+              const entry = findTargetEntry(S, act.target);
+              if (entry) { bridge.selectObject(entry.id); bridge.duplicateSelected(); applied.push(`Duplicated ${entry.name}`); }
+            } else if (act.type === 'select_object') {
+              const entry = findTargetEntry(S, act.target);
+              if (entry) { bridge.selectObject(entry.id); applied.push(`Selected ${entry.name}`); }
+            } else if (act.type === 'set_material') {
+              const sm = String(act.shadingModel || '').toLowerCase();
+              if (ALLOWED_SHADING.has(sm)) S.shadingModel = sm;
+              const hex = normalizeColor(act.color);
+              if (hex) S.bsdf.baseColor = hex;
+              if (Number.isFinite(Number(act.roughness))) S.bsdf.roughness = clampNum(Number(act.roughness), 0, 1);
+              if (Number.isFinite(Number(act.metalness))) S.bsdf.metallic = clampNum(Number(act.metalness), 0, 1);
+              if (Number.isFinite(Number(act.transparency))) S.bsdf.transparency = clampNum(Number(act.transparency), 0, 1);
+              if (Number.isFinite(Number(act.reflection))) S.bsdf.reflection = clampNum(Number(act.reflection), 0, 1);
+              S.customShaderActive = false;
+              needsMat = true;
+              applied.push(`Material (${S.shadingModel.toUpperCase()})`);
+            } else if (act.type === 'set_glow') {
+              if (typeof act.flag === 'boolean') S.glowEnabled = act.flag;
+              if (Number.isFinite(Number(act.strength))) S.glowStrength = clampNum(Number(act.strength), 0, 3);
+              if (Number.isFinite(Number(act.radius))) S.glowRadius = clampNum(Number(act.radius), 0, 1.5);
+              if (Number.isFinite(Number(act.threshold))) S.glowThreshold = clampNum(Number(act.threshold), 0, 1.5);
+              const hex = normalizeColor(act.color);
+              if (hex) S.glowColor = hex;
+              const glowBtn = document.getElementById('btnGlowTop');
+              if (glowBtn) glowBtn.classList.toggle('active', S.glowEnabled);
+              needsMat = true;
+              applied.push(S.glowEnabled ? 'Glow ON' : 'Glow OFF');
+            } else if (act.type === 'set_lighting') {
+              const sTop = normalizeColor(act.skyColor);
+              const sBot = normalizeColor(act.groundColor);
+              const fCol = normalizeColor(act.color);
+              if (sTop) S.skyTop = sTop;
+              if (sBot) S.skyBottom = sBot;
+              if (fCol) S.rblxFogColor = fCol;
+              if (Number.isFinite(Number(act.intensity))) S.rblxBrightness = clampNum(Number(act.intensity), 0, 10);
+              if (Number.isFinite(Number(act.exposure))) S.rblxExposure = clampNum(Number(act.exposure), -2, 2);
+              if (Number.isFinite(Number(act.fogDensity))) S.fogDensity = clampNum(Number(act.fogDensity), 0, 0.25);
+              needsLight = true;
+              applied.push('Lighting updated');
+            } else if (act.type === 'set_smoothing') {
+              if (typeof act.flag === 'boolean') {
+                S.smoothShading = act.flag;
+                S.objects.forEach((o) => bridge.applySmoothShadingToEntry(o, act.flag));
+                applied.push(act.flag ? 'Smooth ON' : 'Smooth OFF');
+              }
+              if (String(act.kind || '').toLowerCase() === 'subdivide') {
+                bridge.applyModelingOp('catmull');
+                applied.push('Subdivided');
+              }
+            } else if (act.type === 'set_camera') {
+              if (Number.isFinite(Number(act.fov)) && camera) {
+                S.camFov = clampNum(Number(act.fov), 15, 120);
+                camera.fov = S.camFov;
+                camera.updateProjectionMatrix();
+              }
+              if (act.preset) {
+                const p = String(act.preset).toLowerCase();
+                bridge.frameCamera(bridge.getSelectedEntry(), p === 'iso' || p === 'reset' ? null : p);
+              } else {
+                const pos = normalizeVec3(act.position, -120, 120, 0);
+                const tgt = normalizeVec3(act.target, -80, 80, 0);
+                if (pos && camera) camera.position.set(pos[0], pos[1], pos[2]);
+                if (tgt && orbit) orbit.target.set(tgt[0], tgt[1], tgt[2]);
+                orbit?.update();
+              }
+              applied.push('Camera updated');
+            } else if (act.type === 'set_shader') {
+              if (act.lang) S.customShaderLang = String(act.lang);
+              if (typeof act.text === 'string') S.customShaderCode = act.text;
+              S.customShaderActive = typeof act.flag === 'boolean' ? act.flag : true;
+              needsMat = true;
+              applied.push(`${S.customShaderLang} shader`);
+            } else if (act.type === 'add_folder') {
+              const nm = String(act.name || 'Folder').slice(0, 32);
+              S.folders.push({ id: 'fld_' + Date.now() + '_' + Math.floor(Math.random() * 1000), name: nm });
+              applied.push(`Folder: ${nm}`);
+            } else if (act.type === 'set_theme') {
+              if (act.color && themeColors && themeColors[act.color]) {
+                bridge.applyThemeColor(act.color);
+                applied.push(`Theme: ${act.color}`);
+              }
+            } else if (act.type === 'clear_scene') {
+              const ids = S.objects.map((o) => o.id);
+              ids.forEach((id) => bridge.deleteObjectById(id));
+              applied.push('Cleared scene');
+            }
+          } catch (_err) {}
+        }
+
+        if (needsLight) bridge.applyLightingAndEnv();
+        if (needsMat) bridge.applyMaterialSystem();
+        bridge.requestRender();
+        return applied;
+      }
+
+      /* ---- Network Pipeline with Exponential Backoff & Timeout ---- */
+      async function postWithRetry(payload) {
+        let lastErr = null;
+        for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
+          const controller = new AbortController();
+          activeAbort = controller;
+          const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+          try {
+            const resp = await fetch('/api/ai', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload),
+              signal: controller.signal,
+            });
+            clearTimeout(timer);
+            const data = await resp.json().catch(() => ({}));
+            if (resp.ok) return data;
+            const err = new Error(data.error || `Request failed (${resp.status})`);
+            err.status = resp.status;
+            if ((resp.status === 429 || resp.status === 502 || resp.status === 503) && attempt < MAX_RETRIES) {
+              lastErr = err;
+              await new Promise((r) => setTimeout(r, 450 * Math.pow(2, attempt) + Math.floor(Math.random() * 200)));
+              continue;
+            }
+            throw err;
+          } catch (err) {
+            clearTimeout(timer);
+            if (err && err.name === 'AbortError') {
+              lastErr = new Error('AI request timed out. Please try again.');
+            } else {
+              lastErr = err;
+            }
+            const status = Number(err?.status) || 0;
+            if (status >= 400 && status < 500 && status !== 429) throw lastErr;
+            if (attempt < MAX_RETRIES) {
+              await new Promise((r) => setTimeout(r, 450 * Math.pow(2, attempt)));
+              continue;
+            }
+            throw lastErr;
+          } finally {
+            activeAbort = null;
+          }
+        }
+        throw lastErr || new Error('Could not reach Gemini AI.');
+      }
+
+      /* ---- Public Send / Render / Clear / Init Controller ---- */
+      async function send() {
+        const bridge = B();
+        if (!bridge) return;
+        const S = bridge.getState();
+        if (S.aiBusy) return;
+
+        tick(false);
+        if (isLocked()) {
+          bridge.toast(`Out of chips · Unlocks in ${formatTimer()}`);
+          return;
+        }
+
+        const promptEl = document.getElementById('aiPrompt');
+        const text = String(promptEl ? promptEl.value : S.aiDraft).trim();
+        if (!text) return;
+
+        const history = (S.aiMessages || [])
+          .filter((m) => m.role === 'user' || m.role === 'assistant')
+          .slice(-HISTORY_LIMIT)
+          .map((m) => ({ role: m.role, text: m.text }));
+
+        const analysis = analyzePromptContext(text, S);
+        const snapshot = buildSceneSnapshot();
+        snapshot.analysisHints = analysis;
+
+        S.aiDraft = '';
+        S.aiMessages.push({ role: 'user', text });
+        S.aiBusy = true;
+        bridge.renderInspector();
+
+        try {
+          const data = await postWithRetry({
+            prompt: text,
+            history,
+            sceneState: snapshot,
+          });
+          const applied = executeActions(data.actions || []);
+          spendForMessage();
+          S.aiMessages.push({
+            role: 'assistant',
+            text: String(data.reply || 'Done.'),
+            actions: applied,
+          });
+        } catch (err) {
+          S.aiMessages.push({
+            role: 'error',
+            text: err?.message || 'Could not reach Gemini AI.',
+          });
+        } finally {
+          S.aiBusy = false;
+          syncUi();
+          bridge.renderInspector();
+        }
+      }
+
+      function clear() {
+        const bridge = B();
+        if (!bridge) return;
+        if (activeAbort) { try { activeAbort.abort(); } catch (_e) {} }
+        const S = bridge.getState();
+        S.aiMessages = [];
+        S.aiBusy = false;
+        bridge.renderInspector();
+        bridge.toast('AI chat cleared');
+      }
+
+      function renderTab(bodyEl) {
+        const bridge = B();
+        if (!bridge || !bodyEl) return;
+        const S = bridge.getState();
+        tick(true);
+        const locked = isLocked();
+        const msgs = S.aiMessages || [];
+        const msgHtml = msgs.length
+          ? msgs.map((m) => {
+              const acts = Array.isArray(m.actions) && m.actions.length
+                ? `<div class="ai-msg-actions">${m.actions.map((a) => `<span class="ai-act-tag">${escHtml(a)}</span>`).join('')}</div>`
+                : '';
+              return `<div class="ai-msg ${m.role}">${escHtml(m.text)}${acts}</div>`;
+            }).join('')
+          : `<div class="ai-empty"><span class="m3-icon" style="font-size:28px;color:var(--md-primary)">smart_toy</span><span>Describe any scene, object, light, material, shader, or camera change and press Send.</span></div>`;
+
+        bodyEl.innerHTML = `
+          <div class="ai-wrap">
+            <div class="ai-chip-card">
+              <div class="ai-chip-main">
+                ${chipSvg(28)}
+                <div>
+                  <div class="ai-chip-count" id="aiChipCount">${chipState.chips}</div>
+                  <div class="ai-chip-sub">Chips · ${CHIP_COST} per message</div>
+                </div>
+              </div>
+              <div class="ai-chip-timer">
+                <span id="aiTimerLabel">${chipState.chips === 0 ? `Reset to ${CHIP_DEFAULT} in` : `+${CHIP_BONUS} chips in`}</span>
+                <strong id="aiChipTimer">${formatTimer()}</strong>
+              </div>
+            </div>
+            <div class="ai-lock-banner ${locked ? '' : 'hidden'}" id="aiLockBanner">
+              <span class="m3-icon" style="font-size:18px;flex-shrink:0">lock</span>
+              <span id="aiLockText">Out of chips. AI messaging unlocks in ${formatTimer()} (resets to ${CHIP_DEFAULT} chips).</span>
+            </div>
+            <div class="ai-messages scroll-m3" id="aiMessages">${msgHtml}</div>
+            <div class="ai-composer">
+              <label for="aiPrompt" style="font-size:11px;font-weight:700;color:var(--md-on-surface-var);">Message Gemini AI</label>
+              <textarea id="aiPrompt" class="ai-prompt" rows="3" ${locked || S.aiBusy ? 'disabled' : ''}></textarea>
+              <div class="ai-composer-bar">
+                <button class="btn btn-tonal small-btn" id="btnAiClear" type="button"><span class="m3-icon" style="font-size:15px">delete_sweep</span>Clear</button>
+                <button class="btn btn-primary small-btn ai-send-btn" id="btnAiSend" type="button" ${locked || S.aiBusy ? 'disabled' : ''}>
+                  <span class="m3-icon" style="font-size:16px">${S.aiBusy ? 'hourglass_top' : 'send'}</span>
+                  <span>${S.aiBusy ? 'Sending...' : 'Send'}</span>
+                  ${chipSvg(13)}
+                  <span>${CHIP_COST}</span>
+                </button>
+              </div>
+            </div>
+          </div>`;
+
+        const promptEl = document.getElementById('aiPrompt');
+        const listEl = document.getElementById('aiMessages');
+        if (listEl) listEl.scrollTop = listEl.scrollHeight;
+        if (promptEl) {
+          promptEl.value = S.aiDraft || '';
+          promptEl.addEventListener('input', (e) => { S.aiDraft = e.target.value; });
+          promptEl.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+              e.preventDefault();
+              send();
+            }
+          });
+        }
+        const sendBtn = document.getElementById('btnAiSend');
+        const clearBtn = document.getElementById('btnAiClear');
+        if (sendBtn) sendBtn.addEventListener('click', send);
+        if (clearBtn) clearBtn.addEventListener('click', clear);
+      }
+
+      function init() {
+        loadChipState();
+        tick(true);
+        if (!initialized) {
+          initialized = true;
+          window.addEventListener('storage', (ev) => {
+            if (ev.key === STORAGE_KEY_CHIPS && ev.newValue) {
+              try {
+                chipState = normalizeChipState(JSON.parse(ev.newValue), Date.now());
+                syncUi();
+              } catch (_e) {}
+            }
+          });
+        }
+        if (intervalId) clearInterval(intervalId);
+        intervalId = setInterval(() => tick(false), 1000);
+      }
+
+      window.__cf3AiEngine = {
+        init,
+        tick,
+        syncUi,
+        renderTab,
+        send,
+        clear,
+        chipSvg,
+        getChipState: () => Object.assign({}, chipState),
+      };
+    })();
   </script>
 
   <!-- Automatic Self-Healing UI Fixer -->
