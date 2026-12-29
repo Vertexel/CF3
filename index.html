@@ -11,7 +11,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..600,0..1,-25..0&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..600,0..1,-25..0&family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --md-primary: #d32f2f;
@@ -36,8 +36,8 @@
       --radius-md: 12px;
       --radius-lg: 18px;
       --radius-full: 999px;
-      --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
-      --font-body: 'DM Sans', system-ui, sans-serif;
+      --font-display: 'Roboto', system-ui, sans-serif;
+      --font-body: 'Roboto', system-ui, sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
     }
 
@@ -66,7 +66,7 @@
     html, body {
       margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
       background: var(--md-surface-dim); color: var(--md-on-surface);
-      font-family: var(--font-body); font-size: 13px; line-height: 1.4;
+      font-family: var(--font-body); font-size: 13px; font-weight: 600; line-height: 1.4;
       user-select: none;
     }
     button, input, select, textarea { font-family: inherit; color: inherit; }
@@ -912,6 +912,55 @@
       padding: 7px 9px; border-radius: 8px;
       background: var(--md-surface-c1); border: 1px solid var(--md-outline-strong); color: var(--md-on-surface);
     }
+    .sculpt-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px;
+    }
+    .sculpt-tool-btn {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      padding: 7px 4px; border-radius: 9px; border: 1px solid var(--md-outline);
+      background: var(--md-surface-c1); color: var(--md-on-surface-var);
+      font-size: 10px; font-weight: 600; cursor: pointer; transition: 0.14s ease;
+    }
+    .sculpt-tool-btn:hover { background: var(--md-surface-c3); color: var(--md-on-surface); }
+    .sculpt-tool-btn.active {
+      background: var(--md-primary-container); color: var(--md-on-primary-container);
+      border-color: var(--md-primary);
+    }
+    .vdm-canvas {
+      width: 100%; max-width: 192px; aspect-ratio: 1 / 1; display: block; margin: 0 auto;
+      border-radius: 8px; border: 1px solid var(--md-outline-strong);
+      background: #8080ff; image-rendering: pixelated; touch-action: none; cursor: crosshair;
+    }
+    .dg-bar {
+      height: 16px; border-radius: 7px; border: 1px solid var(--md-outline-strong); width: 100%;
+    }
+    .seq-preview-wrap {
+      position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 9px;
+      overflow: hidden; background: #0f0d0e; border: 1px solid var(--md-outline-strong);
+    }
+    .seq-preview-wrap canvas { width: 100%; height: 100%; display: block; object-fit: contain; }
+    .seq-stats {
+      font-family: var(--font-mono); font-size: 10px; color: var(--md-on-surface-var);
+      display: flex; justify-content: space-between; gap: 6px;
+    }
+    .phys-badge {
+      display: inline-flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 600;
+      padding: 2px 7px; border-radius: 6px; background: var(--md-primary-container);
+      color: var(--md-on-primary-container); border: 1px solid rgba(255, 110, 102, 0.35);
+    }
+    .phys-tri-row {
+      display: grid; grid-template-columns: 44px 1fr 1fr 1fr; gap: 4px; align-items: center;
+      font-family: var(--font-mono); font-size: 10px;
+    }
+    .phys-tri-row input { width: 100%; height: 22px; font-size: 10px; padding: 0 3px; }
+    .vp-sculpt-chip {
+      position: absolute; bottom: 52px; left: 50%; transform: translateX(-50%);
+      padding: 5px 11px; border-radius: 999px; font-size: 11px; font-weight: 600;
+      background: var(--md-primary-container); color: var(--md-on-primary-container);
+      border: 1px solid var(--md-primary); box-shadow: var(--md-shadow);
+      display: none; align-items: center; gap: 6px; z-index: 12; pointer-events: none;
+    }
+    .vp-sculpt-chip.show { display: inline-flex; }
   </style>
 </head>
 <body>
@@ -992,6 +1041,9 @@
         <button class="rail-btn" data-tab="model">
           <span class="m3-icon">architecture</span><span data-i18n="tabModel">Model</span>
         </button>
+        <button class="rail-btn" data-tab="sculpt">
+          <span class="m3-icon">brush</span><span data-i18n="tabSculpt">Sculpt</span>
+        </button>
         <button class="rail-btn" data-tab="smoothing">
           <span class="m3-icon">blur_on</span><span data-i18n="tabSmoothing">Smooth</span>
         </button>
@@ -1004,8 +1056,14 @@
         <button class="rail-btn" data-tab="textures">
           <span class="m3-icon">texture</span><span data-i18n="tabTextures">UV/Tex</span>
         </button>
+        <button class="rail-btn" data-tab="physics">
+          <span class="m3-icon">science</span><span data-i18n="tabPhysics">Physics</span>
+        </button>
         <button class="rail-btn" data-tab="effects">
           <span class="m3-icon">auto_awesome</span><span data-i18n="tabEffects">FX/Sim</span>
+        </button>
+        <button class="rail-btn" data-tab="sequence">
+          <span class="m3-icon">burst_mode</span><span data-i18n="tabSeq">Sequence</span>
         </button>
         <button class="rail-btn" data-tab="camera">
           <span class="m3-icon">videocam</span><span data-i18n="tabCamera">Camera</span>
@@ -1067,6 +1125,10 @@
             <option value="wireframe">Wireframe</option>
             <option value="uv">UV Grid</option>
             <option value="ao">AO / Cavity</option>
+            <option value="x">X Buffer</option>
+            <option value="y">Y Buffer</option>
+            <option value="z">Z Buffer</option>
+            <option value="g">G Buffer</option>
           </select>
           <button class="btn btn-icon" id="btnShortcuts" title="Shortcuts & Help"><span class="m3-icon">keyboard</span></button>
           <button class="btn btn-icon" id="btnZen" title="Hide UI (H)"><span class="m3-icon">fullscreen</span></button>
@@ -1102,6 +1164,7 @@
           </select>
         </div>
       </div>
+      <div class="vp-sculpt-chip" id="vpSculptChip"><span class="m3-icon" style="font-size:15px">brush</span><span id="vpSculptChipTxt">Sculpt Mode</span></div>
     </main>
 
     <!-- Right / Mobile Sheet Inspector -->
@@ -1124,11 +1187,14 @@
           <button class="itab active" data-tab="scene" role="tab"><span class="m3-icon">view_in_ar</span><span data-i18n="tabScene">Scene</span></button>
           <button class="itab" data-tab="hierarchy" role="tab"><span class="m3-icon">account_tree</span><span data-i18n="tabHierarchy">Hierarchy</span></button>
           <button class="itab" data-tab="model" role="tab"><span class="m3-icon">architecture</span><span data-i18n="tabModel">Model</span></button>
+          <button class="itab" data-tab="sculpt" role="tab"><span class="m3-icon">brush</span><span data-i18n="tabSculpt">Sculpt</span></button>
           <button class="itab" data-tab="smoothing" role="tab"><span class="m3-icon">blur_on</span><span data-i18n="tabSmoothing">Smooth</span></button>
           <button class="itab" data-tab="material" role="tab"><span class="m3-icon">palette</span><span data-i18n="tabMaterial">Mat/BSDF</span></button>
           <button class="itab" data-tab="lighting" role="tab"><span class="m3-icon">wb_sunny</span><span data-i18n="tabLighting">Lighting</span></button>
           <button class="itab" data-tab="textures" role="tab"><span class="m3-icon">texture</span><span data-i18n="tabTextures">UV/Tex</span></button>
+          <button class="itab" data-tab="physics" role="tab"><span class="m3-icon">science</span><span data-i18n="tabPhysics">Physics</span></button>
           <button class="itab" data-tab="effects" role="tab"><span class="m3-icon">auto_awesome</span><span data-i18n="tabEffects">FX/Sim</span></button>
+          <button class="itab" data-tab="sequence" role="tab"><span class="m3-icon">burst_mode</span><span data-i18n="tabSeq">Sequence</span></button>
           <button class="itab" data-tab="camera" role="tab"><span class="m3-icon">videocam</span><span data-i18n="tabCamera">Camera</span></button>
           <button class="itab" data-tab="settings" role="tab"><span class="m3-icon">tune</span><span data-i18n="tabSettings">Settings</span></button>
         </div>
@@ -1236,6 +1302,7 @@
   <input type="file" id="fileParticleTex" class="file-hidden" accept=".png,.jpg,.jpeg,.bin" />
   <input type="file" id="fileAlphaMask" class="file-hidden" accept=".png,.jpg,.jpeg,.webp,.bin" />
   <input type="file" id="fileShader" class="file-hidden" accept=".glsl,.fsh,.hlsl,.wgsl,.shader,.cg,.frag,.vert,.txt" />
+  <input type="file" id="fileSeq" class="file-hidden" accept="image/*" multiple />
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script type="module">
@@ -1252,36 +1319,37 @@
     import { UnrealBloomPass } from 'https://esm.sh/three@0.170.0/examples/jsm/postprocessing/UnrealBloomPass.js';
     import { ShaderPass } from 'https://esm.sh/three@0.170.0/examples/jsm/postprocessing/ShaderPass.js';
     import { OutputPass } from 'https://esm.sh/three@0.170.0/examples/jsm/postprocessing/OutputPass.js';
+    import { MarchingCubes } from 'https://esm.sh/three@0.170.0/examples/jsm/objects/MarchingCubes.js';
 
     /* ---------- i18n (English / Portuguese) ---------- */
     const I18N = {
       en: {
         import: 'Import', flat: 'Flat', shading: 'Shading', rendered: 'Rendered',
         desktop: 'PC', mobile: 'Mobile', render: 'Render',
-        tabScene: 'Scene', tabHierarchy: 'Hierarchy', tabModel: 'Model', tabSmoothing: 'Smooth',
+        tabScene: 'Scene', tabHierarchy: 'Hierarchy', tabModel: 'Model', tabSculpt: 'Sculpt', tabSmoothing: 'Smooth',
         tabMaterial: 'Mat/BSDF', tabLighting: 'Lighting',
-        tabTextures: 'UV/Tex', tabEffects: 'FX/Sim', tabCamera: 'Camera', tabSettings: 'Settings',
+        tabTextures: 'UV/Tex', tabPhysics: 'Physics', tabEffects: 'FX/Sim', tabSeq: 'Sequence', tabCamera: 'Camera', tabSettings: 'Settings',
         addFrame: 'Add Frame', addKey: 'Keyframe', weightAnim: 'Weight Anim',
         frameAnim: 'Frame-Based Animation (Shaded + CACAO)', graphAnim: 'Graph Curve',
         titleScene: 'Scene & Properties', titleHierarchy: 'Hierarchy', titleModel: 'Modeling & Modifiers',
-        titleSmoothing: 'Smooth Shading',
+        titleSculpt: 'Sculpting & VDM', titleSmoothing: 'Smooth Shading',
         titleMaterial: 'Material, Shaders & BSDF', titleLighting: 'Lighting & Environment',
-        titleTextures: 'UV, Textures & Paint', titleEffects: 'Effects, Particles & Sims',
-        titleCamera: 'Camera & Text', titleSettings: 'Rendering & Quality',
+        titleTextures: 'UV, Textures & Paint', titlePhysics: 'Physics & Simulations', titleEffects: 'Effects, Particles & Sims',
+        titleSeq: 'Image Sequences', titleCamera: 'Camera & Text', titleSettings: 'Rendering & Quality',
       },
       pt: {
         import: 'Importar', flat: 'Plano', shading: 'Sombreado', rendered: 'Renderizado',
         desktop: 'PC', mobile: 'Móvel', render: 'Renderizar',
-        tabScene: 'Cena', tabHierarchy: 'Hierarquia', tabModel: 'Modelo', tabSmoothing: 'Suavizar',
+        tabScene: 'Cena', tabHierarchy: 'Hierarquia', tabModel: 'Modelo', tabSculpt: 'Esculpir', tabSmoothing: 'Suavizar',
         tabMaterial: 'Mat/BSDF', tabLighting: 'Iluminação',
-        tabTextures: 'UV/Tex', tabEffects: 'FX/Sim', tabCamera: 'Câmera', tabSettings: 'Ajustes',
+        tabTextures: 'UV/Tex', tabPhysics: 'Física', tabEffects: 'FX/Sim', tabSeq: 'Sequência', tabCamera: 'Câmera', tabSettings: 'Ajustes',
         addFrame: 'Novo Quadro', addKey: 'Quadro-chave', weightAnim: 'Anim Peso',
         frameAnim: 'Animação por Quadros (Sombreado + CACAO)', graphAnim: 'Curva Gráfica',
         titleScene: 'Cena e Propriedades', titleHierarchy: 'Hierarquia', titleModel: 'Modelagem e Modificadores',
-        titleSmoothing: 'Sombreamento Suave',
+        titleSculpt: 'Escultura e VDM', titleSmoothing: 'Sombreamento Suave',
         titleMaterial: 'Material, Shaders e BSDF', titleLighting: 'Iluminação e Ambiente',
-        titleTextures: 'UV, Texturas e Pintura', titleEffects: 'Efeitos, Partículas e Sims',
-        titleCamera: 'Câmera e Texto', titleSettings: 'Renderização e Qualidade',
+        titleTextures: 'UV, Texturas e Pintura', titlePhysics: 'Física e Simulações', titleEffects: 'Efeitos, Partículas e Sims',
+        titleSeq: 'Sequências de Imagem', titleCamera: 'Câmera e Texto', titleSettings: 'Renderização e Qualidade',
       }
     };
 
@@ -1447,7 +1515,74 @@
       bsplineSelectedPt: 0,
       importedTextures: [],
       atlasCanvas: null,
-      detectedFonts: ['Plus Jakarta Sans', 'DM Sans', 'JetBrains Mono'],
+      detectedFonts: ['Roboto', 'JetBrains Mono'],
+      /* Sculpting & VDM (max 32x32) */
+      sculpt: {
+        enabled: false,
+        tool: 'clay',
+        radius: 0.65,
+        strength: 0.16,
+        invert: false,
+        vdmSize: 32,
+        vdmMode: 'vec',
+      },
+      /* Z & Y Perspective Skewing */
+      skew: { z: 0, y: 0, perspective: 0.45 },
+      /* Diffusion Grating (Holographic Spectral Map + Hue Shift + Roughness -> 0) */
+      diffusionGrating: {
+        enabled: false,
+        spectralMap: 1.0,
+        hueShift: 0,
+        roughness: 0.0,
+      },
+      /* Physics Engine */
+      physics: {
+        running: false,
+        gravity: -9.81,
+        showHitboxes: false,
+        rigid: {
+          enabled: false,
+          bounce: 0.45,
+          intensity: 1.0,
+          damping: 0.06,
+          linVel: { x: 0, y: 0, z: 0 },
+          angVel: { x: 0, y: 0, z: 0 },
+          afterMovement: true,
+          afterDecay: 0.92,
+        },
+        soft: {
+          enabled: false,
+          selectedTri: 0,
+          ampX: 0.08,
+          ampY: 0.12,
+          ampZ: 0.08,
+          freq: 2.2,
+          triOffsets: {},
+        },
+        fluid: {
+          enabled: false,
+          speed: 1.0,
+          viscosity: 18,
+          newtonian: 40,
+          metaballs: 14,
+        },
+        cloth: {
+          enabled: false,
+          depth: 0.55,
+          pinTop: true,
+        },
+      },
+      /* Image Sequences (up to 788,000 frames, max 1920x1080) */
+      seq: {
+        totalFrames: 120,
+        currentFrame: 1,
+        fps: 24,
+        width: 1280,
+        height: 720,
+        playing: false,
+        applyAsTex: false,
+        frames: [],
+      },
       customShaderCode: '',
       customShaderLang: 'GLSL',
       customShaderActive: false,
@@ -2006,7 +2141,7 @@
       lastMode7Active = !!S.mode7;
 
       const isLockedFp = S.camMode === 'LockFirstPerson';
-      orbit.enabled = !window.__cfXformDragging && S.camType !== 'Fixed';
+      orbit.enabled = !window.__cfXformDragging && !window.__cfSculptDragging && S.camType !== 'Fixed';
       orbit.enablePan = S.camType !== 'Fixed' && S.camType !== 'Watch' && !isLockedFp;
       orbit.enableZoom = S.camType !== 'Fixed' && !isLockedFp;
       orbit.autoRotate = S.camType === 'Orbital';
@@ -2137,6 +2272,17 @@
         castShadow: true, transparency: 0, reflectance: 0.2, materialName: 'CrimsonPBR',
         folderId: S.folders[0]?.id || null,
         smoothShading: S.smoothShading,
+        collision: { autoAdded: true, mode: 'triangle', triCount: countObjectGeometry(obj3d).faces },
+        phys: {
+          linVel: { x: 0, y: 0, z: 0 },
+          angVel: { x: 0, y: 0, z: 0 },
+          bounce: 0.45,
+          intensity: 1.0,
+          damping: 0.06,
+          afterMovement: true,
+          afterDecay: 0.92,
+          afterEnergy: 0,
+        },
       };
       S.objects.push(entry);
       if (!skipUndo) pushUndo('Add ' + name);
@@ -2493,6 +2639,9 @@
         const mf = document.getElementById('metaFaces');
         if (mf) mf.textContent = '0 faces';
       }
+      if (typeof syncPhysFluidAndCloth === 'function' && (S.physics?.fluid?.enabled || S.simLiquid)) {
+        syncPhysFluidAndCloth();
+      }
       requestRender();
     }
 
@@ -2735,6 +2884,67 @@
       }
       if (mode === 'ao') {
         return new THREE.MeshBasicMaterial({ color: 0xffffff, map: S.pbrMaps.ao || texCache.ao });
+      }
+      if (mode === 'x' || mode === 'y' || mode === 'z') {
+        const ch = mode === 'x' ? 0 : mode === 'y' ? 1 : 2;
+        return new THREE.ShaderMaterial({
+          uniforms: { uChan: { value: ch } },
+          vertexShader: `
+            varying vec3 vWPos; varying vec3 vWNorm;
+            void main() {
+              vec4 wp = modelMatrix * vec4(position, 1.0);
+              vWPos = wp.xyz;
+              vWNorm = normalize(mat3(modelMatrix) * normal);
+              gl_Position = projectionMatrix * viewMatrix * wp;
+            }
+          `,
+          fragmentShader: `
+            uniform int uChan;
+            varying vec3 vWPos; varying vec3 vWNorm;
+            void main() {
+              float nv = uChan == 0 ? vWNorm.x : (uChan == 1 ? vWNorm.y : vWNorm.z);
+              float pv = uChan == 0 ? vWPos.x : (uChan == 1 ? vWPos.y : vWPos.z);
+              float val = clamp(nv * 0.35 + 0.5 + clamp(pv * 0.08, -0.35, 0.35), 0.0, 1.0);
+              vec3 col = uChan == 0 ? vec3(val, val * 0.18, val * 0.18)
+                       : (uChan == 1 ? vec3(val * 0.18, val, val * 0.22)
+                                     : vec3(val * 0.18, val * 0.28, val));
+              gl_FragColor = vec4(col, 1.0);
+            }
+          `,
+        });
+      }
+      if (mode === 'g') {
+        return new THREE.ShaderMaterial({
+          uniforms: {
+            uAlbedo: { value: new THREE.Color(baseHex) },
+            uRough: { value: rough },
+            uMetal: { value: metal },
+          },
+          vertexShader: `
+            varying vec3 vWNorm; varying float vViewZ; varying vec2 vUv;
+            void main() {
+              vUv = uv;
+              vWNorm = normalize(mat3(modelMatrix) * normal);
+              vec4 mv = modelViewMatrix * vec4(position, 1.0);
+              vViewZ = -mv.z;
+              gl_Position = projectionMatrix * mv;
+            }
+          `,
+          fragmentShader: `
+            uniform vec3 uAlbedo; uniform float uRough; uniform float uMetal;
+            varying vec3 vWNorm; varying float vViewZ; varying vec2 vUv;
+            void main() {
+              vec3 nEnc = vWNorm * 0.5 + 0.5;
+              float depth = clamp(1.0 - vViewZ / 26.0, 0.0, 1.0);
+              vec3 orm = vec3(0.85, uRough, uMetal);
+              vec3 gCol = clamp(mix(nEnc, uAlbedo, 0.25) * 0.55 + orm * 0.35 + vec3(depth * 0.15), 0.0, 1.0);
+              /* Quadrant-packed G-Buffer composite preview in screen UV */
+              vec2 q = fract(gl_FragCoord.xy / 256.0);
+              vec3 outCol = q.y > 0.5 ? (q.x < 0.5 ? uAlbedo : nEnc) : (q.x < 0.5 ? orm : vec3(depth));
+              gl_FragColor = vec4(mix(gCol, outCol, 0.38), 1.0);
+            }
+          `,
+        });
       }
       return null;
     }
@@ -3057,7 +3267,21 @@
             side: (entry.type === 'Grid' || hasAlphaMap) ? THREE.DoubleSide : THREE.FrontSide,
           });
         }
-        /* Apply UV transform to active textures */
+          if (S.diffusionGrating?.enabled) {
+            const dg = S.diffusionGrating;
+            const dgRough = clamp(Number(dg.roughness ?? 0), 0, 1);
+            mat.roughness = dgRough;
+            mat.metalness = Math.max(mat.metalness ?? 0, 0.85);
+            mat.iridescence = 1.0;
+            mat.iridescenceIOR = 1.85;
+            mat.clearcoat = 1.0;
+            mat.clearcoatRoughness = dgRough;
+            const specTex = getSpectralGratingTexture(dg.spectralMap, dg.hueShift);
+            mat.map = specTex;
+            mat.iridescenceMap = specTex;
+            mat.envMapIntensity = (mat.envMapIntensity || 1.0) * (1.2 + dg.spectralMap * 0.65);
+          }
+          /* Apply UV transform to active textures */
         [mat.map, mat.normalMap, mat.bumpMap, mat.roughnessMap, mat.metalnessMap, mat.aoMap, mat.emissiveMap, mat.alphaMap, mat.displacementMap].forEach((tx) => {
           if (tx) {
             tx.offset.set(S.uvOffset.x, S.uvOffset.y);
@@ -3083,6 +3307,7 @@
         }
       });
       if (S.bufferViewEnabled && S.bufferView !== 'beauty') applyBufferView();
+      if (typeof syncFluidObjectMaterial === 'function') syncFluidObjectMaterial();
       requestRender();
     }
 
@@ -3344,6 +3569,829 @@
         applyMaterialSystem();
         toast(mode === 'unwrap' ? 'Planar UV unwrap complete' : 'Best-position UV unwrap complete');
       });
+    }
+
+    /* ---------- Diffusion Grating (Spectral Map + Hue Shift + Roughness -> 0) ---------- */
+    let _dgCanvas = null, _dgTex = null;
+    function hslToRgbCss(h, s, l) {
+      const hue = ((h % 360) + 360) % 360;
+      return `hsl(${hue.toFixed(1)}, ${s}%, ${l}%)`;
+    }
+    function getSpectralGratingTexture(spectralIntensity = 1.0, hueShift = 0) {
+      if (!_dgCanvas) {
+        _dgCanvas = document.createElement('canvas');
+        _dgCanvas.width = 256; _dgCanvas.height = 256;
+      }
+      const ctx = _dgCanvas.getContext('2d');
+      const w = _dgCanvas.width, h = _dgCanvas.height;
+      const img = ctx.createImageData(w, h);
+      const data = img.data;
+      const sp = clamp(Number(spectralIntensity) || 0, 0, 2);
+      const hs = Number(hueShift) || 0;
+      for (let y = 0; y < h; y++) {
+        const ny = y / h;
+        for (let x = 0; x < w; x++) {
+          const nx = x / w;
+          /* Thin-film diffraction wave interference pattern */
+          const phase = (nx * 4.5 + ny * 3.0 + Math.sin(nx * Math.PI * 6) * 0.22) * sp;
+          const deg = (phase * 180 + hs) % 360;
+          const rgb = hslToRgb(((deg + 360) % 360), clamp(65 + sp * 20, 0, 100), 56);
+          const idx = (y * w + x) * 4;
+          data[idx] = rgb.r; data[idx + 1] = rgb.g; data[idx + 2] = rgb.b; data[idx + 3] = 255;
+        }
+      }
+      ctx.putImageData(img, 0, 0);
+      if (!_dgTex) {
+        _dgTex = new THREE.CanvasTexture(_dgCanvas);
+        _dgTex.wrapS = THREE.RepeatWrapping; _dgTex.wrapT = THREE.RepeatWrapping;
+        _dgTex.colorSpace = THREE.SRGBColorSpace;
+      } else {
+        _dgTex.needsUpdate = true;
+      }
+      return _dgTex;
+    }
+    function drawDgPreviewBar(canvas) {
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width, h = canvas.height;
+      const sp = clamp(S.diffusionGrating.spectralMap, 0, 2);
+      const hs = S.diffusionGrating.hueShift || 0;
+      const grad = ctx.createLinearGradient(0, 0, w, 0);
+      for (let i = 0; i <= 8; i++) {
+        const t = i / 8;
+        grad.addColorStop(t, hslToRgbCss(t * 360 * Math.max(0.25, sp) + hs, 92, 56));
+      }
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, w, h);
+    }
+
+    /* ---------- Z & Y Perspective Skewing ---------- */
+    function ensureBasePositions(mesh) {
+      const p = mesh.geometry?.attributes?.position;
+      if (!p) return null;
+      if (!mesh.userData.basePositions || mesh.userData.basePositions.length !== p.array.length) {
+        mesh.userData.basePositions = new Float32Array(p.array);
+      }
+      return mesh.userData.basePositions;
+    }
+    function applyPerspectiveSkew(skewZ = S.skew.z, skewY = S.skew.y, persp = S.skew.perspective) {
+      const entry = getSelectedEntry();
+      if (!entry) return;
+      const pStr = clamp(Number(persp) || 0.45, 0.05, 1.5);
+      entry.obj.traverse((m) => {
+        if (!m.isMesh || m.userData?.isOutline || m.userData?.isGizmo || !m.geometry?.attributes?.position) return;
+        const base = ensureBasePositions(m);
+        if (!base) return;
+        const p = m.geometry.attributes.position;
+        for (let i = 0; i < p.count; i++) {
+          const x = base[i * 3], y = base[i * 3 + 1], z = base[i * 3 + 2];
+          /* Perspective-scaled angular skew along Z and Y */
+          const pfY = 1 + (y * 0.25 * pStr);
+          const pfZ = 1 + (z * 0.25 * pStr);
+          const nx = x + (y * skewY * 0.45) / Math.max(0.35, pfZ);
+          const ny = y + (z * skewZ * 0.45) * Math.max(0.35, pfY);
+          const nz = z + (y * skewZ * 0.35 + x * skewY * 0.22) * Math.max(0.35, pfY);
+          p.setXYZ(i, nx, ny, nz);
+        }
+        p.needsUpdate = true;
+        m.geometry.computeVertexNormals();
+        m.geometry.computeBoundingBox();
+        m.geometry.computeBoundingSphere();
+      });
+      if (bboxHelper) bboxHelper.update();
+      requestRender();
+    }
+    function bakePerspectiveSkew() {
+      const entry = getSelectedEntry();
+      if (!entry) return toast('Select an object first');
+      entry.obj.traverse((m) => {
+        if (!m.isMesh || m.userData?.isOutline || m.userData?.isGizmo || !m.geometry?.attributes?.position) return;
+        m.userData.basePositions = new Float32Array(m.geometry.attributes.position.array);
+      });
+      S.skew.z = 0; S.skew.y = 0;
+      pushUndo('Bake Z/Y Skew');
+      renderInspector();
+      toast('Z & Y skew baked into mesh');
+    }
+    function resetPerspectiveSkew() {
+      S.skew.z = 0; S.skew.y = 0;
+      applyPerspectiveSkew(0, 0, S.skew.perspective);
+      renderInspector();
+      toast('Z & Y skew reset');
+    }
+
+    /* ---------- Sculpting & VDM Engine (max VDM resolution 32x32) ---------- */
+    const MAX_VDM_SIZE = 32;
+    let vdmCanvas = document.createElement('canvas');
+    vdmCanvas.width = MAX_VDM_SIZE; vdmCanvas.height = MAX_VDM_SIZE;
+    (function initVdmCanvas() {
+      const ctx = vdmCanvas.getContext('2d');
+      /* Neutral tangent-space vector (0, 0, +1) -> RGB(128, 128, 255) */
+      ctx.fillStyle = 'rgb(128,128,255)';
+      ctx.fillRect(0, 0, MAX_VDM_SIZE, MAX_VDM_SIZE);
+    })();
+    function clearVdmMap() {
+      const sz = clamp(Math.round(S.sculpt.vdmSize || 32), 4, MAX_VDM_SIZE);
+      vdmCanvas.width = sz; vdmCanvas.height = sz;
+      const ctx = vdmCanvas.getContext('2d');
+      ctx.fillStyle = 'rgb(128,128,255)';
+      ctx.fillRect(0, 0, sz, sz);
+      toast(`VDM cleared (${sz}×${sz})`);
+    }
+    function resizeVdmMap(sz) {
+      const next = clamp(Math.round(Number(sz) || 32), 4, MAX_VDM_SIZE);
+      const tmp = document.createElement('canvas');
+      tmp.width = next; tmp.height = next;
+      const tctx = tmp.getContext('2d');
+      tctx.imageSmoothingEnabled = false;
+      tctx.drawImage(vdmCanvas, 0, 0, next, next);
+      vdmCanvas.width = next; vdmCanvas.height = next;
+      vdmCanvas.getContext('2d').drawImage(tmp, 0, 0);
+      S.sculpt.vdmSize = next;
+    }
+    let sculptDragPrevWorld = null;
+    function sampleVdmVector(u, v) {
+      const w = vdmCanvas.width, h = vdmCanvas.height;
+      const px = clamp(Math.floor(clamp(u, 0, 0.999) * w), 0, w - 1);
+      const py = clamp(Math.floor(clamp(v, 0, 0.999) * h), 0, h - 1);
+      const d = vdmCanvas.getContext('2d').getImageData(px, py, 1, 1).data;
+      return {
+        x: (d[0] / 255) * 2 - 1,
+        y: (d[1] / 255) * 2 - 1,
+        z: (d[2] / 255) * 2 - 1,
+      };
+    }
+    function updateSculptChip() {
+      const chip = document.getElementById('vpSculptChip');
+      const txt = document.getElementById('vpSculptChipTxt');
+      if (!chip || !txt) return;
+      chip.classList.toggle('show', !!S.sculpt.enabled);
+      txt.textContent = `Sculpt: ${S.sculpt.tool.toUpperCase()} · R:${S.sculpt.radius.toFixed(2)} · S:${S.sculpt.strength.toFixed(2)}`;
+    }
+    function applySculptStrokeAtHit(hit, dragDeltaWorld = null) {
+      if (!hit || !hit.object || !hit.object.geometry?.attributes?.position) return false;
+      const mesh = hit.object;
+      const g = mesh.geometry;
+      const pos = g.attributes.position;
+      if (!g.attributes.normal) g.computeVertexNormals();
+      const norm = g.attributes.normal;
+      const localHit = mesh.worldToLocal(hit.point.clone());
+      const radius = clamp(Number(S.sculpt.radius) || 0.65, 0.08, 3.0);
+      const rSq = radius * radius;
+      const dirSign = S.sculpt.invert ? -1 : 1;
+      const str = clamp(Number(S.sculpt.strength) || 0.16, 0.01, 1.0) * dirSign;
+      const tool = S.sculpt.tool || 'clay';
+
+      /* Precompute average plane point & normal for planar/flatten/smooth */
+      let avgX = 0, avgY = 0, avgZ = 0, avgNx = 0, avgNy = 0, avgNz = 0, hitCount = 0;
+      const indices = [];
+      for (let i = 0; i < pos.count; i++) {
+        const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+        const dx = x - localHit.x, dy = y - localHit.y, dz = z - localHit.z;
+        const dSq = dx * dx + dy * dy + dz * dz;
+        if (dSq <= rSq) {
+          indices.push(i, Math.sqrt(dSq));
+          avgX += x; avgY += y; avgZ += z;
+          avgNx += norm.getX(i); avgNy += norm.getY(i); avgNz += norm.getZ(i);
+          hitCount++;
+        }
+      }
+      if (!hitCount) return false;
+      avgX /= hitCount; avgY /= hitCount; avgZ /= hitCount;
+      const nLen = Math.hypot(avgNx, avgNy, avgNz) || 1;
+      avgNx /= nLen; avgNy /= nLen; avgNz /= nLen;
+
+      let localDelta = null;
+      if (dragDeltaWorld && (tool === 'drag' || tool === 'move')) {
+        const inv = new THREE.Matrix3().getNormalMatrix(mesh.matrixWorld).invert();
+        localDelta = dragDeltaWorld.clone().applyMatrix3(inv);
+      }
+
+      for (let k = 0; k < indices.length; k += 2) {
+        const i = indices[k];
+        const dist = indices[k + 1];
+        const u = 1 - dist / radius;
+        const falloff = u * u * (3 - 2 * u); // smoothstep
+        const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+        const nx = norm.getX(i), ny = norm.getY(i), nz = norm.getZ(i);
+
+        if (tool === 'clay') {
+          /* Clay builds plateau-like volume along average surface normal */
+          const amount = str * 0.42 * falloff * (0.7 + 0.3 * Math.min(1, u * 1.4));
+          pos.setXYZ(i, x + avgNx * amount, y + avgNy * amount, z + avgNz * amount);
+        } else if (tool === 'brush') {
+          const amount = str * 0.36 * falloff;
+          pos.setXYZ(i, x + nx * amount, y + ny * amount, z + nz * amount);
+        } else if (tool === 'drag' || tool === 'move') {
+          if (localDelta) {
+            const mult = tool === 'move' ? falloff * 1.25 : falloff * 0.85;
+            pos.setXYZ(i, x + localDelta.x * mult, y + localDelta.y * mult, z + localDelta.z * mult);
+          } else {
+            const amount = str * 0.12 * falloff;
+            pos.setXYZ(i, x + avgNx * amount, y + avgNy * amount, z + avgNz * amount);
+          }
+        } else if (tool === 'smooth') {
+          const t = clamp(Math.abs(str) * 1.2 * falloff, 0, 0.85);
+          pos.setXYZ(i, x + (avgX - x) * t, y + (avgY - y) * t, z + (avgZ - z) * t);
+        } else if (tool === 'flatten' || tool === 'planar') {
+          const planeDist = (x - avgX) * avgNx + (y - avgY) * avgNy + (z - avgZ) * avgNz;
+          const t = tool === 'planar' ? clamp(Math.abs(str) * 1.8 * falloff, 0, 1) : clamp(Math.abs(str) * 1.15 * falloff, 0, 0.9);
+          pos.setXYZ(i, x - avgNx * planeDist * t, y - avgNy * planeDist * t, z - avgNz * planeDist * t);
+        } else if (tool === 'vdm') {
+          /* Vector Displacement Map (max 32x32) displacement */
+          const vu = (x - localHit.x) / (radius * 2) + 0.5;
+          const vv = (y - localHit.y) / (radius * 2) + 0.5;
+          const vec = sampleVdmVector(vu, vv);
+          const sc = str * 0.65 * falloff;
+          pos.setXYZ(i, x + (vec.x + avgNx * vec.z) * sc, y + (vec.y + avgNy * vec.z) * sc, z + (vec.z * avgNz + vec.z * 0.2) * sc);
+        }
+      }
+      pos.needsUpdate = true;
+      mesh.userData.basePositions = new Float32Array(pos.array);
+      g.computeVertexNormals();
+      g.computeBoundingBox();
+      g.computeBoundingSphere();
+      if (bboxHelper) bboxHelper.update();
+      requestRender();
+      return true;
+    }
+
+    /* ---------- Physics Engine (All Simulations Applied Directly to Objects) ---------- */
+    let physHitboxGroup = null;
+    let physFluidMC = null;
+    let physFluidEntryId = null;
+    let physFluidHiddenMeshes = [];
+    let physFluidMat = null;
+    let physFluidSeeds = [];
+
+    let physFluidLocalCenter = new THREE.Vector3();
+    let physFluidHalfSpan = 1.0;
+
+    function restoreFluidHiddenObject() {
+      if (physFluidHiddenMeshes.length) {
+        physFluidHiddenMeshes.forEach((m) => { if (m) m.visible = true; });
+        physFluidHiddenMeshes = [];
+      }
+      if (physFluidMC && physFluidMC.parent) {
+        physFluidMC.parent.remove(physFluidMC);
+      }
+      if (physFluidMC) {
+        if (physFluidMC.geometry) physFluidMC.geometry.dispose();
+        physFluidMC = null;
+      }
+      if (physFluidMat) {
+        physFluidMat.dispose();
+        physFluidMat = null;
+      }
+      physFluidEntryId = null;
+      physFluidSeeds = [];
+      physFluidLocalCenter.set(0, 0, 0);
+      physFluidHalfSpan = 1.0;
+    }
+
+    function getEntryPrimarySurface(entry) {
+      let colorHex = S.bsdf.baseColor || '#d32f2f';
+      let mapTex = S.pbrMaps.albedo || (S.paintDirty ? texCache.paintTex : null);
+      let roughness = S.bsdf.roughness ?? 0.32;
+      let metalness = S.bsdf.metallic ?? 0.25;
+      let foundMesh = null;
+      if (entry?.obj) {
+        entry.obj.traverse((m) => {
+          if (foundMesh || !m.isMesh || m.userData?.isOutline || m.userData?.isGizmo || m.userData?.isFluidMC) return;
+          foundMesh = m;
+          if (m.userData?.origColor) colorHex = m.userData.origColor;
+          else if (m.material?.color?.getHexString) colorHex = '#' + m.material.color.getHexString();
+          if (m.material?.map) mapTex = m.material.map;
+          if (typeof m.material?.roughness === 'number') roughness = m.material.roughness;
+          if (typeof m.material?.metalness === 'number') metalness = m.material.metalness;
+        });
+      }
+      if (mapTex) {
+        mapTex.wrapS = THREE.RepeatWrapping;
+        mapTex.wrapT = THREE.RepeatWrapping;
+        mapTex.needsUpdate = true;
+      }
+      return { colorHex, mapTex, roughness, metalness };
+    }
+
+    function syncFluidObjectMaterial() {
+      if (!physFluidMat || !physFluidEntryId) return;
+      const entry = S.objects.find((o) => o.id === physFluidEntryId);
+      if (!entry) return;
+      const surf = getEntryPrimarySurface(entry);
+      const visc = clamp((S.physics?.fluid?.viscosity ?? 18) / 100, 0, 1);
+      physFluidMat.color.set(surf.colorHex);
+      physFluidMat.map = surf.mapTex || null;
+      physFluidMat.roughness = THREE.MathUtils.lerp(0.06, Math.max(0.15, surf.roughness), visc);
+      physFluidMat.metalness = surf.metalness;
+      physFluidMat.clearcoat = THREE.MathUtils.lerp(1.0, 0.35, visc);
+      physFluidMat.clearcoatRoughness = THREE.MathUtils.lerp(0.05, 0.25, visc);
+      physFluidMat.transparent = false;
+      physFluidMat.opacity = 1.0;
+      physFluidMat.side = THREE.DoubleSide;
+      physFluidMat.needsUpdate = true;
+    }
+
+    function computeEntryLocalBounds(entry) {
+      const box = new THREE.Box3();
+      const invParent = new THREE.Matrix4();
+      entry.obj.updateWorldMatrix(true, true);
+      invParent.copy(entry.obj.matrixWorld).invert();
+      entry.obj.traverse((m) => {
+        if (!m.isMesh || m.userData?.isOutline || m.userData?.isGizmo || m.userData?.isFluidMC || !m.geometry) return;
+        m.geometry.computeBoundingBox();
+        if (!m.geometry.boundingBox) return;
+        const localMat = invParent.clone().multiply(m.matrixWorld);
+        const bb = m.geometry.boundingBox.clone().applyMatrix4(localMat);
+        box.union(bb);
+      });
+      if (box.isEmpty()) {
+        box.set(new THREE.Vector3(-0.75, -0.75, -0.75), new THREE.Vector3(0.75, 0.75, 0.75));
+      }
+      return box;
+    }
+
+    function syncFluidWorldTransform(entry) {
+      if (!physFluidMC || !entry?.obj) return;
+      entry.obj.updateWorldMatrix(true, false);
+      const wp = physFluidLocalCenter.clone().applyMatrix4(entry.obj.matrixWorld);
+      const wq = new THREE.Quaternion();
+      const ws = new THREE.Vector3();
+      entry.obj.matrixWorld.decompose(new THREE.Vector3(), wq, ws);
+      const maxS = Math.max(0.25, Math.abs(ws.x), Math.abs(ws.y), Math.abs(ws.z));
+      physFluidMC.position.copy(wp);
+      physFluidMC.quaternion.copy(wq);
+      const sc = physFluidHalfSpan * maxS;
+      physFluidMC.scale.set(sc, sc, sc);
+      physFluidMC.visible = entry.visible !== false;
+    }
+
+    function updateFluidMetaballs(elapsed) {
+      if (!physFluidMC || !physFluidEntryId) return;
+      const entry = S.objects.find((o) => o.id === physFluidEntryId);
+      if (!entry || !entry.obj) return;
+      syncFluidWorldTransform(entry);
+      const fl = S.physics.fluid;
+      const visc = clamp((fl.viscosity ?? 18) / 100, 0, 1);
+      const flow = (1 - visc) * clamp(fl.speed ?? 1.0, 0.05, 5);
+      const t = elapsed * (0.9 + flow * 1.45);
+      const n = Math.max(1, physFluidSeeds.length);
+      /* Generous Three.js MarchingCubes strength & isolation so liquid is ALWAYS solid, merged & visible */
+      const baseStrength = 1.25 / ((Math.sqrt(n) - 1) / 4 + 1);
+      const subtract = 10;
+
+      physFluidMC.reset();
+      for (let i = 0; i < n; i++) {
+        const s = physFluidSeeds[i];
+        const drift = (1 - visc) * 0.14;
+        const meltY = (1 - visc) * 0.05;
+        const bx = clamp(s.x + Math.sin(t * s.fx + s.ph) * drift, 0.25, 0.75);
+        const by = clamp(s.y - meltY + Math.cos(t * s.fy + s.ph * 1.3) * (drift * 0.85), 0.25, 0.75);
+        const bz = clamp(s.z + Math.sin(t * s.fz + s.ph * 0.8) * drift, 0.25, 0.75);
+        const pulse = 1 + Math.sin(t * 1.3 + s.ph) * 0.08 * (1 - visc);
+        physFluidMC.addBall(bx, by, bz, baseStrength * s.w * pulse, subtract);
+      }
+      physFluidMC.update();
+    }
+
+    function rebuildTriangleHitboxes() {
+      if (!scene) return;
+      if (!physHitboxGroup) {
+        physHitboxGroup = new THREE.Group();
+        physHitboxGroup.name = '__physHitboxes';
+        physHitboxGroup.userData.isGizmo = true;
+        scene.add(physHitboxGroup);
+      }
+      while (physHitboxGroup.children.length) {
+        const ch = physHitboxGroup.children.pop();
+        if (ch.geometry) ch.geometry.dispose();
+        if (ch.material) ch.material.dispose();
+      }
+      physHitboxGroup.visible = !!S.physics.showHitboxes;
+      if (!S.physics.showHitboxes) return;
+      S.objects.forEach((entry) => {
+        if (!entry.visible || !entry.collision?.autoAdded) return;
+        entry.obj.traverse((m) => {
+          if (!m.isMesh || m.userData?.isOutline || m.userData?.isGizmo || m.userData?.isFluidMC || !m.geometry) return;
+          const wire = new THREE.Mesh(
+            m.geometry,
+            new THREE.MeshBasicMaterial({ color: '#ff5252', wireframe: true, transparent: true, opacity: 0.48, depthTest: false })
+          );
+          m.updateWorldMatrix(true, false);
+          wire.applyMatrix4(m.matrixWorld);
+          wire.userData.isGizmo = true;
+          physHitboxGroup.add(wire);
+        });
+      });
+    }
+
+    function syncPhysFluidAndCloth() {
+      if (!scene) return;
+      const fluidActive = !!(S.physics.fluid.enabled || S.simLiquid);
+      const entry = getSelectedEntry();
+      const canFluid = fluidActive && entry && entry.obj && !['PointLight', 'HemiLight', 'Camera', 'Bone'].includes(entry.type);
+
+      if (canFluid) {
+        if (physFluidEntryId !== entry.id || !physFluidMC) {
+          restoreFluidHiddenObject();
+          const surf = getEntryPrimarySurface(entry);
+          const visc = clamp((S.physics.fluid.viscosity ?? 18) / 100, 0, 1);
+          physFluidMat = new THREE.MeshPhysicalMaterial({
+            color: new THREE.Color(surf.colorHex),
+            map: surf.mapTex || null,
+            roughness: THREE.MathUtils.lerp(0.06, Math.max(0.15, surf.roughness), visc),
+            metalness: surf.metalness,
+            clearcoat: THREE.MathUtils.lerp(1.0, 0.35, visc),
+            clearcoatRoughness: THREE.MathUtils.lerp(0.05, 0.25, visc),
+            envMapIntensity: 1.25,
+            transparent: false,
+            opacity: 1.0,
+            side: THREE.DoubleSide,
+          });
+          const res = hwInfo.isSoftware ? 28 : 36;
+          physFluidMC = new MarchingCubes(res, physFluidMat, true, false, 45000);
+          physFluidMC.isolation = 65;
+          physFluidMC.frustumCulled = false;
+          physFluidMC.userData.isFluidMC = true;
+          physFluidMC.castShadow = entry.castShadow && S.lightingOn;
+          physFluidMC.receiveShadow = S.lightingOn;
+
+          /* Fit connective metaball volume uniformly to the object's local bounds */
+          const bb = computeEntryLocalBounds(entry);
+          const size = bb.getSize(new THREE.Vector3());
+          physFluidLocalCenter.copy(bb.getCenter(new THREE.Vector3()));
+          const maxDim = Math.max(0.4, size.x, size.y, size.z);
+          physFluidHalfSpan = maxDim * 0.9;
+
+          /* Attach to SCENE (never as a child of entry.obj!) so hiding the original mesh NEVER hides the fluid */
+          scene.add(physFluidMC);
+
+          /* Hide the rigid original mesh so the object itself becomes connective liquid */
+          physFluidHiddenMeshes = [];
+          entry.obj.traverse((m) => {
+            if (m.isMesh && !m.userData?.isOutline && !m.userData?.isGizmo && !m.userData?.isFluidMC) {
+              m.visible = false;
+              physFluidHiddenMeshes.push(m);
+            }
+          });
+
+          /* Seed balls clustered inside the object's shape proportions for continuous connectivity */
+          const rx = clamp(size.x / maxDim, 0.28, 1.0) * 0.22;
+          const ry = clamp(size.y / maxDim, 0.28, 1.0) * 0.22;
+          const rz = clamp(size.z / maxDim, 0.28, 1.0) * 0.22;
+          const count = clamp(S.physics.fluid.metaballs || 14, 6, 22);
+          physFluidSeeds = [];
+          for (let i = 0; i < count; i++) {
+            const a = (i / count) * Math.PI * 2;
+            const ring = (i === 0) ? 0 : (i % 2 === 0 ? 0.78 : 0.44);
+            const yNorm = count > 1 ? ((i / (count - 1)) - 0.5) * 1.25 : 0;
+            physFluidSeeds.push({
+              x: 0.5 + Math.cos(a) * rx * ring,
+              y: 0.5 + clamp(yNorm, -1, 1) * ry,
+              z: 0.5 + Math.sin(a) * rz * ring,
+              w: i === 0 ? 1.35 : 0.95 + (i % 3) * 0.08,
+              fx: 0.75 + (i % 5) * 0.22,
+              fy: 0.85 + (i % 4) * 0.19,
+              fz: 0.70 + (i % 6) * 0.17,
+              ph: i * 1.37,
+            });
+          }
+
+          physFluidEntryId = entry.id;
+          updateFluidMetaballs(_clock.elapsedTime);
+          requestRender();
+        } else {
+          syncFluidObjectMaterial();
+          syncFluidWorldTransform(entry);
+        }
+      } else {
+        restoreFluidHiddenObject();
+      }
+      rebuildTriangleHitboxes();
+    }
+
+    function safeEntryWorldBox(e) {
+      if (physFluidMC && e.id === physFluidEntryId) {
+        const s = physFluidHalfSpan * Math.max(0.25, Math.abs(e.obj.scale.x), Math.abs(e.obj.scale.y), Math.abs(e.obj.scale.z)) * 0.58;
+        const c = physFluidMC.position;
+        return new THREE.Box3(
+          new THREE.Vector3(c.x - s, c.y - s, c.z - s),
+          new THREE.Vector3(c.x + s, c.y + s, c.z + s)
+        );
+      }
+      const box = new THREE.Box3().setFromObject(e.obj);
+      if (box.isEmpty() || !Number.isFinite(box.min.y)) return null;
+      return box;
+    }
+
+    function applySoftBodyDeform(elapsed) {
+      const entry = getSelectedEntry();
+      if (!entry) return;
+      const sb = S.physics.soft;
+      entry.obj.traverse((m) => {
+        if (!m.isMesh || m.userData?.isOutline || m.userData?.isGizmo || m.userData?.isFluidMC || !m.geometry?.attributes?.position) return;
+        const base = ensureBasePositions(m);
+        if (!base) return;
+        const pos = m.geometry.attributes.position;
+        const triCount = Math.floor(pos.count / 3);
+        for (let t = 0; t < triCount; t++) {
+          const ov = sb.triOffsets[t] || { x: 0, y: 0, z: 0 };
+          const wave = Math.sin(elapsed * sb.freq + t * 0.45);
+          const wave2 = Math.cos(elapsed * (sb.freq * 0.82) + t * 0.31);
+          const dx = wave * sb.ampX + ov.x;
+          const dy = wave2 * sb.ampY + ov.y;
+          const dz = wave * wave2 * sb.ampZ + ov.z;
+          for (let k = 0; k < 3; k++) {
+            const vi = t * 3 + k;
+            if (vi >= pos.count) break;
+            pos.setXYZ(vi, base[vi * 3] + dx, base[vi * 3 + 1] + dy, base[vi * 3 + 2] + dz);
+          }
+        }
+        pos.needsUpdate = true;
+        m.geometry.computeVertexNormals();
+        m.geometry.computeBoundingBox();
+        m.geometry.computeBoundingSphere();
+      });
+    }
+
+    function applyObjectClothDrop(entry, elapsed) {
+      if (!entry || !entry.obj) return;
+      const depth = clamp(Number(S.physics.cloth.depth) || 0.55, 0, 2.5);
+      const typeWeight = entry.type === 'Grid' ? 1.25 : entry.type === 'Sphere' ? 0.85 : entry.type === 'Cone' ? 0.95 : 1.0;
+      const pinTop = !!S.physics.cloth.pinTop;
+      entry.obj.traverse((m) => {
+        if (!m.isMesh || m.userData?.isOutline || m.userData?.isGizmo || m.userData?.isFluidMC || !m.geometry?.attributes?.position) return;
+        const base = ensureBasePositions(m);
+        if (!base) return;
+        const pos = m.geometry.attributes.position;
+        let minY = Infinity, maxY = -Infinity;
+        for (let i = 0; i < pos.count; i++) {
+          const y = base[i * 3 + 1];
+          if (y < minY) minY = y;
+          if (y > maxY) maxY = y;
+        }
+        const span = Math.max(0.01, maxY - minY);
+        const floorLocalY = (0.04 - entry.obj.position.y) / Math.max(0.05, Math.abs(entry.obj.scale.y || 1));
+        for (let i = 0; i < pos.count; i++) {
+          const x = base[i * 3], y = base[i * 3 + 1], z = base[i * 3 + 2];
+          const w = pinTop ? clamp(1 - (y - minY) / span, 0, 1) : 1.0;
+          const drape = depth * typeWeight * w * (0.7 + 0.3 * Math.sin(x * 2.1 + elapsed * 2.4));
+          /* Clamp above the floor plane so draped triangles never sink invisibly under the floor */
+          const ny = Math.max(floorLocalY, y - drape);
+          pos.setXYZ(i, x, ny, z + Math.cos(x * 1.9 + elapsed * 2.0) * depth * 0.12 * w);
+        }
+        pos.needsUpdate = true;
+        m.geometry.computeVertexNormals();
+        m.geometry.computeBoundingBox();
+        m.geometry.computeBoundingSphere();
+      });
+    }
+
+    function stepPhysicsEngine(dt, elapsed) {
+      const p = S.physics;
+      const fluidActive = !!(p.fluid.enabled || S.simLiquid);
+      const clothActive = !!(p.cloth.enabled || S.simCloth);
+      const active = p.running || p.rigid.enabled || p.soft.enabled || fluidActive || clothActive;
+      if (!active) return;
+
+      const grav = p.gravity;
+      /* Rigid Body + Automatic Triangle-Based Floor/Object Collision */
+      if (p.rigid.enabled) {
+        const rb = p.rigid;
+        const damp = Math.pow(clamp(1 - rb.damping, 0.05, 0.999), dt * 10);
+        S.objects.forEach((e, idx) => {
+          if (e.anchored || !e.obj || !e.collision?.autoAdded) return;
+          if (e.type === 'PointLight' || e.type === 'HemiLight' || e.type === 'Camera') return;
+          if (!e.phys) e.phys = { linVel: { x: 0, y: 0, z: 0 }, angVel: { x: 0, y: 0, z: 0 }, afterEnergy: 0 };
+          const isFluidObj = fluidActive && e.id === physFluidEntryId;
+          const newt = clamp(p.fluid.newtonian / 100, 0, 1);
+          const visc = clamp(p.fluid.viscosity / 100, 0, 1);
+          const gravScale = isFluidObj ? (0.35 + visc * 0.65) : 1.0;
+          e.phys.linVel.y += grav * rb.intensity * gravScale * dt * 0.45;
+          e.phys.linVel.x *= damp; e.phys.linVel.y *= damp; e.phys.linVel.z *= damp;
+          e.phys.angVel.x *= damp; e.phys.angVel.y *= damp; e.phys.angVel.z *= damp;
+          e.obj.position.x = clamp(e.obj.position.x + e.phys.linVel.x * dt, -60, 60);
+          e.obj.position.y = clamp(e.obj.position.y + e.phys.linVel.y * dt, -10, 60);
+          e.obj.position.z = clamp(e.obj.position.z + e.phys.linVel.z * dt, -60, 60);
+          e.obj.rotation.x += e.phys.angVel.x * dt;
+          e.obj.rotation.y += e.phys.angVel.y * dt;
+          e.obj.rotation.z += e.phys.angVel.z * dt;
+
+          const box = safeEntryWorldBox(e);
+          if (box && box.min.y < 0) {
+            e.obj.position.y -= box.min.y;
+            if (Math.abs(e.phys.linVel.y) > 0.2) {
+              const effBounce = isFluidObj ? rb.bounce * (0.15 + newt * 0.85) : rb.bounce;
+              e.phys.linVel.y = Math.abs(e.phys.linVel.y) * clamp(effBounce, 0, 1.05);
+              if (rb.afterMovement) e.phys.afterEnergy = Math.min(1, e.phys.afterEnergy + Math.abs(e.phys.linVel.y) * 0.25);
+            } else {
+              e.phys.linVel.y = 0;
+            }
+          }
+          if (rb.afterMovement && e.phys.afterEnergy > 0.01) {
+            e.obj.rotation.z += Math.sin(elapsed * 9 + idx) * e.phys.afterEnergy * 0.03;
+            e.phys.afterEnergy *= Math.pow(clamp(rb.afterDecay, 0.4, 0.99), dt * 6);
+          }
+          /* Triangle-Based Object-to-Object separation + Newtonian fluid coupling */
+          if (box) {
+            for (let j = idx + 1; j < S.objects.length; j++) {
+              const o = S.objects[j];
+              if (!o.obj || !o.collision?.autoAdded) continue;
+              const bo = safeEntryWorldBox(o);
+              if (bo && box.intersectsBox(bo)) {
+                const cA = new THREE.Vector3(), cB = new THREE.Vector3();
+                box.getCenter(cA); bo.getCenter(cB);
+                const dir = cB.sub(cA);
+                if (dir.lengthSq() < 1e-6) dir.set(1, 0, 0);
+                dir.normalize();
+                const touchesFluid = fluidActive && (e.id === physFluidEntryId || o.id === physFluidEntryId);
+                const push = dt * 1.4 * rb.intensity * (touchesFluid ? (0.35 + newt * 1.45) : 1.0);
+                if (!e.anchored) e.obj.position.addScaledVector(dir, -push);
+                if (!o.anchored) o.obj.position.addScaledVector(dir, push);
+                if (touchesFluid) {
+                  const grabDrag = 1 - newt * dt * 4.5;
+                  if (e.phys) { e.phys.linVel.x *= grabDrag; e.phys.linVel.z *= grabDrag; }
+                  if (o.phys) { o.phys.linVel.x *= grabDrag; o.phys.linVel.z *= grabDrag; }
+                }
+              }
+            }
+          }
+        });
+      }
+
+      /* Soft Body per-triangle deformation directly on selected object */
+      if (p.soft.enabled) applySoftBodyDeform(elapsed);
+
+      /* Object-Affective Connective Fluid Metaballs (No Particles) */
+      if (fluidActive) {
+        if (!physFluidMC || physFluidEntryId !== S.selectedId) syncPhysFluidAndCloth();
+        updateFluidMetaballs(elapsed);
+      }
+
+      /* Cloth drape simulation directly on selected object */
+      if (clothActive) {
+        const sel = getSelectedEntry();
+        if (sel && sel.obj && !['PointLight', 'HemiLight', 'Camera', 'Bone'].includes(sel.type)) {
+          applyObjectClothDrop(sel, elapsed);
+        }
+      }
+      if (p.showHitboxes) rebuildTriangleHitboxes();
+    }
+
+    function launchRigidBody() {
+      const rb = S.physics.rigid;
+      rb.enabled = true;
+      S.physics.running = true;
+      S.objects.forEach((e) => {
+        if (e.anchored || !e.phys) return;
+        e.phys.linVel = { x: rb.linVel.x, y: rb.linVel.y, z: rb.linVel.z };
+        e.phys.angVel = { x: rb.angVel.x, y: rb.angVel.y, z: rb.angVel.z };
+      });
+      ensureLoop();
+      toast('Rigid body impulse launched');
+    }
+
+    function resetPhysicsState() {
+      S.physics.running = false;
+      S.physics.rigid.enabled = false;
+      S.physics.soft.enabled = false;
+      S.physics.fluid.enabled = false;
+      S.physics.cloth.enabled = false;
+      S.simLiquid = false;
+      S.simCloth = false;
+      restoreFluidHiddenObject();
+      S.objects.forEach((e) => {
+        if (e.phys) {
+          e.phys.linVel = { x: 0, y: 0, z: 0 };
+          e.phys.angVel = { x: 0, y: 0, z: 0 };
+          e.phys.afterEnergy = 0;
+        }
+        e.obj?.traverse((m) => {
+          if (m.userData?.basePositions && m.geometry?.attributes?.position) {
+            m.geometry.attributes.position.array.set(m.userData.basePositions);
+            m.geometry.attributes.position.needsUpdate = true;
+            m.geometry.computeVertexNormals();
+          }
+        });
+      });
+      syncPhysFluidAndCloth();
+      renderInspector();
+      toast('Physics reset');
+    }
+
+    /* ---------- Image Sequences (up to 788,000 frames, max 1920x1080) ---------- */
+    const MAX_SEQ_FRAMES = 788000;
+    const MAX_SEQ_WIDTH = 1920;
+    const MAX_SEQ_HEIGHT = 1080;
+    let _seqAccum = 0;
+    let _seqCanvas = document.createElement('canvas');
+    _seqCanvas.width = 640; _seqCanvas.height = 360;
+    let _seqTex = null;
+
+    function renderSequenceFrameToCanvas(frameNum, targetCanvas = _seqCanvas) {
+      const sq = S.seq;
+      const w = clamp(Math.round(sq.width || 1280), 64, MAX_SEQ_WIDTH);
+      const h = clamp(Math.round(sq.height || 720), 64, MAX_SEQ_HEIGHT);
+      const aspect = w / h;
+      if (targetCanvas === _seqCanvas) {
+        const dw = Math.min(640, w);
+        targetCanvas.width = dw;
+        targetCanvas.height = Math.max(36, Math.round(dw / aspect));
+      } else {
+        targetCanvas.width = w;
+        targetCanvas.height = h;
+      }
+      const ctx = targetCanvas.getContext('2d');
+      const idx = clamp(Math.round(frameNum) - 1, 0, Math.max(0, sq.totalFrames - 1));
+      const imported = sq.frames.length ? sq.frames[idx % sq.frames.length] : null;
+      if (imported) {
+        ctx.drawImage(imported, 0, 0, targetCanvas.width, targetCanvas.height);
+      } else {
+        /* Render live 3D viewport frame preview or clean frame plate */
+        ctx.fillStyle = '#0f0c0d';
+        ctx.fillRect(0, 0, targetCanvas.width, targetCanvas.height);
+        if (renderer?.domElement) {
+          try {
+            renderer.render(scene, camera);
+            ctx.drawImage(renderer.domElement, 0, 0, targetCanvas.width, targetCanvas.height);
+          } catch (_e) {}
+        }
+      }
+      if (sq.applyAsTex) {
+        if (!_seqTex) {
+          _seqTex = new THREE.CanvasTexture(_seqCanvas);
+          _seqTex.colorSpace = THREE.SRGBColorSpace;
+        } else _seqTex.needsUpdate = true;
+        S.pbrMaps.albedo = _seqTex;
+        applyMaterialSystem();
+      }
+      return targetCanvas;
+    }
+
+    function stepImageSequence(dt) {
+      const sq = S.seq;
+      if (!sq.playing) return;
+      _seqAccum += dt;
+      const interval = 1 / clamp(sq.fps || 24, 1, 120);
+      if (_seqAccum >= interval) {
+        const steps = Math.floor(_seqAccum / interval);
+        _seqAccum -= steps * interval;
+        sq.currentFrame = ((sq.currentFrame - 1 + steps) % Math.max(1, sq.totalFrames)) + 1;
+        const pcv = document.getElementById('seqPreviewCanvas');
+        if (pcv) renderSequenceFrameToCanvas(sq.currentFrame, pcv);
+        const inp = document.getElementById('seqFrameNum');
+        if (inp) inp.value = String(sq.currentFrame);
+        const scr = document.getElementById('seqScrub');
+        if (scr) scr.value = String(sq.currentFrame);
+        const ro = document.getElementById('seqReadout');
+        if (ro) ro.textContent = `Frame ${sq.currentFrame.toLocaleString()} / ${sq.totalFrames.toLocaleString()}`;
+      }
+    }
+
+    function importSequenceFiles(fileList) {
+      const files = Array.from(fileList || []).filter((f) => f.type.startsWith('image/'));
+      if (!files.length) return;
+      const loadLimit = Math.min(files.length, 64); // keep browser RAM safe when importing raw files
+      let loaded = 0;
+      const out = [];
+      files.slice(0, loadLimit).forEach((f, idx) => {
+        const url = URL.createObjectURL(f);
+        const img = new Image();
+        img.onload = () => {
+          const w = Math.min(MAX_SEQ_WIDTH, img.width);
+          const h = Math.min(MAX_SEQ_HEIGHT, img.height);
+          const c = document.createElement('canvas');
+          c.width = w; c.height = h;
+          c.getContext('2d').drawImage(img, 0, 0, w, h);
+          URL.revokeObjectURL(url);
+          out[idx] = c;
+          loaded++;
+          if (loaded === loadLimit) {
+            S.seq.frames = out.filter(Boolean);
+            S.seq.width = Math.min(MAX_SEQ_WIDTH, S.seq.frames[0]?.width || 1280);
+            S.seq.height = Math.min(MAX_SEQ_HEIGHT, S.seq.frames[0]?.height || 720);
+            S.seq.totalFrames = clamp(Math.max(S.seq.totalFrames, S.seq.frames.length), 1, MAX_SEQ_FRAMES);
+            S.seq.currentFrame = 1;
+            renderInspector();
+            toast(`Imported ${S.seq.frames.length} sequence frame(s) (clamped ≤1920×1080)`);
+          }
+        };
+        img.onerror = () => { URL.revokeObjectURL(url); loaded++; };
+        img.src = url;
+      });
+    }
+
+    function exportSequenceFramePng() {
+      const c = document.createElement('canvas');
+      renderSequenceFrameToCanvas(S.seq.currentFrame, c);
+      c.toBlob((blob) => {
+        if (!blob) return;
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `cf3_seq_${String(S.seq.currentFrame).padStart(6, '0')}_${c.width}x${c.height}.png`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      }, 'image/png');
+      toast(`Exported frame ${S.seq.currentFrame} (${S.seq.width}×${S.seq.height})`);
     }
 
     /* Build Texture Atlas from all loaded textures */
@@ -3731,38 +4779,18 @@
     }
 
     function syncSimMeshes() {
-      if (S.simLiquid && !activeSimMeshes.liquid) {
-        const g = new THREE.PlaneGeometry(5.5, 5.5, 28, 28);
-        g.rotateX(-Math.PI / 2);
-        const m = new THREE.Mesh(g, new THREE.MeshPhysicalMaterial({
-          color: '#1b82b5', roughness: 0.08, metalness: 0.05, clearcoat: 1,
-          transparent: true, opacity: 0.78, side: THREE.DoubleSide,
-        }));
-        m.position.set(0, 0.45, 0); m.name = '__liquid';
-        activeSimMeshes.liquid = m;
-        activeSimMeshes.liquidOrig = g.attributes.position.array.slice();
-        scene.add(m);
-      } else if (!S.simLiquid && activeSimMeshes.liquid) {
+      /* All liquid and cloth simulations now apply directly to the selected object */
+      if (activeSimMeshes.liquid) {
         scene.remove(activeSimMeshes.liquid);
-        activeSimMeshes.liquid.geometry.dispose();
+        activeSimMeshes.liquid.geometry?.dispose();
         activeSimMeshes.liquid = null;
       }
-
-      if (S.simCloth && !activeSimMeshes.cloth) {
-        const g = new THREE.PlaneGeometry(3.2, 2.2, 20, 14);
-        const m = new THREE.Mesh(g, new THREE.MeshPhysicalMaterial({
-          color: '#b71c1c', roughness: 0.88, sheen: 1.0, sheenColor: new THREE.Color('#ff8a80'),
-          side: THREE.DoubleSide,
-        }));
-        m.position.set(-2.5, 2.1, 0); m.name = '__cloth';
-        activeSimMeshes.cloth = m;
-        activeSimMeshes.clothOrig = g.attributes.position.array.slice();
-        scene.add(m);
-      } else if (!S.simCloth && activeSimMeshes.cloth) {
+      if (activeSimMeshes.cloth) {
         scene.remove(activeSimMeshes.cloth);
-        activeSimMeshes.cloth.geometry.dispose();
+        activeSimMeshes.cloth.geometry?.dispose();
         activeSimMeshes.cloth = null;
       }
+      if (typeof syncPhysFluidAndCloth === 'function') syncPhysFluidAndCloth();
 
       if (particleSys) particleSys.visible = S.particles3d;
       if (fireSys) {
@@ -3955,7 +4983,7 @@
     const keysDown = new Set();
     let loopRunning = false;
     function needsContinuousLoop() {
-      return S.playing || S.simLiquid || S.simCloth || S.simCollision || S.particles3d || S.fireEnabled || S.smokeEnabled || keysDown.size > 0 || S.camType === 'Orbital' || S.camType === 'Follow' || S.camType === 'Watch';
+      return S.playing || S.simLiquid || S.simCloth || S.simCollision || S.physics?.running || S.physics?.fluid?.enabled || S.physics?.cloth?.enabled || S.physics?.rigid?.enabled || S.physics?.soft?.enabled || S.seq?.playing || S.particles3d || S.fireEnabled || S.smokeEnabled || keysDown.size > 0 || S.camType === 'Orbital' || S.camType === 'Follow' || S.camType === 'Watch';
     }
     function ensureLoop() {
       if (loopRunning || !needsContinuousLoop()) return;
@@ -4018,32 +5046,7 @@
           drawGraphCanvas();
         }
 
-        /* Liquid Wave Simulation */
-        if (activeSimMeshes.liquid) {
-          const p = activeSimMeshes.liquid.geometry.attributes.position;
-          const orig = activeSimMeshes.liquidOrig;
-          for (let i = 0; i < p.count; i++) {
-            const x = orig[i * 3], z = orig[i * 3 + 2];
-            const y = Math.sin(x * 1.9 + elapsed * 2.8) * 0.12 + Math.cos(z * 2.3 + elapsed * 2.1) * 0.1;
-            p.setY(i, y);
-          }
-          p.needsUpdate = true;
-          activeSimMeshes.liquid.geometry.computeVertexNormals();
-        }
-
-        /* Cloth Wind Simulation */
-        if (activeSimMeshes.cloth) {
-          const p = activeSimMeshes.cloth.geometry.attributes.position;
-          const orig = activeSimMeshes.clothOrig;
-          for (let i = 0; i < p.count; i++) {
-            const x = orig[i * 3], y = orig[i * 3 + 1];
-            const pin = clamp(1 - (y + 1.1) / 2.2, 0, 1);
-            const z = Math.sin(x * 2.1 + elapsed * 3.4) * 0.28 * pin + Math.cos(y * 1.8 + elapsed * 2.2) * 0.1 * pin;
-            p.setZ(i, z);
-          }
-          p.needsUpdate = true;
-          activeSimMeshes.cloth.geometry.computeVertexNormals();
-        }
+        /* Liquid & Cloth now run directly on the selected object via stepPhysicsEngine */
 
         /* Collision Bounce Simulation */
         if (S.simCollision) {
@@ -4063,6 +5066,10 @@
         stepParticles(particleSys, dt, 1.0, 4.2);
         stepParticles(fireSys, dt, S.fireHeat * 0.22, 2.2 + S.fireSize * 0.12);
         stepParticles(smokeSys, dt, S.smokeRise, 4.5);
+
+        /* New Physics Engine & Image Sequence Playback */
+        stepPhysicsEngine(dt, elapsed);
+        stepImageSequence(dt);
 
         orbit.update();
         applyPostGradeCss();
@@ -4277,11 +5284,14 @@
         scene: ['view_in_ar', t('titleScene')],
         hierarchy: ['account_tree', t('titleHierarchy')],
         model: ['architecture', t('titleModel')],
+        sculpt: ['brush', t('titleSculpt')],
         smoothing: ['blur_on', t('titleSmoothing')],
         material: ['palette', t('titleMaterial')],
         lighting: ['wb_sunny', t('titleLighting')],
         textures: ['texture', t('titleTextures')],
+        physics: ['science', t('titlePhysics')],
         effects: ['auto_awesome', t('titleEffects')],
+        sequence: ['burst_mode', t('titleSeq')],
         camera: ['videocam', t('titleCamera')],
         settings: ['tune', t('titleSettings')],
       };
@@ -4694,6 +5704,123 @@
         });
       }
 
+      if (S.tab === 'sculpt') {
+        const tools = [
+          ['clay', 'Clay', 'layers'],
+          ['drag', 'Drag', 'pan_tool'],
+          ['move', 'Move', 'open_with'],
+          ['brush', 'Brush', 'brush'],
+          ['smooth', 'Smooth', 'blur_on'],
+          ['planar', 'Planar', 'crop_landscape'],
+          ['flatten', 'Flatten', 'horizontal_rule'],
+          ['vdm', 'VDM', 'grain'],
+        ];
+        bodyEl.innerHTML = `
+          <details class="sec" open>
+            <summary>Viewport Sculpting <span class="m3-icon">expand_more</span></summary>
+            <div class="sec-body">
+              <label class="m3-switch-row" for="sculptToggle">
+                <div class="m3-switch-label">
+                  <strong>Sculpt Mode</strong>
+                  <span>${S.sculpt.enabled ? 'ON · Drag directly on selected mesh' : 'OFF · Orbit camera normally'}</span>
+                </div>
+                <span class="m3-switch">
+                  <input type="checkbox" id="sculptToggle" ${S.sculpt.enabled ? 'checked' : ''} />
+                  <span class="m3-switch-track"><span class="m3-switch-thumb"></span></span>
+                </span>
+              </label>
+              <div class="sculpt-grid">
+                ${tools.map(([id, label, icon]) => `
+                  <button class="sculpt-tool-btn ${S.sculpt.tool === id ? 'active' : ''}" data-sctool="${id}">
+                    <span class="m3-icon" style="font-size:18px">${icon}</span>
+                    <span>${label}</span>
+                  </button>`).join('')}
+              </div>
+              <div class="field"><label>Brush Radius <span>${S.sculpt.radius.toFixed(2)}</span></label><input type="range" id="scRad" min="0.1" max="2.5" step="0.05" value="${S.sculpt.radius}" /></div>
+              <div class="field"><label>Brush Strength <span>${S.sculpt.strength.toFixed(2)}</span></label><input type="range" id="scStr" min="0.02" max="0.8" step="0.02" value="${S.sculpt.strength}" /></div>
+              <label class="check"><input type="checkbox" id="scInv" ${S.sculpt.invert ? 'checked' : ''} />Invert Brush Direction (Push / Subtract)</label>
+              <button class="btn btn-tonal small-btn" id="scSubdiv">Subdivide Selected for Finer Sculpting</button>
+            </div>
+          </details>
+          <details class="sec" open>
+            <summary>VDM Stamp Editor (Max 32×32) <span class="m3-icon">expand_more</span></summary>
+            <div class="sec-body">
+              <div class="field"><label>VDM Resolution (max 32×32)</label>
+                <select id="scVdmSize">
+                  ${[8, 16, 24, 32].map((sz) => `<option value="${sz}" ${S.sculpt.vdmSize === sz ? 'selected' : ''}>${sz}×${sz} px</option>`).join('')}
+                </select>
+              </div>
+              <canvas id="vdmCanvas" class="vdm-canvas" width="${S.sculpt.vdmSize}" height="${S.sculpt.vdmSize}"></canvas>
+              <div class="lbl">Paint tangent vectors on the 32×32 stamp (R=X, G=Y, B=Z)</div>
+              <div class="field"><label>Stamp Mode</label>
+                <select id="scVdmMode">
+                  <option value="vec" ${S.sculpt.vdmMode === 'vec' ? 'selected' : ''}>Directional Vector (Drag)</option>
+                  <option value="raise" ${S.sculpt.vdmMode === 'raise' ? 'selected' : ''}>Raise (+Z Blue)</option>
+                  <option value="carve" ${S.sculpt.vdmMode === 'carve' ? 'selected' : ''}>Carve (-Z)</option>
+                </select>
+              </div>
+              <div class="grid-2">
+                <button class="btn btn-tonal small-btn" id="scVdmClear">Clear Neutral</button>
+                <button class="btn btn-primary small-btn" id="scVdmUse">Use VDM Tool</button>
+              </div>
+            </div>
+          </details>`;
+        bind('sculptToggle', 'change', (e) => {
+          S.sculpt.enabled = e.target.checked;
+          if (S.sculpt.enabled) S.tool = 'select';
+          updateSculptChip();
+          renderInspector();
+          toast(S.sculpt.enabled ? `Sculpt Mode ON (${S.sculpt.tool})` : 'Sculpt Mode OFF');
+        });
+        document.querySelectorAll('[data-sctool]').forEach((b) => b.onclick = () => {
+          S.sculpt.tool = b.dataset.sctool;
+          S.sculpt.enabled = true;
+          updateSculptChip();
+          renderInspector();
+        });
+        bind('scRad', 'input', (e) => { S.sculpt.radius = Number(e.target.value); updateSculptChip(); });
+        bind('scStr', 'input', (e) => { S.sculpt.strength = Number(e.target.value); updateSculptChip(); });
+        bind('scInv', 'change', (e) => { S.sculpt.invert = e.target.checked; });
+        bind('scSubdiv', 'click', () => applyModelingOp('subdiv'));
+        bind('scVdmSize', 'change', (e) => { resizeVdmMap(e.target.value); renderInspector(); });
+        bind('scVdmMode', 'change', (e) => { S.sculpt.vdmMode = e.target.value; });
+        bind('scVdmClear', 'click', () => { clearVdmMap(); const cv = document.getElementById('vdmCanvas'); if (cv) cv.getContext('2d').drawImage(vdmCanvas, 0, 0, cv.width, cv.height); });
+        bind('scVdmUse', 'click', () => { S.sculpt.tool = 'vdm'; S.sculpt.enabled = true; updateSculptChip(); renderInspector(); });
+        const vcv = document.getElementById('vdmCanvas');
+        if (vcv) {
+          const vctx = vcv.getContext('2d');
+          vctx.imageSmoothingEnabled = false;
+          vctx.drawImage(vdmCanvas, 0, 0, vcv.width, vcv.height);
+          let drawing = false, lastX = 0, lastY = 0;
+          const paintVdm = (ev) => {
+            const rect = vcv.getBoundingClientRect();
+            const px = clamp(Math.floor(((ev.clientX - rect.left) / rect.width) * vdmCanvas.width), 0, vdmCanvas.width - 1);
+            const py = clamp(Math.floor(((ev.clientY - rect.top) / rect.height) * vdmCanvas.height), 0, vdmCanvas.height - 1);
+            const dx = clamp((px - lastX) * 28, -120, 120);
+            const dy = clamp((py - lastY) * 28, -120, 120);
+            const mode = S.sculpt.vdmMode;
+            const c = mode === 'raise' ? 'rgb(128,128,255)' : mode === 'carve' ? 'rgb(128,128,24)' : `rgb(${Math.round(128 + dx)},${Math.round(128 - dy)},220)`;
+            const ctx = vdmCanvas.getContext('2d');
+            ctx.fillStyle = c;
+            ctx.fillRect(Math.max(0, px - 1), Math.max(0, py - 1), 3, 3);
+            vctx.imageSmoothingEnabled = false;
+            vctx.drawImage(vdmCanvas, 0, 0, vcv.width, vcv.height);
+            lastX = px; lastY = py;
+          };
+          vcv.onpointerdown = (ev) => {
+            drawing = true;
+            const rect = vcv.getBoundingClientRect();
+            lastX = Math.floor(((ev.clientX - rect.left) / rect.width) * vdmCanvas.width);
+            lastY = Math.floor(((ev.clientY - rect.top) / rect.height) * vdmCanvas.height);
+            paintVdm(ev);
+            vcv.setPointerCapture?.(ev.pointerId);
+          };
+          vcv.onpointermove = (ev) => { if (drawing) paintVdm(ev); };
+          vcv.onpointerup = () => { drawing = false; };
+          vcv.onpointercancel = () => { drawing = false; };
+        }
+      }
+
       if (S.tab === 'smoothing') {
         const isSmooth = entry ? (entry.smoothShading !== false) : S.smoothShading;
         const stats = entry ? countObjectGeometry(entry.obj) : { verts: 0, faces: 0 };
@@ -4810,6 +5937,18 @@
             </div>
           </details>
           <details class="sec" open>
+            <summary>Z &amp; Y Perspective Skewing <span class="m3-icon">expand_more</span></summary>
+            <div class="sec-body">
+              <div class="field"><label>Z Skew Angle <span id="skewZVal">${S.skew.z.toFixed(2)}</span></label><input type="range" id="skewZ" min="-2" max="2" step="0.05" value="${S.skew.z}" /></div>
+              <div class="field"><label>Y Skew Angle <span id="skewYVal">${S.skew.y.toFixed(2)}</span></label><input type="range" id="skewY" min="-2" max="2" step="0.05" value="${S.skew.y}" /></div>
+              <div class="field"><label>Perspective Factor <span id="skewPVal">${S.skew.perspective.toFixed(2)}</span></label><input type="range" id="skewPersp" min="0.1" max="1.5" step="0.05" value="${S.skew.perspective}" /></div>
+              <div class="grid-2">
+                <button class="btn btn-primary small-btn" id="btnBakeSkew">Apply / Bake</button>
+                <button class="btn btn-tonal small-btn" id="btnResetSkew">Reset Skew</button>
+              </div>
+            </div>
+          </details>
+          <details class="sec" open>
             <summary>Vertex &amp; Weight Painting <span class="m3-icon">expand_more</span></summary>
             <div class="sec-body">
               <div class="row">
@@ -4862,6 +6001,23 @@
         bind('dispStr', 'input', (e) => { S.dispStrength = Number(e.target.value); });
         bind('dispScl', 'input', (e) => { S.dispScale = Number(e.target.value); });
         bind('dispMid', 'input', (e) => { S.dispMidlevel = Number(e.target.value); });
+        bind('skewZ', 'input', (e) => {
+          S.skew.z = Number(e.target.value);
+          const el = document.getElementById('skewZVal'); if (el) el.textContent = S.skew.z.toFixed(2);
+          applyPerspectiveSkew(S.skew.z, S.skew.y, S.skew.perspective);
+        });
+        bind('skewY', 'input', (e) => {
+          S.skew.y = Number(e.target.value);
+          const el = document.getElementById('skewYVal'); if (el) el.textContent = S.skew.y.toFixed(2);
+          applyPerspectiveSkew(S.skew.z, S.skew.y, S.skew.perspective);
+        });
+        bind('skewPersp', 'input', (e) => {
+          S.skew.perspective = Number(e.target.value);
+          const el = document.getElementById('skewPVal'); if (el) el.textContent = S.skew.perspective.toFixed(2);
+          applyPerspectiveSkew(S.skew.z, S.skew.y, S.skew.perspective);
+        });
+        bind('btnBakeSkew', 'click', bakePerspectiveSkew);
+        bind('btnResetSkew', 'click', resetPerspectiveSkew);
         bind('vpCol', 'input', (e) => { S.vertexPaintColor = e.target.value; });
         bind('wpVal', 'input', (e) => { S.weightValue = Number(e.target.value); });
 
@@ -5124,7 +6280,57 @@
                 <button class="btn btn-tonal small-btn" id="btnClearShd">Standard</button>
               </div>
             </div>
+          </details>
+          <details class="sec" open>
+            <summary>Diffusion Grating (Holographic) <span class="m3-icon">expand_more</span></summary>
+            <div class="sec-body">
+              <label class="m3-switch-row" for="dgEnable">
+                <div class="m3-switch-label">
+                  <strong>Diffusion Grating</strong>
+                  <span>${S.diffusionGrating.enabled ? 'ON · Spectral map + hue shift + roughness 0' : 'OFF · Enable holographic diffraction'}</span>
+                </div>
+                <span class="m3-switch">
+                  <input type="checkbox" id="dgEnable" ${S.diffusionGrating.enabled ? 'checked' : ''} />
+                  <span class="m3-switch-track"><span class="m3-switch-thumb"></span></span>
+                </span>
+              </label>
+              <canvas id="dgPreview" class="dg-bar" width="260" height="16"></canvas>
+              <div class="field"><label>Spectral Map <span id="dgSpecVal">${S.diffusionGrating.spectralMap.toFixed(2)}</span></label><input type="range" id="dgSpec" min="0.1" max="2.0" step="0.05" value="${S.diffusionGrating.spectralMap}" /></div>
+              <div class="field"><label>Hue Shift <span id="dgHueVal">${Math.round(S.diffusionGrating.hueShift)}°</span></label><input type="range" id="dgHue" min="-180" max="180" step="1" value="${S.diffusionGrating.hueShift}" /></div>
+              <div class="field"><label>Roughness <span id="dgRoughVal">${S.diffusionGrating.roughness.toFixed(2)}</span></label><input type="range" id="dgRough" min="0" max="1" step="0.02" value="${S.diffusionGrating.roughness}" /></div>
+            </div>
           </details>`;
+        bind('dgEnable', 'change', (e) => {
+          S.diffusionGrating.enabled = e.target.checked;
+          if (e.target.checked) {
+            S.diffusionGrating.roughness = 0.0;
+            S.bsdf.roughness = 0.0;
+          }
+          applyMaterialSystem();
+          renderInspector();
+          toast(e.target.checked ? 'Diffusion Grating ON (Roughness → 0)' : 'Diffusion Grating OFF');
+        });
+        const updateDg = () => {
+          const cv = document.getElementById('dgPreview'); if (cv) drawDgPreviewBar(cv);
+          if (S.diffusionGrating.enabled) applyMaterialSystem();
+        };
+        bind('dgSpec', 'input', (e) => {
+          S.diffusionGrating.spectralMap = Number(e.target.value);
+          const el = document.getElementById('dgSpecVal'); if (el) el.textContent = S.diffusionGrating.spectralMap.toFixed(2);
+          updateDg();
+        });
+        bind('dgHue', 'input', (e) => {
+          S.diffusionGrating.hueShift = Number(e.target.value);
+          const el = document.getElementById('dgHueVal'); if (el) el.textContent = `${Math.round(S.diffusionGrating.hueShift)}°`;
+          updateDg();
+        });
+        bind('dgRough', 'input', (e) => {
+          S.diffusionGrating.roughness = Number(e.target.value);
+          S.bsdf.roughness = S.diffusionGrating.roughness;
+          const el = document.getElementById('dgRoughVal'); if (el) el.textContent = S.diffusionGrating.roughness.toFixed(2);
+          updateDg();
+        });
+        drawDgPreviewBar(document.getElementById('dgPreview'));
         bind('shdModel', 'change', (e) => { S.shadingModel = e.target.value; S.customShaderActive = false; applyMaterialSystem(); });
         bind('aoMode', 'change', (e) => { S.aoMode = e.target.value; applyMaterialSystem(); });
         bind('aoInt', 'input', (e) => { S.aoIntensity = Number(e.target.value); applyMaterialSystem(); });
@@ -5577,6 +6783,160 @@
         }
       }
 
+      if (S.tab === 'physics') {
+        const rb = S.physics.rigid;
+        const sb = S.physics.soft;
+        const fl = S.physics.fluid;
+        const cl = S.physics.cloth;
+        const triCount = entry ? countObjectGeometry(entry.obj).faces : 0;
+        const selTri = clamp(sb.selectedTri || 0, 0, Math.max(0, triCount - 1));
+        const triOv = sb.triOffsets[selTri] || { x: 0, y: 0, z: 0 };
+        const viscLbl = fl.viscosity >= 95 ? 'Solid' : fl.viscosity >= 40 ? 'Half Solid' : 'Liquid';
+        bodyEl.innerHTML = `
+          <details class="sec" open>
+            <summary>Simulation Control <span class="m3-icon">expand_more</span></summary>
+            <div class="sec-body">
+              <div class="grid-2">
+                <button class="btn ${S.physics.running ? 'btn-primary' : 'btn-tonal'} small-btn" id="btnPhysToggle"><span class="m3-icon" style="font-size:15px">${S.physics.running ? 'pause' : 'play_arrow'}</span>${S.physics.running ? 'Pause' : 'Play'}</button>
+                <button class="btn btn-tonal small-btn" id="btnPhysReset"><span class="m3-icon" style="font-size:15px">restart_alt</span>Reset</button>
+              </div>
+              <div class="field"><label>Gravity <span>${S.physics.gravity.toFixed(2)} m/s²</span></label><input type="range" id="physGrav" min="-25" max="25" step="0.25" value="${S.physics.gravity}" /></div>
+            </div>
+          </details>
+          <details class="sec" open>
+            <summary>Collisions (Auto-Added) <span class="m3-icon">expand_more</span></summary>
+            <div class="sec-body">
+              <div class="row" style="justify-content:space-between;">
+                <span class="phys-badge"><span class="m3-icon" style="font-size:13px">verified</span>Triangle-Based Only</span>
+                <span class="mono" style="font-size:10px;opacity:0.8;">${triCount.toLocaleString()} hitboxes</span>
+              </div>
+              <div class="field"><label>Collision Mode</label>
+                <select id="physColMode" disabled>
+                  <option value="triangle" selected>Triangle-Based (Triangles → Hitboxes)</option>
+                </select>
+              </div>
+              <label class="check"><input type="checkbox" id="physShowHb" ${S.physics.showHitboxes ? 'checked' : ''} />Show Triangle Hitboxes</label>
+            </div>
+          </details>
+          <details class="sec" open>
+            <summary>Rigid Body <span class="m3-icon">expand_more</span></summary>
+            <div class="sec-body">
+              <label class="m3-switch-row" for="rbEn">
+                <div class="m3-switch-label"><strong>Rigid Body Physics</strong></div>
+                <span class="m3-switch"><input type="checkbox" id="rbEn" ${rb.enabled ? 'checked' : ''} /><span class="m3-switch-track"><span class="m3-switch-thumb"></span></span></span>
+              </label>
+              <div class="field"><label>Bounce <span>${rb.bounce.toFixed(2)}</span></label><input type="range" id="rbBounce" min="0" max="1.05" step="0.02" value="${rb.bounce}" /></div>
+              <div class="field"><label>Intensity <span>${rb.intensity.toFixed(2)}</span></label><input type="range" id="rbInt" min="0.1" max="4" step="0.05" value="${rb.intensity}" /></div>
+              <div class="field"><label>Damping <span>${rb.damping.toFixed(2)}</span></label><input type="range" id="rbDamp" min="0" max="0.9" step="0.02" value="${rb.damping}" /></div>
+              <div class="lbl">Linear Velocity (X / Y / Z)</div>
+              <div class="grid-3">
+                <div class="field"><label>X</label><input type="number" step="0.5" id="rbLvX" value="${rb.linVel.x}" /></div>
+                <div class="field"><label>Y</label><input type="number" step="0.5" id="rbLvY" value="${rb.linVel.y}" /></div>
+                <div class="field"><label>Z</label><input type="number" step="0.5" id="rbLvZ" value="${rb.linVel.z}" /></div>
+              </div>
+              <div class="lbl">Angular Velocity (X / Y / Z)</div>
+              <div class="grid-3">
+                <div class="field"><label>X</label><input type="number" step="0.5" id="rbAvX" value="${rb.angVel.x}" /></div>
+                <div class="field"><label>Y</label><input type="number" step="0.5" id="rbAvY" value="${rb.angVel.y}" /></div>
+                <div class="field"><label>Z</label><input type="number" step="0.5" id="rbAvZ" value="${rb.angVel.z}" /></div>
+              </div>
+              <label class="check"><input type="checkbox" id="rbAfter" ${rb.afterMovement ? 'checked' : ''} />After-Movement (post-impact settle)</label>
+              <div class="field"><label>After-Movement Decay <span>${rb.afterDecay.toFixed(2)}</span></label><input type="range" id="rbAfterDec" min="0.5" max="0.99" step="0.01" value="${rb.afterDecay}" /></div>
+              <button class="btn btn-primary small-btn" id="btnRbLaunch">Launch Rigid Body Impulse</button>
+            </div>
+          </details>
+          <details class="sec" open>
+            <summary>Soft Body (Per-Triangle X/Y/Z) <span class="m3-icon">expand_more</span></summary>
+            <div class="sec-body">
+              <label class="m3-switch-row" for="sbEn">
+                <div class="m3-switch-label"><strong>Soft Body Physics</strong></div>
+                <span class="m3-switch"><input type="checkbox" id="sbEn" ${sb.enabled ? 'checked' : ''} /><span class="m3-switch-track"><span class="m3-switch-thumb"></span></span></span>
+              </label>
+              <div class="grid-3">
+                <div class="field"><label>Amp X</label><input type="range" id="sbAx" min="0" max="0.6" step="0.01" value="${sb.ampX}" /></div>
+                <div class="field"><label>Amp Y</label><input type="range" id="sbAy" min="0" max="0.6" step="0.01" value="${sb.ampY}" /></div>
+                <div class="field"><label>Amp Z</label><input type="range" id="sbAz" min="0" max="0.6" step="0.01" value="${sb.ampZ}" /></div>
+              </div>
+              <div class="field"><label>Frequency <span>${sb.freq.toFixed(1)}</span></label><input type="range" id="sbFreq" min="0.2" max="8" step="0.2" value="${sb.freq}" /></div>
+              <div class="lbl">Triangle Override (#${selTri} of ${triCount})</div>
+              <div class="phys-tri-row">
+                <input type="number" id="sbTriIdx" min="0" max="${Math.max(0, triCount - 1)}" value="${selTri}" title="Triangle index" />
+                <input type="number" id="sbTriX" step="0.05" value="${triOv.x}" title="Triangle X" />
+                <input type="number" id="sbTriY" step="0.05" value="${triOv.y}" title="Triangle Y" />
+                <input type="number" id="sbTriZ" step="0.05" value="${triOv.z}" title="Triangle Z" />
+              </div>
+            </div>
+          </details>
+          <details class="sec" open>
+            <summary>Fluid (Connective Metaballs) <span class="m3-icon">expand_more</span></summary>
+            <div class="sec-body">
+              <label class="m3-switch-row" for="flEn">
+                <div class="m3-switch-label">
+                  <strong>Fluid Simulation</strong>
+                  <span>Applies to selected object using its color &amp; texture</span>
+                </div>
+                <span class="m3-switch"><input type="checkbox" id="flEn" ${fl.enabled ? 'checked' : ''} /><span class="m3-switch-track"><span class="m3-switch-thumb"></span></span></span>
+              </label>
+              <div class="field"><label>Speed <span>${fl.speed.toFixed(2)}×</span></label><input type="range" id="flSpeed" min="0.1" max="4" step="0.05" value="${fl.speed}" /></div>
+              <div class="field"><label>Viscosity <span>${fl.viscosity} (${viscLbl})</span></label><input type="range" id="flVisc" min="0" max="100" step="1" value="${fl.viscosity}" /></div>
+              <div class="field"><label>Newtonian (Grab / Hardness) <span>${fl.newtonian}</span></label><input type="range" id="flNewt" min="0" max="100" step="1" value="${fl.newtonian}" /></div>
+            </div>
+          </details>
+          <details class="sec" open>
+            <summary>Cloth <span class="m3-icon">expand_more</span></summary>
+            <div class="sec-body">
+              <label class="m3-switch-row" for="clEn">
+                <div class="m3-switch-label"><strong>Cloth Simulation</strong></div>
+                <span class="m3-switch"><input type="checkbox" id="clEn" ${cl.enabled ? 'checked' : ''} /><span class="m3-switch-track"><span class="m3-switch-thumb"></span></span></span>
+              </label>
+              <div class="field"><label>Drop Depth <span>${cl.depth.toFixed(2)}</span></label><input type="range" id="clDepth" min="0" max="2.5" step="0.05" value="${cl.depth}" /></div>
+              <label class="check"><input type="checkbox" id="clPin" ${cl.pinTop ? 'checked' : ''} />Pin Top Triangles</label>
+            </div>
+          </details>`;
+        bind('btnPhysToggle', 'click', () => { S.physics.running = !S.physics.running; if (S.physics.running) ensureLoop(); renderInspector(); });
+        bind('btnPhysReset', 'click', resetPhysicsState);
+        bind('physGrav', 'input', (e) => { S.physics.gravity = Number(e.target.value); });
+        bind('physShowHb', 'change', (e) => { S.physics.showHitboxes = e.target.checked; rebuildTriangleHitboxes(); requestRender(); });
+        bind('rbEn', 'change', (e) => { rb.enabled = e.target.checked; S.physics.running = true; ensureLoop(); });
+        bind('rbBounce', 'input', (e) => { rb.bounce = Number(e.target.value); });
+        bind('rbInt', 'input', (e) => { rb.intensity = Number(e.target.value); });
+        bind('rbDamp', 'input', (e) => { rb.damping = Number(e.target.value); });
+        bind('rbLvX', 'change', (e) => { rb.linVel.x = Number(e.target.value); });
+        bind('rbLvY', 'change', (e) => { rb.linVel.y = Number(e.target.value); });
+        bind('rbLvZ', 'change', (e) => { rb.linVel.z = Number(e.target.value); });
+        bind('rbAvX', 'change', (e) => { rb.angVel.x = Number(e.target.value); });
+        bind('rbAvY', 'change', (e) => { rb.angVel.y = Number(e.target.value); });
+        bind('rbAvZ', 'change', (e) => { rb.angVel.z = Number(e.target.value); });
+        bind('rbAfter', 'change', (e) => { rb.afterMovement = e.target.checked; });
+        bind('rbAfterDec', 'input', (e) => { rb.afterDecay = Number(e.target.value); });
+        bind('btnRbLaunch', 'click', launchRigidBody);
+        bind('sbEn', 'change', (e) => { sb.enabled = e.target.checked; if (e.target.checked) { S.physics.running = true; ensureLoop(); } });
+        bind('sbAx', 'input', (e) => { sb.ampX = Number(e.target.value); });
+        bind('sbAy', 'input', (e) => { sb.ampY = Number(e.target.value); });
+        bind('sbAz', 'input', (e) => { sb.ampZ = Number(e.target.value); });
+        bind('sbFreq', 'input', (e) => { sb.freq = Number(e.target.value); });
+        const saveTriOv = () => {
+          const i = clamp(Math.round(Number(document.getElementById('sbTriIdx').value) || 0), 0, Math.max(0, triCount - 1));
+          sb.selectedTri = i;
+          sb.triOffsets[i] = {
+            x: Number(document.getElementById('sbTriX').value) || 0,
+            y: Number(document.getElementById('sbTriY').value) || 0,
+            z: Number(document.getElementById('sbTriZ').value) || 0,
+          };
+          if (sb.enabled) applySoftBodyDeform(_clock.elapsedTime);
+          requestRender();
+        };
+        bind('sbTriIdx', 'change', (e) => { sb.selectedTri = clamp(Math.round(Number(e.target.value) || 0), 0, Math.max(0, triCount - 1)); renderInspector(); });
+        ['sbTriX', 'sbTriY', 'sbTriZ'].forEach((id) => bind(id, 'change', saveTriOv));
+        bind('flEn', 'change', (e) => { fl.enabled = e.target.checked; if (fl.enabled) S.physics.running = true; syncPhysFluidAndCloth(); ensureLoop(); requestRender(); });
+        bind('flSpeed', 'input', (e) => { fl.speed = Number(e.target.value); });
+        bind('flVisc', 'input', (e) => { fl.viscosity = Number(e.target.value); syncFluidObjectMaterial(); renderInspector(); });
+        bind('flNewt', 'input', (e) => { fl.newtonian = Number(e.target.value); });
+        bind('clEn', 'change', (e) => { cl.enabled = e.target.checked; if (cl.enabled) S.physics.running = true; syncPhysFluidAndCloth(); ensureLoop(); requestRender(); });
+        bind('clDepth', 'input', (e) => { cl.depth = Number(e.target.value); });
+        bind('clPin', 'change', (e) => { cl.pinTop = e.target.checked; });
+      }
+
       if (S.tab === 'effects') {
         bodyEl.innerHTML = `
           <details class="sec" open>
@@ -5601,8 +6961,8 @@
           <details class="sec" open>
             <summary>Simulations (Liquid, Cloth &amp; Collision) <span class="m3-icon">expand_more</span></summary>
             <div class="sec-body">
-              <label class="check"><input type="checkbox" id="simLiq" ${S.simLiquid ? 'checked' : ''} />Liquid Wave Simulation</label>
-              <label class="check"><input type="checkbox" id="simClo" ${S.simCloth ? 'checked' : ''} />Cloth Wind Simulation</label>
+              <label class="check"><input type="checkbox" id="simLiq" ${S.simLiquid ? 'checked' : ''} />Object Fluid Simulation (Metaballs)</label>
+              <label class="check"><input type="checkbox" id="simClo" ${S.simCloth ? 'checked' : ''} />Object Cloth Drape Simulation</label>
               <label class="check"><input type="checkbox" id="simCol" ${S.simCollision ? 'checked' : ''} />Triangle/Box Collision Drop</label>
             </div>
           </details>
@@ -5687,6 +7047,68 @@
         bind('chkMode7', 'change', (e) => { S.mode7 = e.target.checked; applyLightingAndEnv(); });
         bind('chkBidim', 'change', (e) => { S.bidimMode = e.target.checked; applyLightingAndEnv(); });
         bind('chkSsr', 'change', (e) => { S.ssr = e.target.checked; applyMaterialSystem(); });
+      }
+
+      if (S.tab === 'sequence') {
+        const sq = S.seq;
+        bodyEl.innerHTML = `
+          <details class="sec" open>
+            <summary>Image Sequence (Max 788,000 Frames · 1920×1080) <span class="m3-icon">expand_more</span></summary>
+            <div class="sec-body">
+              <div class="seq-preview-wrap">
+                <canvas id="seqPreviewCanvas" width="640" height="360"></canvas>
+              </div>
+              <div class="seq-stats">
+                <span id="seqReadout">Frame ${sq.currentFrame.toLocaleString()} / ${sq.totalFrames.toLocaleString()}</span>
+                <span>${sq.width}×${sq.height} · ${sq.fps} FPS</span>
+              </div>
+              <input type="range" id="seqScrub" min="1" max="${Math.max(1, sq.totalFrames)}" value="${sq.currentFrame}" />
+              <div class="grid-3">
+                <button class="btn ${sq.playing ? 'btn-primary' : 'btn-tonal'} small-btn" id="btnSeqPlay"><span class="m3-icon" style="font-size:15px">${sq.playing ? 'pause' : 'play_arrow'}</span>${sq.playing ? 'Pause' : 'Play'}</button>
+                <button class="btn btn-tonal small-btn" id="btnSeqPrev">Prev</button>
+                <button class="btn btn-tonal small-btn" id="btnSeqNext">Next</button>
+              </div>
+              <div class="grid-2">
+                <div class="field"><label>Total Frames (≤788,000)</label><input type="number" id="seqTotal" min="1" max="${MAX_SEQ_FRAMES}" value="${sq.totalFrames}" /></div>
+                <div class="field"><label>Current Frame</label><input type="number" id="seqFrameNum" min="1" max="${sq.totalFrames}" value="${sq.currentFrame}" /></div>
+                <div class="field"><label>Width (≤1920)</label><input type="number" id="seqW" min="64" max="${MAX_SEQ_WIDTH}" value="${sq.width}" /></div>
+                <div class="field"><label>Height (≤1080)</label><input type="number" id="seqH" min="64" max="${MAX_SEQ_HEIGHT}" value="${sq.height}" /></div>
+                <div class="field"><label>FPS</label><input type="number" id="seqFps" min="1" max="120" value="${sq.fps}" /></div>
+                <div class="field"><label>Loaded Files</label><div class="mono" style="font-size:11px;padding-top:6px;">${sq.frames.length} image(s)</div></div>
+              </div>
+              <label class="check"><input type="checkbox" id="seqApplyTex" ${sq.applyAsTex ? 'checked' : ''} />Apply active frame as object albedo texture</label>
+              <div class="grid-2">
+                <button class="btn btn-tonal small-btn" id="btnSeqImport"><span class="m3-icon" style="font-size:15px">upload_file</span>Import Frames</button>
+                <button class="btn btn-primary small-btn" id="btnSeqExport"><span class="m3-icon" style="font-size:15px">download</span>Export Frame PNG</button>
+              </div>
+            </div>
+          </details>`;
+        const pcv = document.getElementById('seqPreviewCanvas');
+        if (pcv) renderSequenceFrameToCanvas(sq.currentFrame, pcv);
+        const setSeqFrame = (n) => {
+          sq.currentFrame = clamp(Math.round(Number(n) || 1), 1, Math.max(1, sq.totalFrames));
+          const cv = document.getElementById('seqPreviewCanvas');
+          if (cv) renderSequenceFrameToCanvas(sq.currentFrame, cv);
+          const sc = document.getElementById('seqScrub'); if (sc) sc.value = String(sq.currentFrame);
+          const fi = document.getElementById('seqFrameNum'); if (fi) fi.value = String(sq.currentFrame);
+          const ro = document.getElementById('seqReadout'); if (ro) ro.textContent = `Frame ${sq.currentFrame.toLocaleString()} / ${sq.totalFrames.toLocaleString()}`;
+        };
+        bind('seqScrub', 'input', (e) => setSeqFrame(e.target.value));
+        bind('seqFrameNum', 'change', (e) => setSeqFrame(e.target.value));
+        bind('seqTotal', 'change', (e) => {
+          sq.totalFrames = clamp(Math.round(Number(e.target.value) || 1), 1, MAX_SEQ_FRAMES);
+          sq.currentFrame = clamp(sq.currentFrame, 1, sq.totalFrames);
+          renderInspector();
+        });
+        bind('seqW', 'change', (e) => { sq.width = clamp(Math.round(Number(e.target.value) || 1280), 64, MAX_SEQ_WIDTH); renderInspector(); });
+        bind('seqH', 'change', (e) => { sq.height = clamp(Math.round(Number(e.target.value) || 720), 64, MAX_SEQ_HEIGHT); renderInspector(); });
+        bind('seqFps', 'change', (e) => { sq.fps = clamp(Math.round(Number(e.target.value) || 24), 1, 120); });
+        bind('seqApplyTex', 'change', (e) => { sq.applyAsTex = e.target.checked; setSeqFrame(sq.currentFrame); });
+        bind('btnSeqPlay', 'click', () => { sq.playing = !sq.playing; if (sq.playing) ensureLoop(); renderInspector(); });
+        bind('btnSeqPrev', 'click', () => setSeqFrame(sq.currentFrame > 1 ? sq.currentFrame - 1 : sq.totalFrames));
+        bind('btnSeqNext', 'click', () => setSeqFrame(sq.currentFrame < sq.totalFrames ? sq.currentFrame + 1 : 1));
+        bind('btnSeqImport', 'click', () => document.getElementById('fileSeq').click());
+        bind('btnSeqExport', 'click', exportSequenceFramePng);
       }
 
       if (S.tab === 'camera') {
@@ -5845,6 +7267,7 @@
       const idx = S.objects.findIndex((o) => o.id === id);
       if (idx === -1) return;
       const [removed] = S.objects.splice(idx, 1);
+      if (physFluidEntryId === id) restoreFluidHiddenObject();
       scene.remove(removed.obj);
       if (S.selectedId === id) selectObject(S.objects[0]?.id || null);
       renderInspector();
@@ -5926,10 +7349,27 @@
     /* ---------- Studio Settings: Themes, UI Styles, 256 Languages & localStorage ---------- */
     const STORAGE_KEY_SETTINGS = 'cf3_studio_settings';
     const STORAGE_KEY_CHANGELOG = 'cf3_seen_changelog_version';
-    const CURRENT_VERSION = 'v1.7.0';
+    const CURRENT_VERSION = 'v1.8.0';
     const UI_STYLES = ['CF3', 'Blender', 'Cinema 4D', 'Autodesk Maya', '3ds Max', 'Seamless 3D'];
     const UI_PLACEMENTS = ['CF3', 'Blender', 'Autodesk Maya', '3ds Max', 'Seamless 3D', 'GDevelop', 'Unity', 'Unreal Engine'];
     const CHANGELOG = [
+      {
+        version: 'v1.8.0',
+        date: '2026-12-29',
+        changes: [
+          'Added Sculpting tab & live viewport sculpting with Clay, Drag, Move, Brush, Smooth, Planar, Flatten, and VDM (Vector Displacement Map, max resolution 32×32) tools plus radius, strength, invert, and interactive 32×32 VDM stamp editor',
+          'Added Physics tab with auto-added Triangle-Based collisions only (converts mesh triangles to hitboxes, optional wireframe viewer)',
+          'Added Rigid Body physics with Bounce, Intensity, Damping, Linear Velocity (X/Y/Z), Angular Velocity (X/Y/Z), After-Movement toggle & decay, and Launch Impulse button',
+          'Added Soft Body physics moving all triangles with X/Y/Z amplitude, frequency, and per-triangle X/Y/Z offset overrides',
+          'Added Fluid simulation using metaballs and particles with Speed, Viscosity (0=liquid, 50=half solid, 100=solid), and Newtonian (rigid-body grabbability & hardness) controls',
+          'Added Cloth simulation with object-aware downward triangle drape, Drop Depth, and Pin Top Triangles options',
+          'Added Diffusion Grating holographic effect in Mat/BSDF (applies Spectral Map + Hue Shift and sets Roughness to 0, with adjustable Spectral Map, Hue Shift, and Roughness sliders)',
+          'Added Image Sequences tab supporting up to 788,000 frames at max 1920×1080 resolution with multi-frame import, playback, scrubbing, object albedo texture binding, and PNG frame export',
+          'Added X, Y, Z, and G buffer views to the viewport Buffer Views selector',
+          'Added Z & Y Perspective Skewing in the Model tab with Z Skew Angle, Y Skew Angle, Perspective Factor, Apply/Bake, and Reset options',
+          'Changed UI font from Plus Jakarta Sans to Roboto SemiBold (weight 600)'
+        ]
+      },
       {
         version: 'v1.7.0',
         date: '2026-12-29',
@@ -6705,25 +8145,64 @@
         if (a === 'delete' && S.selectedId) deleteObjectById(S.selectedId);
       });
 
-      /* Left-click Raycast Object Selection */
+      /* Left-click Raycast Object Selection + Live Sculpting (Mouse & Touch) */
       let downPos = null;
-      mount.addEventListener('pointerdown', (e) => {
-        if (e.button === 0 && !window.__cfXformDragging) downPos = [e.clientX, e.clientY];
-        else downPos = null;
-      });
-      mount.addEventListener('pointercancel', () => { downPos = null; });
-      mount.addEventListener('pointerup', (e) => {
-        if (!downPos || e.button !== 0 || window.__cfXformDragging) { downPos = null; return; }
-        const moved = Math.hypot(e.clientX - downPos[0], e.clientY - downPos[1]);
-        downPos = null;
-        if (moved > 5) return;
+      let isSculptingNow = false;
+      const getMountHit = (e) => {
         const rect = mount.getBoundingClientRect();
         _ptr.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
         _ptr.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
         _ray.setFromCamera(_ptr, camera);
-        const hits = _ray.intersectObjects(S.objects.map((o) => o.obj), true);
-        if (hits.length) {
-          let cur = hits[0].object;
+        const sel = getSelectedEntry();
+        const targets = (S.sculpt.enabled && sel?.obj) ? [sel.obj] : S.objects.map((o) => o.obj);
+        const hits = _ray.intersectObjects(targets, true).filter((h) => !h.object.userData?.isGizmo && !h.object.userData?.isOutline);
+        return hits[0] || null;
+      };
+      mount.addEventListener('pointerdown', (e) => {
+        if (S.sculpt.enabled && e.button === 0 && !window.__cfXformDragging) {
+          const hit = getMountHit(e);
+          if (hit) {
+            isSculptingNow = true;
+            window.__cfSculptDragging = true;
+            if (orbit) orbit.enabled = false;
+            sculptDragPrevWorld = hit.point.clone();
+            applySculptStrokeAtHit(hit, null);
+            e.stopPropagation();
+            return;
+          }
+        }
+        if (e.button === 0 && !window.__cfXformDragging) downPos = [e.clientX, e.clientY];
+        else downPos = null;
+      });
+      mount.addEventListener('pointermove', (e) => {
+        if (!isSculptingNow) return;
+        const hit = getMountHit(e);
+        if (hit) {
+          const delta = sculptDragPrevWorld ? hit.point.clone().sub(sculptDragPrevWorld) : null;
+          applySculptStrokeAtHit(hit, delta);
+          sculptDragPrevWorld = hit.point.clone();
+        }
+      });
+      mount.addEventListener('pointercancel', () => {
+        downPos = null;
+        if (isSculptingNow) { isSculptingNow = false; window.__cfSculptDragging = false; sculptDragPrevWorld = null; if (orbit) orbit.enabled = S.camType !== 'Fixed'; }
+      });
+      mount.addEventListener('pointerup', (e) => {
+        if (isSculptingNow) {
+          isSculptingNow = false;
+          window.__cfSculptDragging = false;
+          sculptDragPrevWorld = null;
+          if (orbit) orbit.enabled = S.camType !== 'Fixed';
+          pushUndo('Sculpt Stroke');
+          return;
+        }
+        if (!downPos || e.button !== 0 || window.__cfXformDragging) { downPos = null; return; }
+        const moved = Math.hypot(e.clientX - downPos[0], e.clientY - downPos[1]);
+        downPos = null;
+        if (moved > 5) return;
+        const hit = getMountHit(e);
+        if (hit) {
+          let cur = hit.object;
           while (cur && !cur.userData.id) cur = cur.parent;
           if (cur && cur.userData.id) { selectObject(cur.userData.id); renderInspector(); }
         }
@@ -6807,6 +8286,7 @@
         });
         e.target.value = '';
       };
+      document.getElementById('fileSeq').onchange = (e) => { if (e.target.files?.length) importSequenceFiles(e.target.files); e.target.value = ''; };
     }
 
     /* ---------- Boot ---------- */
