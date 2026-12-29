@@ -861,108 +861,56 @@
       font-size: 12.5px; line-height: 1.5; color: var(--md-on-surface);
     }
 
-    /* Chip Currency Badge & Gemini AI Tab */
-    .chip-badge {
-      display: inline-flex; align-items: center; gap: 5px;
-      height: 32px; padding: 0 10px; border-radius: 16px;
-      background: var(--md-surface-c2); border: 1px solid var(--md-primary);
-      color: var(--md-on-surface); font-family: var(--font-mono); font-size: 12px; font-weight: 700;
-      cursor: pointer; flex-shrink: 0; transition: background 0.15s, border-color 0.15s, color 0.15s;
+    /* v1.7.0 Studio Tools: Buffer Views, UV Editor, Irradiance, PBR Maps, Alpha Mask, Bones */
+    .vp-sep { width: 1px; height: 20px; background: var(--md-outline-strong); margin: 0 3px; flex-shrink: 0; opacity: 0.7; }
+    .buffer-select {
+      height: 26px; width: auto; min-width: 112px; font-size: 11px; padding: 0 6px;
+      border-radius: 8px; border: 1px solid var(--md-primary);
+      background: var(--md-surface-c2); color: var(--md-on-surface);
     }
-    .chip-badge:hover { background: var(--md-primary-container); color: var(--md-on-primary-container); }
-    .chip-badge svg { color: var(--md-primary); flex-shrink: 0; }
-    .chip-badge.low { border-color: #f59e0b; }
-    .chip-badge.low svg { color: #f59e0b; }
-    .chip-badge.locked { border-color: #ef4444; background: rgba(239,68,68,0.14); color: #fca5a5; }
-    .chip-badge.locked svg { color: #ef4444; }
-    html[data-theme="light"] .chip-badge.locked { color: #991b1b; }
-
-    .ai-wrap {
-      display: flex; flex-direction: column; gap: 10px;
-      min-height: 100%; height: calc(100% - 2px);
+    .buffer-select.hidden { display: none; }
+    .uv-editor-wrap { display: flex; flex-direction: column; gap: 10px; }
+    .uv-canvas {
+      width: 100%; max-width: 460px; aspect-ratio: 1 / 1; margin: 0 auto; display: block;
+      border-radius: 10px; border: 1px solid var(--md-outline-strong);
+      background: #141012; touch-action: none; cursor: crosshair;
     }
-    .ai-chip-card {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 10px 12px; border-radius: 12px; flex-shrink: 0;
-      background: linear-gradient(135deg, var(--md-primary-container), var(--md-surface-c2));
-      border: 1px solid var(--md-outline-strong);
+    .irr-preview {
+      width: 100%; height: 84px; display: block; border-radius: 10px;
+      border: 1px solid var(--md-outline-strong); background: #141012;
     }
-    .ai-chip-main {
-      display: flex; align-items: center; gap: 9px;
-      color: var(--md-on-primary-container);
+    .proctex-preview {
+      width: 100%; max-width: 220px; aspect-ratio: 1 / 1; margin: 0 auto; display: block;
+      border-radius: 10px; border: 1px solid var(--md-outline-strong); background: #141012;
     }
-    .ai-chip-main svg { color: var(--md-primary); flex-shrink: 0; }
-    .ai-chip-count { font-family: var(--font-mono); font-size: 18px; font-weight: 800; line-height: 1.1; }
-    .ai-chip-sub { font-size: 10.5px; color: var(--md-on-surface-var); line-height: 1.3; }
-    .ai-chip-timer {
-      text-align: right; font-family: var(--font-mono); font-size: 11px;
-      color: var(--md-on-surface); flex-shrink: 0;
+    .pbr-slot-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 5px 8px; border-radius: 8px;
+      background: var(--md-surface-c1); border: 1px solid var(--md-outline);
+      font-size: 11px;
     }
-    .ai-chip-timer strong { display: block; font-size: 13px; color: var(--md-primary); }
-    .ai-lock-banner {
-      display: flex; align-items: center; gap: 8px;
-      padding: 8px 10px; border-radius: 10px; flex-shrink: 0;
-      background: rgba(239,68,68,0.14); border: 1px solid rgba(239,68,68,0.45);
-      color: #fca5a5; font-size: 11.5px; line-height: 1.35;
+    .pbr-slot-row strong { font-weight: 600; color: var(--md-on-surface); }
+    .pbr-slot-thumb {
+      width: 22px; height: 22px; border-radius: 5px; object-fit: cover;
+      border: 1px solid var(--md-outline-strong); background: #191516; flex-shrink: 0;
     }
-    html[data-theme="light"] .ai-lock-banner { color: #991b1b; background: rgba(220,38,38,0.1); }
-    .ai-lock-banner.hidden { display: none; }
-    .ai-messages {
-      display: flex; flex-direction: column; gap: 8px;
-      flex: 1 1 auto; min-height: 180px; max-height: 360px; overflow-y: auto;
-      padding: 8px; border-radius: 10px;
+    .alpha-mask-row {
+      display: flex; align-items: center; gap: 8px; padding: 6px; border-radius: 8px;
       background: var(--md-surface-c1); border: 1px solid var(--md-outline);
     }
-    .ai-empty {
-      margin: auto; text-align: center; padding: 18px 12px;
-      color: var(--md-on-surface-var); font-size: 12px; line-height: 1.45;
-      display: flex; flex-direction: column; align-items: center; gap: 6px;
+    .alpha-mask-thumb {
+      width: 42px; height: 42px; border-radius: 6px; object-fit: cover; flex-shrink: 0;
+      border: 1px solid var(--md-outline-strong); background: repeating-conic-gradient(#333 0% 25%, #222 0% 50%) 50% / 10px 10px;
     }
-    .ai-msg {
-      padding: 8px 10px; border-radius: 10px; font-size: 12px; line-height: 1.45;
-      word-break: break-word; max-width: 94%; flex-shrink: 0;
+    .bone-badge {
+      font-family: var(--font-mono); font-size: 10px; padding: 1px 6px; border-radius: 6px;
+      background: var(--md-surface-c1); border: 1px solid var(--md-outline-strong); color: var(--md-on-surface-var);
     }
-    .ai-msg.user {
-      align-self: flex-end; background: var(--md-primary); color: var(--md-on-primary);
-      border-bottom-right-radius: 3px;
-    }
-    .ai-msg.assistant {
-      align-self: flex-start; background: var(--md-surface-c2); color: var(--md-on-surface);
-      border: 1px solid var(--md-outline); border-bottom-left-radius: 3px;
-    }
-    .ai-msg.error {
-      align-self: stretch; max-width: 100%;
-      background: rgba(239,68,68,0.14); border: 1px solid rgba(239,68,68,0.45);
-      color: #fca5a5;
-    }
-    html[data-theme="light"] .ai-msg.error { color: #991b1b; }
-    .ai-msg-actions {
-      display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px;
-    }
-    .ai-act-tag {
-      font-family: var(--font-mono); font-size: 10px; padding: 2px 6px; border-radius: 6px;
-      background: var(--md-primary-container); color: var(--md-on-primary-container);
-    }
-    .ai-composer {
-      display: flex; flex-direction: column; gap: 6px; flex-shrink: 0;
-      padding: 8px; border-radius: 10px;
-      background: var(--md-surface-c2); border: 1px solid var(--md-outline-strong);
-    }
-    .ai-prompt {
-      width: 100%; min-height: 62px; max-height: 140px; resize: vertical;
-      border-radius: 8px; border: 1px solid var(--md-outline);
-      background: var(--md-surface-c1); color: var(--md-on-surface);
-      font-family: inherit; font-size: 12.5px; line-height: 1.4;
-      padding: 7px 9px; box-sizing: border-box;
-      user-select: text; -webkit-user-select: text;
-    }
-    .ai-prompt:focus { outline: 2px solid var(--md-primary); border-color: transparent; }
-    .ai-prompt:disabled { opacity: 0.55; cursor: not-allowed; }
-    .ai-composer-bar {
-      display: flex; align-items: center; justify-content: space-between; gap: 6px;
-    }
-    .ai-send-btn {
-      display: inline-flex; align-items: center; gap: 5px;
+    .bone-badge.full { border-color: #ef4444; color: #fca5a5; }
+    .hw-limit-bar {
+      font-family: var(--font-mono); font-size: 10.5px; line-height: 1.45;
+      padding: 7px 9px; border-radius: 8px;
+      background: var(--md-surface-c1); border: 1px solid var(--md-outline-strong); color: var(--md-on-surface);
     }
   </style>
 </head>
@@ -1021,18 +969,7 @@
         <button class="btn btn-icon" id="btnTheme" title="Light / Dark Theme">
           <span class="m3-icon" id="themeIcon">dark_mode</span>
         </button>
-        <button class="btn btn-tonal small-btn" id="btnLang" title="Language EN / PT">EN</button>
-        <button class="chip-badge" id="btnChipBadge" title="AI Chips (5 per message)" aria-label="AI Chips">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="6" y="6" width="12" height="12" rx="2.5" fill="currentColor" fill-opacity="0.18"></rect>
-            <rect x="9.5" y="9.5" width="5" height="5" rx="0.8" fill="currentColor"></rect>
-            <line x1="9" y1="2.5" x2="9" y2="6"></line><line x1="15" y1="2.5" x2="15" y2="6"></line>
-            <line x1="9" y1="18" x2="9" y2="21.5"></line><line x1="15" y1="18" x2="15" y2="21.5"></line>
-            <line x1="2.5" y1="9" x2="6" y2="9"></line><line x1="2.5" y1="15" x2="6" y2="15"></line>
-            <line x1="18" y1="9" x2="21.5" y2="9"></line><line x1="18" y1="15" x2="21.5" y2="15"></line>
-          </svg>
-          <span id="hdrChipCount">128</span>
-        </button>
+        <button class="btn btn-tonal small-btn" id="btnLang" title="Language">EN</button>
         <button class="btn btn-primary" id="btnOpenRender">
           <span class="m3-icon">movie</span><span data-i18n="render">Render</span>
         </button>
@@ -1073,9 +1010,6 @@
         <button class="rail-btn" data-tab="camera">
           <span class="m3-icon">videocam</span><span data-i18n="tabCamera">Camera</span>
         </button>
-        <button class="rail-btn" data-tab="ai">
-          <span class="m3-icon">smart_toy</span><span data-i18n="tabAi">AI</span>
-        </button>
         <button class="rail-btn" data-tab="settings">
           <span class="m3-icon">tune</span><span data-i18n="tabSettings">Settings</span>
         </button>
@@ -1101,6 +1035,9 @@
           <button class="btn btn-icon" data-tool="move" title="Move (G / 1)"><span class="m3-icon">open_with</span></button>
           <button class="btn btn-icon" data-tool="rotate" title="Rotate (R / 2)"><span class="m3-icon">360</span></button>
           <button class="btn btn-icon" data-tool="scale" title="Scale (S / 3)"><span class="m3-icon">open_in_full</span></button>
+          <span class="vp-sep" aria-hidden="true"></span>
+          <button class="btn btn-icon" id="btnOpenUvEditor" title="UV Editor (U)"><span class="m3-icon">grid_on</span></button>
+          <span class="vp-sep" aria-hidden="true"></span>
           <button class="btn btn-icon" id="btnToggleCamView" title="Camera View (C)"><span class="m3-icon">photo_camera</span></button>
           <button class="btn btn-icon" id="btnResetView" title="Frame Selected (F)"><span class="m3-icon">center_focus_strong</span></button>
           <button class="btn btn-icon" id="btnToggleBBox" title="Bounding Box"><span class="m3-icon">select_all</span></button>
@@ -1117,6 +1054,20 @@
         </div>
 
         <div class="vp-bar">
+          <button class="btn btn-icon" id="btnBufferViews" title="Buffer Views"><span class="m3-icon">layers</span></button>
+          <select id="selBufferView" class="buffer-select hidden" aria-label="Buffer View">
+            <option value="beauty">Beauty</option>
+            <option value="normal">Normal</option>
+            <option value="depth">Depth</option>
+            <option value="roughness">Roughness</option>
+            <option value="metallic">Metallic</option>
+            <option value="albedo">Albedo</option>
+            <option value="emissive">Emissive</option>
+            <option value="alpha">Alpha Mask</option>
+            <option value="wireframe">Wireframe</option>
+            <option value="uv">UV Grid</option>
+            <option value="ao">AO / Cavity</option>
+          </select>
           <button class="btn btn-icon" id="btnShortcuts" title="Shortcuts & Help"><span class="m3-icon">keyboard</span></button>
           <button class="btn btn-icon" id="btnZen" title="Hide UI (H)"><span class="m3-icon">fullscreen</span></button>
           <button class="btn btn-icon" id="btnToggleInspector" title="Toggle Panel"><span class="m3-icon">right_panel_open</span></button>
@@ -1179,7 +1130,6 @@
           <button class="itab" data-tab="textures" role="tab"><span class="m3-icon">texture</span><span data-i18n="tabTextures">UV/Tex</span></button>
           <button class="itab" data-tab="effects" role="tab"><span class="m3-icon">auto_awesome</span><span data-i18n="tabEffects">FX/Sim</span></button>
           <button class="itab" data-tab="camera" role="tab"><span class="m3-icon">videocam</span><span data-i18n="tabCamera">Camera</span></button>
-          <button class="itab" data-tab="ai" role="tab"><span class="m3-icon">smart_toy</span><span data-i18n="tabAi">AI</span></button>
           <button class="itab" data-tab="settings" role="tab"><span class="m3-icon">tune</span><span data-i18n="tabSettings">Settings</span></button>
         </div>
         <button class="insp-tab-arrow" id="btnItabRight" title="Scroll Tabs Right" aria-label="Scroll tabs right">
@@ -1249,7 +1199,9 @@
     <button data-ctx="add-sphere"><span>Add Sphere</span><span class="kbd">Mesh</span></button>
     <button data-ctx="add-cone"><span>Add Cone</span><span class="kbd">Mesh</span></button>
     <button data-ctx="add-pyramid"><span>Add Pyramid</span><span class="kbd">Mesh</span></button>
+    <button data-ctx="add-grid"><span>Add Grid</span><span class="kbd">2-20k</span></button>
     <button data-ctx="add-bspline"><span>Add B-Spline Tube</span><span class="kbd">Curve</span></button>
+    <button data-ctx="add-bone"><span>Add Rig Bone</span><span class="kbd">Rig</span></button>
     <div class="ctx-sep"></div>
     <button data-ctx="add-pointlight"><span>Add Point Light</span><span class="kbd">Light</span></button>
     <button data-ctx="add-hemilight"><span>Add Hemi Light</span><span class="kbd">Light</span></button>
@@ -1282,7 +1234,8 @@
   <input type="file" id="filePbr" class="file-hidden" accept=".png,.jpg,.jpeg,.bin" multiple />
   <input type="file" id="fileFont" class="file-hidden" accept=".ttf,.otf,.woff,.fnt" />
   <input type="file" id="fileParticleTex" class="file-hidden" accept=".png,.jpg,.jpeg,.bin" />
-  <input type="file" id="fileShader" class="file-hidden" accept=".glsl,.hlsl,.shader,.cg,.frag,.vert,.txt" />
+  <input type="file" id="fileAlphaMask" class="file-hidden" accept=".png,.jpg,.jpeg,.webp,.bin" />
+  <input type="file" id="fileShader" class="file-hidden" accept=".glsl,.fsh,.hlsl,.wgsl,.shader,.cg,.frag,.vert,.txt" />
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script type="module">
@@ -1297,6 +1250,7 @@
     import { EffectComposer } from 'https://esm.sh/three@0.170.0/examples/jsm/postprocessing/EffectComposer.js';
     import { RenderPass } from 'https://esm.sh/three@0.170.0/examples/jsm/postprocessing/RenderPass.js';
     import { UnrealBloomPass } from 'https://esm.sh/three@0.170.0/examples/jsm/postprocessing/UnrealBloomPass.js';
+    import { ShaderPass } from 'https://esm.sh/three@0.170.0/examples/jsm/postprocessing/ShaderPass.js';
     import { OutputPass } from 'https://esm.sh/three@0.170.0/examples/jsm/postprocessing/OutputPass.js';
 
     /* ---------- i18n (English / Portuguese) ---------- */
@@ -1306,28 +1260,28 @@
         desktop: 'PC', mobile: 'Mobile', render: 'Render',
         tabScene: 'Scene', tabHierarchy: 'Hierarchy', tabModel: 'Model', tabSmoothing: 'Smooth',
         tabMaterial: 'Mat/BSDF', tabLighting: 'Lighting',
-        tabTextures: 'UV/Tex', tabEffects: 'FX/Sim', tabCamera: 'Camera', tabAi: 'AI', tabSettings: 'Settings',
+        tabTextures: 'UV/Tex', tabEffects: 'FX/Sim', tabCamera: 'Camera', tabSettings: 'Settings',
         addFrame: 'Add Frame', addKey: 'Keyframe', weightAnim: 'Weight Anim',
         frameAnim: 'Frame-Based Animation (Shaded + CACAO)', graphAnim: 'Graph Curve',
         titleScene: 'Scene & Properties', titleHierarchy: 'Hierarchy', titleModel: 'Modeling & Modifiers',
         titleSmoothing: 'Smooth Shading',
         titleMaterial: 'Material, Shaders & BSDF', titleLighting: 'Lighting & Environment',
         titleTextures: 'UV, Textures & Paint', titleEffects: 'Effects, Particles & Sims',
-        titleCamera: 'Camera & Text', titleAi: 'AI Assistant', titleSettings: 'Rendering & Quality',
+        titleCamera: 'Camera & Text', titleSettings: 'Rendering & Quality',
       },
       pt: {
         import: 'Importar', flat: 'Plano', shading: 'Sombreado', rendered: 'Renderizado',
         desktop: 'PC', mobile: 'Móvel', render: 'Renderizar',
         tabScene: 'Cena', tabHierarchy: 'Hierarquia', tabModel: 'Modelo', tabSmoothing: 'Suavizar',
         tabMaterial: 'Mat/BSDF', tabLighting: 'Iluminação',
-        tabTextures: 'UV/Tex', tabEffects: 'FX/Sim', tabCamera: 'Câmera', tabAi: 'IA', tabSettings: 'Ajustes',
+        tabTextures: 'UV/Tex', tabEffects: 'FX/Sim', tabCamera: 'Câmera', tabSettings: 'Ajustes',
         addFrame: 'Novo Quadro', addKey: 'Quadro-chave', weightAnim: 'Anim Peso',
         frameAnim: 'Animação por Quadros (Sombreado + CACAO)', graphAnim: 'Curva Gráfica',
         titleScene: 'Cena e Propriedades', titleHierarchy: 'Hierarquia', titleModel: 'Modelagem e Modificadores',
         titleSmoothing: 'Sombreamento Suave',
         titleMaterial: 'Material, Shaders e BSDF', titleLighting: 'Iluminação e Ambiente',
         titleTextures: 'UV, Texturas e Pintura', titleEffects: 'Efeitos, Partículas e Sims',
-        titleCamera: 'Câmera e Texto', titleAi: 'Assistente IA', titleSettings: 'Renderização e Qualidade',
+        titleCamera: 'Câmera e Texto', titleSettings: 'Renderização e Qualidade',
       }
     };
 
@@ -1497,9 +1451,48 @@
       customShaderCode: '',
       customShaderLang: 'GLSL',
       customShaderActive: false,
-      aiMessages: [],
-      aiBusy: false,
-      aiDraft: '',
+      /* Buffer Views */
+      bufferViewEnabled: false,
+      bufferView: 'beauty',
+      /* Irradiance Editor */
+      irradianceIntensity: 1.0,
+      irradiance: {
+        zenith: '#3b4f78',
+        horizon: '#8a6c70',
+        ground: '#261e1c',
+        keyTint: '#fff2e6',
+        fillTint: '#94b8ff',
+        backTint: '#d66868',
+        intensity: 1.0,
+        bounce: 0.45,
+      },
+      /* Diffusion-Specular Algorithm */
+      diffSpec: {
+        diffuse: 0.85,
+        specularColor: '#ffffff',
+        specularIntensity: 0.75,
+        shininess: 48,
+      },
+      /* Displacement Modifier */
+      dispStrength: 0.14,
+      dispScale: 2.5,
+      dispMidlevel: 0.5,
+      dispSource: 'noise',
+      /* Procedural Texture Maker (ONLY Ramp, Procedural Image, Single RGB Color) */
+      procTex: {
+        mode: 'ramp',
+        size: 256,
+        pattern: 'noise',
+        colA: '#1c1112',
+        colB: '#d32f2f',
+        scale: 6,
+        angle: 0,
+        seed: 1,
+        targetSlot: 'albedo',
+      },
+      /* Extended PBR Map Slots (user-assigned only) */
+      pbrMaps: {},
+      boneLimitPerFolder: 128,
       bsdf: {
         baseColor: '#d32f2f', metallic: 0.35, roughness: 0.32, ior: 1.5,
         transmission: 0, clearcoat: 0.4, clearcoatRough: 0.15,
@@ -1582,84 +1575,38 @@
       toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
     }
 
-    /* ---------- Hardware Detection ---------- */
+    /* ---------- Hardware Detection & Dynamic Geometry Limits ---------- */
     const hwInfo = (() => {
       const cores = navigator.hardwareConcurrency || 4;
-      let gpu = 'Unknown', isSoftware = false;
+      const deviceMem = Number(navigator.deviceMemory) || 4;
+      let gpu = 'Unknown', isSoftware = false, maxTextureSize = 2048;
       try {
         const c = document.createElement('canvas');
         const gl = c.getContext('webgl2') || c.getContext('webgl');
         if (gl) {
           const ext = gl.getExtension('WEBGL_debug_renderer_info');
           gpu = String(gl.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+          maxTextureSize = Number(gl.getParameter(gl.MAX_TEXTURE_SIZE)) || 2048;
           isSoftware = /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
           gl.getExtension('WEBGL_lose_context')?.loseContext();
         } else {
           isSoftware = true;
         }
       } catch (e) { isSoftware = true; }
-      let recQuality = isSoftware ? 6 : cores >= 12 ? 22 : cores >= 8 ? 18 : cores >= 4 ? 15 : 9;
-      return { cores, gpu, isSoftware, recQuality };
+      const recQuality = isSoftware ? 6 : cores >= 12 ? 22 : cores >= 8 ? 18 : cores >= 4 ? 15 : 9;
+      /* Compute hardware-scaled triangle & vertex budgets */
+      const score = isSoftware ? 0.5 : (cores * 0.45 + deviceMem * 0.5 + (maxTextureSize >= 8192 ? 3 : maxTextureSize >= 4096 ? 1.5 : 0.5));
+      const maxTriangles = isSoftware
+        ? 45000
+        : Math.min(2000000, Math.round(clamp(score * 48000, 120000, 2000000) / 1000) * 1000);
+      const maxVertices = Math.round(maxTriangles * 1.5);
+      return { cores, deviceMem, maxTextureSize, gpu, isSoftware, recQuality, maxTriangles, maxVertices };
     })();
     if (S.forceDefaults) S.qualityLevel = hwInfo.recQuality;
-
-    /* ---------- 50 Shader Presets ---------- */
-    const SHADER_PRESETS = [
-      { n: 'Crimson Anodized', c: '#c62828', m: 0.85, r: 0.24, cc: 0.7, tr: 0, sh: 0, bump: 0.04, mode: 'pbr' },
-      { n: 'Brushed Steel', c: '#b8bec5', m: 0.96, r: 0.22, cc: 0.1, tr: 0, sh: 0, bump: 0.06, mode: 'pbr' },
-      { n: 'Chrome Mirror', c: '#e8ecf0', m: 1.0, r: 0.04, cc: 0.2, tr: 0, sh: 0, bump: 0, mode: 'pbr' },
-      { n: '24K Gold', c: '#eab84c', m: 1.0, r: 0.16, cc: 0.2, tr: 0, sh: 0, bump: 0.02, mode: 'pbr' },
-      { n: 'Rose Gold', c: '#dca092', m: 0.96, r: 0.18, cc: 0.25, tr: 0, sh: 0, bump: 0.02, mode: 'pbr' },
-      { n: 'Antique Bronze', c: '#8c6638', m: 0.88, r: 0.36, cc: 0, tr: 0, sh: 0, bump: 0.08, mode: 'pbr' },
-      { n: 'Copper Wire', c: '#c87148', m: 0.96, r: 0.2, cc: 0.1, tr: 0, sh: 0, bump: 0.05, mode: 'pbr' },
-      { n: 'Polished Brass', c: '#d1b254', m: 0.94, r: 0.18, cc: 0.1, tr: 0, sh: 0, bump: 0.02, mode: 'pbr' },
-      { n: 'Titanium Satin', c: '#8c9098', m: 0.9, r: 0.32, cc: 0, tr: 0, sh: 0, bump: 0.04, mode: 'pbr' },
-      { n: 'Gunmetal', c: '#3a3e44', m: 0.86, r: 0.35, cc: 0, tr: 0, sh: 0, bump: 0.05, mode: 'pbr' },
-      { n: 'Clear Glass', c: '#eef6ff', m: 0, r: 0.04, cc: 1.0, tr: 0.92, sh: 0, bump: 0, mode: 'pbr' },
-      { n: 'Ruby Glass', c: '#e53935', m: 0, r: 0.06, cc: 1.0, tr: 0.82, sh: 0, bump: 0, mode: 'pbr' },
-      { n: 'Frosted Glass', c: '#dce6ee', m: 0, r: 0.42, cc: 0.4, tr: 0.72, sh: 0, bump: 0.04, mode: 'pbr' },
-      { n: 'Calm Water', c: '#1f7aa8', m: 0, r: 0.06, cc: 0.9, tr: 0.78, sh: 0, bump: 0.12, mode: 'pbr' },
-      { n: 'Ocean Deep', c: '#0c3f5c', m: 0, r: 0.12, cc: 1.0, tr: 0.6, sh: 0, bump: 0.18, mode: 'pbr' },
-      { n: 'Glacier Ice', c: '#bfe8f7', m: 0, r: 0.14, cc: 0.8, tr: 0.68, sh: 0, bump: 0.09, mode: 'pbr' },
-      { n: 'Liquid Mercury', c: '#cfd4d9', m: 1.0, r: 0.02, cc: 0.5, tr: 0, sh: 0, bump: 0.04, mode: 'pbr' },
-      { n: 'Car Paint Red', c: '#b71c1c', m: 0.65, r: 0.16, cc: 1.0, tr: 0, sh: 0, bump: 0, mode: 'pbr' },
-      { n: 'Car Paint Obsidian', c: '#18181b', m: 0.7, r: 0.14, cc: 1.0, tr: 0, sh: 0, bump: 0, mode: 'pbr' },
-      { n: 'Car Paint Pearl', c: '#f2ecee', m: 0.3, r: 0.18, cc: 1.0, tr: 0, sh: 0.25, bump: 0, mode: 'pbr' },
-      { n: 'Crimson Velvet', c: '#8e1b29', m: 0, r: 0.92, cc: 0, tr: 0, sh: 1.0, bump: 0.05, mode: 'pbr' },
-      { n: 'Royal Silk', c: '#b72e47', m: 0.12, r: 0.48, cc: 0, tr: 0, sh: 0.85, bump: 0.03, mode: 'pbr' },
-      { n: 'Denim Cloth', c: '#385170', m: 0, r: 0.95, cc: 0, tr: 0, sh: 0.4, bump: 0.12, mode: 'pbr' },
-      { n: 'Matte Rubber', c: '#232021', m: 0, r: 0.88, cc: 0, tr: 0, sh: 0, bump: 0.06, mode: 'pbr' },
-      { n: 'Soft Silicone', c: '#cf4848', m: 0, r: 0.64, cc: 0.15, tr: 0, sh: 0.15, bump: 0.02, mode: 'pbr' },
-      { n: 'Carbon Fiber', c: '#1f2023', m: 0.4, r: 0.28, cc: 0.85, tr: 0, sh: 0, bump: 0.16, mode: 'pbr' },
-      { n: 'Glossy Ceramic', c: '#f3f1ed', m: 0, r: 0.12, cc: 0.95, tr: 0, sh: 0, bump: 0.01, mode: 'pbr' },
-      { n: 'Terracotta Clay', c: '#b85b3f', m: 0, r: 0.86, cc: 0, tr: 0, sh: 0, bump: 0.14, mode: 'pbr' },
-      { n: 'Sculpting Clay', c: '#b8826a', m: 0, r: 0.78, cc: 0, tr: 0, sh: 0, bump: 0.05, mode: 'pbr' },
-      { n: 'White Marble', c: '#e8e4e2', m: 0, r: 0.18, cc: 0.65, tr: 0, sh: 0, bump: 0.04, mode: 'pbr' },
-      { n: 'Black Granite', c: '#2b2d30', m: 0.08, r: 0.3, cc: 0.4, tr: 0, sh: 0, bump: 0.11, mode: 'pbr' },
-      { n: 'Raw Concrete', c: '#868381', m: 0, r: 0.94, cc: 0, tr: 0, sh: 0, bump: 0.22, mode: 'pbr' },
-      { n: 'Wet Asphalt', c: '#28292c', m: 0.05, r: 0.24, cc: 0.7, tr: 0, sh: 0, bump: 0.18, mode: 'pbr' },
-      { n: 'Walnut Wood', c: '#5c3c28', m: 0, r: 0.68, cc: 0.25, tr: 0, sh: 0, bump: 0.14, mode: 'pbr' },
-      { n: 'Oak Lacquer', c: '#a5794d', m: 0, r: 0.32, cc: 0.8, tr: 0, sh: 0, bump: 0.08, mode: 'pbr' },
-      { n: 'Aged Leather', c: '#592920', m: 0, r: 0.64, cc: 0.15, tr: 0, sh: 0.2, bump: 0.16, mode: 'pbr' },
-      { n: 'Skin Warm SSS', c: '#d99e82', m: 0, r: 0.56, cc: 0, tr: 0, sh: 0.35, bump: 0.03, mode: 'pbr' },
-      { n: 'Candle Wax', c: '#f2e0c4', m: 0, r: 0.48, cc: 0.2, tr: 0.2, sh: 0.2, bump: 0.02, mode: 'pbr' },
-      { n: 'Amber Resin', c: '#c96f18', m: 0, r: 0.12, cc: 0.9, tr: 0.65, sh: 0, bump: 0.02, mode: 'pbr' },
-      { n: 'Emerald Crystal', c: '#158f58', m: 0.05, r: 0.08, cc: 1.0, tr: 0.72, sh: 0, bump: 0.03, mode: 'pbr' },
-      { n: 'Jade Stone', c: '#3d9970', m: 0, r: 0.26, cc: 0.55, tr: 0.18, sh: 0, bump: 0.04, mode: 'pbr' },
-      { n: 'Volcanic Lava', c: '#ff4114', m: 0, r: 0.6, cc: 0, tr: 0, sh: 0, bump: 0.28, em: '#ff3300', emi: 1.6, mode: 'pbr' },
-      { n: 'Rusted Iron', c: '#6e3a28', m: 0.35, r: 0.88, cc: 0, tr: 0, sh: 0, bump: 0.24, mode: 'pbr' },
-      { n: 'Soap Iridescent', c: '#ffd6e0', m: 0.25, r: 0.06, cc: 1.0, tr: 0.75, sh: 0.4, bump: 0, mode: 'pbr' },
-      { n: 'Vinyl Toy', c: '#ef4444', m: 0, r: 0.26, cc: 0.6, tr: 0, sh: 0, bump: 0, mode: 'pbr' },
-      { n: 'Porcelain Doll', c: '#f7eee8', m: 0, r: 0.16, cc: 0.9, tr: 0, sh: 0.1, bump: 0, mode: 'pbr' },
-      { n: 'Phong Plastic', c: '#d32f2f', m: 0, r: 0.25, cc: 0, tr: 0, sh: 0, bump: 0.02, mode: 'phong' },
-      { n: 'Gouraud Matte', c: '#c94c4c', m: 0, r: 0.7, cc: 0, tr: 0, sh: 0, bump: 0, mode: 'gouraud' },
-      { n: 'TEV Sphere Map', c: '#e05353', m: 0.7, r: 0.18, cc: 0.6, tr: 0, sh: 0, bump: 0.04, mode: 'tev' },
-      { n: 'Cook-Torrance', c: '#d63e3e', m: 0.8, r: 0.24, cc: 0.4, tr: 0, sh: 0, bump: 0.05, mode: 'cooktorr' },
-    ];
     /* ---------- Three.js Engine Setup ---------- */
     const mount = document.getElementById('gl-canvas-mount');
     const fallbackEl = document.getElementById('webglFallback');
-    let renderer, scene, camera, orbit, xform, envTex, skyMesh, skyMat, composer, bloomPass;
+    let renderer, scene, camera, orbit, xform, envTex, skyMesh, skyMat, composer, bloomPass, gaussianPass;
     let folderCounter = 2;
     let keyLight, fillLight, hemiLight, pointLight, spotLight, floorGrid, floorPlane, bboxHelper;
     let activeSimMeshes = { liquid: null, cloth: null, clothOrig: null, liquidOrig: null };
@@ -1778,18 +1725,12 @@
       texCache.white16Canvas = cWhite16;
       texCache.paintCanvas = (() => {
         const c = document.createElement('canvas'); c.width = 256; c.height = 256;
-        const g = c.getContext('2d'); g.drawImage(cAlb, 0, 0); return c;
+        const g = c.getContext('2d'); g.fillStyle = S.bsdf.baseColor; g.fillRect(0, 0, 256, 256); return c;
       })();
       texCache.paintTex = mkTex(texCache.paintCanvas, true);
-      S.importedTextures = [
-        { name: 'Procedural Albedo', canvas: cAlb, tex: texCache.albedo },
-        { name: 'Procedural Normal', canvas: cNorm, tex: texCache.normal },
-        { name: 'Procedural Bump', canvas: cBump, tex: texCache.bump },
-        { name: 'Procedural Roughness', canvas: cRough, tex: texCache.roughness },
-        { name: 'Procedural AO / CACAO', canvas: cAO, tex: texCache.ao },
-        { name: 'UV Checker', canvas: cCheck, tex: texCache.checker },
-        { name: 'Particle 16×16 White', canvas: cWhite16, tex: texCache.white16 },
-      ];
+      texCache.heightCanvas = cBump;
+      /* No preset textures loaded into the user texture list */
+      S.importedTextures = [];
     }
 
     function initEngine() {
@@ -1942,7 +1883,7 @@
       selectObject(null);
       buildParticleSystems();
 
-      /* Real Bloom / Glow Post-Processing Pipeline (GPU hardware) */
+      /* Real Bloom / Glow + Gaussian Anti-Aliasing Post-Processing Pipeline (GPU hardware) */
       if (!hwInfo.isSoftware) {
         try {
           composer = new EffectComposer(renderer);
@@ -1951,26 +1892,65 @@
             new THREE.Vector2(Math.max(1, mount.clientWidth), Math.max(1, mount.clientHeight)),
             S.glowStrength, S.glowRadius, S.glowThreshold
           );
+          bloomPass.enabled = !!S.glowEnabled;
           composer.addPass(bloomPass);
+          const GaussianAAShader = {
+            uniforms: {
+              tDiffuse: { value: null },
+              uResolution: { value: new THREE.Vector2(Math.max(1, mount.clientWidth), Math.max(1, mount.clientHeight)) },
+              uRadius: { value: 0.85 },
+            },
+            vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+            fragmentShader: `
+              uniform sampler2D tDiffuse;
+              uniform vec2 uResolution;
+              uniform float uRadius;
+              varying vec2 vUv;
+              void main(){
+                vec2 texel = uRadius / max(uResolution, vec2(1.0));
+                vec4 c = texture2D(tDiffuse, vUv) * 0.227027;
+                c += texture2D(tDiffuse, vUv + vec2(texel.x, 0.0)) * 0.121622;
+                c += texture2D(tDiffuse, vUv - vec2(texel.x, 0.0)) * 0.121622;
+                c += texture2D(tDiffuse, vUv + vec2(0.0, texel.y)) * 0.121622;
+                c += texture2D(tDiffuse, vUv - vec2(0.0, texel.y)) * 0.121622;
+                c += texture2D(tDiffuse, vUv + vec2(texel.x, texel.y)) * 0.071622;
+                c += texture2D(tDiffuse, vUv + vec2(-texel.x, texel.y)) * 0.071622;
+                c += texture2D(tDiffuse, vUv + vec2(texel.x, -texel.y)) * 0.071622;
+                c += texture2D(tDiffuse, vUv + vec2(-texel.x, -texel.y)) * 0.071622;
+                gl_FragColor = c;
+              }`,
+          };
+          gaussianPass = new ShaderPass(GaussianAAShader);
+          gaussianPass.enabled = S.aaMode === 'gaussian';
+          composer.addPass(gaussianPass);
           composer.addPass(new OutputPass());
         } catch (err) {
-          composer = null; bloomPass = null;
+          composer = null; bloomPass = null; gaussianPass = null;
         }
       }
 
       resizeViewport();
       window.addEventListener('resize', resizeViewport);
       document.getElementById('metaEngine').textContent = hwInfo.isSoftware ? 'WebGL (SW)' : 'WebGL2';
+      bakeIrradianceEnv(false);
       applyLightingAndEnv();
       return true;
     }
 
     function renderSceneFrame() {
       if (!renderer) return;
-      if (S.glowEnabled && composer && bloomPass && !hwInfo.isSoftware) {
-        bloomPass.strength = S.glowStrength;
-        bloomPass.radius = S.glowRadius;
-        bloomPass.threshold = S.glowThreshold;
+      const needComposer = !hwInfo.isSoftware && composer && (S.glowEnabled || S.aaMode === 'gaussian');
+      if (needComposer) {
+        if (bloomPass) {
+          bloomPass.enabled = !!S.glowEnabled;
+          bloomPass.strength = S.glowStrength;
+          bloomPass.radius = S.glowRadius;
+          bloomPass.threshold = S.glowThreshold;
+        }
+        if (gaussianPass) {
+          gaussianPass.enabled = (S.aaMode === 'gaussian');
+          gaussianPass.uniforms.uResolution.value.set(Math.max(1, mount.clientWidth), Math.max(1, mount.clientHeight));
+        }
         composer.render();
       } else {
         renderer.render(scene, camera);
@@ -1986,6 +1966,7 @@
       renderer.setSize(w, h, false);
       if (composer) composer.setSize(w, h);
       if (bloomPass) bloomPass.resolution.set(w, h);
+      if (gaussianPass) gaussianPass.uniforms.uResolution.value.set(w, h);
       requestRender();
     }
 
@@ -2268,6 +2249,161 @@
       renderInspector();
     }
 
+    /* ---------- Grid Objects (2 faces default, max 20,000 faces) ---------- */
+    const MAX_GRID_FACES = 20000;
+    function addGridObject(segX = 1, segY = 1, size = 4) {
+      let sx = clamp(Math.round(Number(segX) || 1), 1, 200);
+      let sy = clamp(Math.round(Number(segY) || 1), 1, 200);
+      if (sx * sy * 2 > MAX_GRID_FACES) {
+        sy = Math.max(1, Math.floor(MAX_GRID_FACES / (2 * sx)));
+      }
+      const totalFaces = sx * sy * 2;
+      if (totalFaces > hwInfo.maxTriangles) {
+        toast(`Grid exceeds hardware triangle budget (${hwInfo.maxTriangles.toLocaleString()})`);
+        return;
+      }
+      const sz = clamp(Number(size) || 4, 0.5, 40);
+      const geo = new THREE.PlaneGeometry(sz, sz, sx, sy);
+      geo.rotateX(-Math.PI / 2);
+      const mesh = new THREE.Mesh(geo, buildBaseMaterial(S.bsdf.baseColor));
+      mesh.material.side = THREE.DoubleSide;
+      mesh.position.set(0, 0.01, 0);
+      registerSceneObject(mesh, `Grid_${sx}x${sy}_${objCounter}`, 'Grid');
+      const entry = getSelectedEntry();
+      if (entry) { entry.gridSegX = sx; entry.gridSegY = sy; entry.gridSize = sz; }
+      toast(`Added Grid (${totalFaces.toLocaleString()} faces)`);
+      renderInspector();
+    }
+
+    function openAddGridModal() {
+      modalTitle.textContent = 'Add Grid Object';
+      modalBody.innerHTML = `
+        <div class="lbl">Subdivisions (max 20,000 faces · X × Y × 2)</div>
+        <div class="grid-3">
+          <div class="field"><label for="grdSegX">Subdiv X</label><input type="number" id="grdSegX" min="1" max="200" step="1" value="1" /></div>
+          <div class="field"><label for="grdSegY">Subdiv Y</label><input type="number" id="grdSegY" min="1" max="200" step="1" value="1" /></div>
+          <div class="field"><label for="grdSize">Size</label><input type="number" id="grdSize" min="0.5" max="40" step="0.5" value="4" /></div>
+        </div>
+        <div class="hw-limit-bar" id="grdFaceReadout">Faces: 2 / 20,000 (default 2-face quad) · Hardware cap: ${hwInfo.maxTriangles.toLocaleString()} tris</div>`;
+      modalFoot.innerHTML = `
+        <button class="btn btn-tonal" id="btnCancelGrid">Cancel</button>
+        <button class="btn btn-primary" id="btnCreateGrid"><span class="m3-icon" style="font-size:16px">grid_on</span>Create Grid</button>`;
+      const updateReadout = () => {
+        const sx = clamp(Math.round(Number(document.getElementById('grdSegX').value) || 1), 1, 200);
+        const sy = clamp(Math.round(Number(document.getElementById('grdSegY').value) || 1), 1, 200);
+        const f = sx * sy * 2;
+        const el = document.getElementById('grdFaceReadout');
+        if (!el) return;
+        const clamped = f > MAX_GRID_FACES;
+        el.textContent = clamped
+          ? `Faces: ${f.toLocaleString()} exceeds max 20,000 — will clamp to ${Math.floor(MAX_GRID_FACES / (2 * sx)) * sx * 2} faces`
+          : `Faces: ${f.toLocaleString()} / 20,000 · Verts: ${((sx + 1) * (sy + 1)).toLocaleString()} · HW cap: ${hwInfo.maxTriangles.toLocaleString()} tris`;
+        el.style.borderColor = clamped ? '#f59e0b' : 'var(--md-outline-strong)';
+      };
+      bind('grdSegX', 'input', updateReadout);
+      bind('grdSegY', 'input', updateReadout);
+      bind('btnCancelGrid', 'click', closeModal);
+      bind('btnCreateGrid', 'click', () => {
+        const sx = Number(document.getElementById('grdSegX').value) || 1;
+        const sy = Number(document.getElementById('grdSegY').value) || 1;
+        const sz = Number(document.getElementById('grdSize').value) || 4;
+        addGridObject(sx, sy, sz);
+        closeModal();
+      });
+      modalBg.classList.add('open');
+    }
+
+    /* ---------- Rig Bones (strict max 128 bones per folder) ---------- */
+    const MAX_BONES_PER_FOLDER = 128;
+    function countBonesInFolder(folderId) {
+      const fid = folderId || null;
+      return S.objects.filter((o) => o.type === 'Bone' && ((o.folderId || null) === fid)).length;
+    }
+
+    function buildBoneGeometry(len = 1.0) {
+      const w = Math.max(0.06, len * 0.14);
+      const mid = len * 0.22;
+      const verts = new Float32Array([
+        0, 0, 0,   w, mid, 0,   0, mid, w,
+        0, 0, 0,   0, mid, w,  -w, mid, 0,
+        0, 0, 0,  -w, mid, 0,   0, mid, -w,
+        0, 0, 0,   0, mid, -w,  w, mid, 0,
+        0, len, 0,  0, mid, w,   w, mid, 0,
+        0, len, 0, -w, mid, 0,   0, mid, w,
+        0, len, 0,  0, mid, -w, -w, mid, 0,
+        0, len, 0,  w, mid, 0,   0, mid, -w,
+      ]);
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(verts, 3));
+      geo.computeVertexNormals();
+      return geo;
+    }
+
+    function addBoneObject(targetFolderId = null) {
+      const cur = getSelectedEntry();
+      const fid = targetFolderId !== undefined && targetFolderId !== null
+        ? targetFolderId
+        : (cur && cur.folderId ? cur.folderId : null);
+      const count = countBonesInFolder(fid);
+      if (count >= MAX_BONES_PER_FOLDER) {
+        toast(`Bone limit reached: max ${MAX_BONES_PER_FOLDER} bones per folder`);
+        return;
+      }
+      const grp = new THREE.Group();
+      const len = 1.1;
+      const boneMesh = new THREE.Mesh(
+        buildBoneGeometry(len),
+        new THREE.MeshBasicMaterial({ color: '#ff6e66', wireframe: false, transparent: true, opacity: 0.72, depthTest: false })
+      );
+      boneMesh.userData.isGizmo = true;
+      boneMesh.renderOrder = 10;
+      const boneWire = new THREE.LineSegments(
+        new THREE.EdgesGeometry(buildBoneGeometry(len)),
+        new THREE.LineBasicMaterial({ color: '#ffffff', depthTest: false })
+      );
+      boneWire.userData.isGizmo = true;
+      boneWire.renderOrder = 11;
+      grp.add(boneMesh);
+      grp.add(boneWire);
+      grp.position.set(0, count > 0 ? 0.5 : 0.0, 0);
+      grp.userData.isBone = true;
+      registerSceneObject(grp, `Bone_${count + 1}`, 'Bone');
+      const added = getSelectedEntry();
+      if (added) {
+        added.folderId = fid;
+        added.boneLength = len;
+        added.boneRoll = 0;
+        added.parentBoneId = (cur && cur.type === 'Bone' && cur.id !== added.id) ? cur.id : null;
+      }
+      toast(`Added Rig Bone (${count + 1}/${MAX_BONES_PER_FOLDER} in folder)`);
+      renderInspector();
+    }
+
+    function rebuildBoneVisual(entry) {
+      if (!entry || entry.type !== 'Bone' || !entry.obj) return;
+      const len = clamp(Number(entry.boneLength) || 1.0, 0.1, 10);
+      entry.obj.children.slice().forEach((ch) => {
+        if (ch.geometry) ch.geometry.dispose();
+        entry.obj.remove(ch);
+      });
+      const boneMesh = new THREE.Mesh(
+        buildBoneGeometry(len),
+        new THREE.MeshBasicMaterial({ color: '#ff6e66', transparent: true, opacity: 0.72, depthTest: false })
+      );
+      boneMesh.userData.isGizmo = true;
+      boneMesh.renderOrder = 10;
+      const boneWire = new THREE.LineSegments(
+        new THREE.EdgesGeometry(buildBoneGeometry(len)),
+        new THREE.LineBasicMaterial({ color: '#ffffff', depthTest: false })
+      );
+      boneWire.userData.isGizmo = true;
+      boneWire.renderOrder = 11;
+      entry.obj.add(boneMesh);
+      entry.obj.add(boneWire);
+      entry.obj.rotation.y = (Number(entry.boneRoll) || 0) * Math.PI / 180;
+      requestRender();
+    }
+
     /* Mesh Import (OBJ, FBX, GLTF/GLB, DAE, BIN) */
     function importMeshFile(file) {
       const ext = file.name.split('.').pop().toLowerCase();
@@ -2312,12 +2448,20 @@
       let verts = 0, faces = 0;
       if (!obj3d) return { verts, faces };
       obj3d.traverse((c) => {
-        if (!c.isMesh || c.userData?.isOutline) return;
+        if (!c.isMesh || c.userData?.isOutline || c.userData?.isGizmo) return;
         const g = c.geometry;
         if (!g?.attributes?.position) return;
         verts += g.attributes.position.count;
         if (g.index) faces += Math.floor(g.index.count / 3);
         else faces += Math.floor(g.attributes.position.count / 3);
+      });
+      return { verts, faces };
+    }
+    function countSceneGeometry() {
+      let verts = 0, faces = 0;
+      S.objects.forEach((o) => {
+        const s = countObjectGeometry(o.obj);
+        verts += s.verts; faces += s.faces;
       });
       return { verts, faces };
     }
@@ -2492,12 +2636,131 @@
       if (camera) {
         applyCameraSettings();
       }
-      scene.environment = (S.allowPbr && lightActive && S.rblxEnvSpec > 0.05) ? envTex : null;
+      scene.environment = (S.allowPbr && lightActive && (S.rblxEnvSpec > 0.05 || S.irradianceIntensity > 0.05)) ? envTex : null;
       if (floorPlane && floorPlane.material) {
         floorPlane.material.color.set(S.theme === 'light' ? '#ddd2d4' : '#201a1c');
-        floorPlane.material.envMapIntensity = S.allowPbr ? S.rblxEnvSpec : 0;
+        floorPlane.material.envMapIntensity = S.allowPbr ? S.rblxEnvSpec * S.irradianceIntensity : 0;
       }
+      hemiLight.intensity = lightActive ? ((0.85 * S.rblxEnvDiff + 0.15) * Math.max(0.05, S.irradianceIntensity)) : 1.0;
       resizeViewport();
+      requestRender();
+    }
+
+    /* ---------- Irradiance Editor & Environment Baking ---------- */
+    function drawIrradiancePreview(canvas) {
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width, h = canvas.height;
+      const ir = S.irradiance;
+      const g = ctx.createLinearGradient(0, 0, 0, h);
+      g.addColorStop(0, ir.zenith);
+      g.addColorStop(0.5, ir.horizon);
+      g.addColorStop(1, ir.ground);
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+
+      const drawLobe = (cx, cy, r, hex, alpha) => {
+        const rgb = hexToRgb(hex);
+        const rg = ctx.createRadialGradient(cx, cy, 1, cx, cy, r);
+        rg.addColorStop(0, `rgba(${rgb.r},${rgb.g},${rgb.b},${alpha})`);
+        rg.addColorStop(1, `rgba(${rgb.r},${rgb.g},${rgb.b},0)`);
+        ctx.fillStyle = rg;
+        ctx.fillRect(0, 0, w, h);
+      };
+      drawLobe(w * 0.28, h * 0.32, w * 0.32, ir.keyTint, clamp(0.65 * ir.intensity, 0.05, 0.95));
+      drawLobe(w * 0.72, h * 0.42, w * 0.26, ir.fillTint, clamp(0.45 * ir.intensity, 0.05, 0.8));
+      drawLobe(w * 0.5, h * 0.78, w * 0.42, ir.backTint, clamp(0.35 * ir.bounce, 0.0, 0.75));
+    }
+
+    function bakeIrradianceEnv(notify = true) {
+      if (!renderer) return;
+      const c = document.createElement('canvas');
+      c.width = 256; c.height = 128;
+      drawIrradiancePreview(c);
+      const tex = new THREE.CanvasTexture(c);
+      tex.mapping = THREE.EquirectangularReflectionMapping;
+      tex.colorSpace = THREE.SRGBColorSpace;
+      try {
+        const pmrem = new THREE.PMREMGenerator(renderer);
+        pmrem.compileEquirectangularShader();
+        const nextEnv = pmrem.fromEquirectangular(tex).texture;
+        if (envTex && envTex.dispose) envTex.dispose();
+        envTex = nextEnv;
+        scene.environment = (S.allowPbr && S.lightingOn) ? envTex : null;
+        pmrem.dispose();
+      } catch (_e) {}
+      tex.dispose();
+      if (hemiLight) {
+        hemiLight.color.set(S.irradiance.zenith);
+        hemiLight.groundColor.set(S.irradiance.ground);
+      }
+      applyMaterialSystem();
+      requestRender();
+      if (notify) toast('Irradiance environment baked');
+    }
+
+    /* ---------- Buffer Views (toggleable viewport inspection passes) ---------- */
+    const _bvOrigMats = new WeakMap();
+    function buildBufferOverrideMat(mode, mesh) {
+      const orig = _bvOrigMats.get(mesh);
+      const baseHex = mesh.userData.origColor || S.bsdf.baseColor;
+      const rough = clamp(S.bsdf.roughness * S.roughnessIntensity, 0, 1);
+      const metal = clamp(S.bsdf.metallic, 0, 1);
+      if (mode === 'normal') return new THREE.MeshNormalMaterial({ flatShading: orig?.flatShading || false });
+      if (mode === 'depth') return new THREE.MeshDepthMaterial();
+      if (mode === 'wireframe') return new THREE.MeshBasicMaterial({ color: '#ff6e66', wireframe: true });
+      if (mode === 'uv') return new THREE.MeshBasicMaterial({ map: texCache.checker, color: 0xffffff });
+      if (mode === 'albedo') return new THREE.MeshBasicMaterial({ color: new THREE.Color(baseHex), map: S.pbrMaps.albedo || (S.paintDirty ? texCache.paintTex : null) });
+      if (mode === 'roughness') {
+        const v = Math.round(rough * 255);
+        return new THREE.MeshBasicMaterial({ color: rgbToHex(v, v, v), map: S.pbrMaps.roughness || null });
+      }
+      if (mode === 'metallic') {
+        const v = Math.round(metal * 255);
+        return new THREE.MeshBasicMaterial({ color: rgbToHex(v, v, v), map: S.pbrMaps.metalness || null });
+      }
+      if (mode === 'emissive') {
+        const emI = S.glowEnabled ? Math.max(S.bsdf.emissionStrength, S.glowStrength) : S.bsdf.emissionStrength;
+        return new THREE.MeshBasicMaterial({ color: emI > 0.01 ? new THREE.Color(S.glowEnabled ? S.glowColor : S.bsdf.emission) : new THREE.Color('#000000'), map: S.pbrMaps.emissive || null });
+      }
+      if (mode === 'alpha') {
+        const entry = S.objects.find((o) => {
+          let found = false;
+          o.obj?.traverse((c) => { if (c === mesh) found = true; });
+          return found;
+        });
+        if (entry?.alphaMaskTex) return new THREE.MeshBasicMaterial({ color: 0xffffff, map: entry.alphaMaskTex });
+        const a = Math.round(clamp(S.bsdf.alpha * (1 - S.bsdf.transparency), 0, 1) * 255);
+        return new THREE.MeshBasicMaterial({ color: rgbToHex(a, a, a) });
+      }
+      if (mode === 'ao') {
+        return new THREE.MeshBasicMaterial({ color: 0xffffff, map: S.pbrMaps.ao || texCache.ao });
+      }
+      return null;
+    }
+
+    function applyBufferView() {
+      if (!scene) return;
+      const active = !!S.bufferViewEnabled && S.bufferView && S.bufferView !== 'beauty';
+      S.objects.forEach((o) => {
+        if (!o.obj) return;
+        o.obj.traverse((c) => {
+          if (!c.isMesh || c.userData?.isOutline || c.userData?.isGizmo) return;
+          if (active) {
+            if (!_bvOrigMats.has(c)) _bvOrigMats.set(c, c.material);
+            const ov = buildBufferOverrideMat(S.bufferView, c);
+            if (ov) {
+              if (c.material && c.material !== _bvOrigMats.get(c) && c.material.dispose) c.material.dispose();
+              c.material = ov;
+            }
+          } else if (_bvOrigMats.has(c)) {
+            const orig = _bvOrigMats.get(c);
+            if (c.material && c.material !== orig && c.material.dispose) c.material.dispose();
+            c.material = orig;
+            _bvOrigMats.delete(c);
+          }
+        });
+      });
       requestRender();
     }
 
@@ -2522,26 +2785,68 @@
       renderer.domElement.style.filter = filterStr;
     }
 
-    /* Custom Shader Builder (Supports GLSL / HLSL-transpiled / ShaderLab / CG) */
+    /* Custom Shader Builder (Supports GLSL / FSH / HLSL-transpiled / ShaderLab / CG / WGSL) */
     function compileCustomOrSpecialShader(mode, baseColorHex) {
       const col = new THREE.Color(baseColorHex);
+      if (mode === 'diffspec') {
+        const ds = S.diffSpec;
+        return new THREE.ShaderMaterial({
+          uniforms: {
+            uColor: { value: col },
+            uDiffuse: { value: clamp(ds.diffuse, 0, 2) },
+            uSpecColor: { value: new THREE.Color(ds.specularColor || '#ffffff') },
+            uSpecInt: { value: clamp(ds.specularIntensity, 0, 3) },
+            uShininess: { value: clamp(ds.shininess, 1, 256) },
+            uLightDir: { value: keyLight.position.clone().normalize() },
+            uAmbient: { value: new THREE.Color(S.rblxAmbient) },
+            uIrrInt: { value: S.irradianceIntensity },
+          },
+          vertexShader: `varying vec3 vN; varying vec3 vV;
+            void main(){ vN = normalize(normalMatrix * normal); vec4 mv = modelViewMatrix * vec4(position, 1.0); vV = -normalize(mv.xyz); gl_Position = projectionMatrix * mv; }`,
+          fragmentShader: `
+            uniform vec3 uColor; uniform float uDiffuse; uniform vec3 uSpecColor;
+            uniform float uSpecInt; uniform float uShininess; uniform vec3 uLightDir;
+            uniform vec3 uAmbient; uniform float uIrrInt;
+            varying vec3 vN; varying vec3 vV;
+            void main(){
+              vec3 n = normalize(vN);
+              vec3 l = normalize(uLightDir);
+              vec3 v = normalize(vV);
+              vec3 h = normalize(l + v);
+              float ndl = max(dot(n, l), 0.0);
+              float diffTerm = ndl * uDiffuse;
+              float specTerm = pow(max(dot(n, h), 0.0), uShininess) * uSpecInt * step(0.001, ndl);
+              vec3 amb = uAmbient * 0.45 * uIrrInt;
+              vec3 col = uColor * (amb + vec3(diffTerm)) + uSpecColor * specTerm;
+              gl_FragColor = vec4(col, 1.0);
+            }`,
+        });
+      }
       if (mode === 'custom' && S.customShaderCode.trim()) {
         let frag = S.customShaderCode.trim();
-        if (S.customShaderLang !== 'GLSL') {
+        /* Strip #version directives so imported .fsh / .glsl shaders compile in WebGL */
+        frag = frag.replace(/^\s*#version[^\n]*\n?/gm, '');
+        if (S.customShaderLang !== 'GLSL' && S.customShaderLang !== 'FSH') {
           frag = frag
             .replace(/\bfloat4\b/g, 'vec4').replace(/\bfloat3\b/g, 'vec3').replace(/\bfloat2\b/g, 'vec2')
             .replace(/\blerp\b/g, 'mix').replace(/\bfrac\b/g, 'fract').replace(/\bsaturate\(([^)]+)\)/g, 'clamp($1,0.0,1.0)');
         }
+        const hasUniforms = /gl_FragColor|fragColor/.test(frag);
+        const mappedFrag = frag.includes('fragColor') && !frag.includes('gl_FragColor')
+          ? frag.replace(/\bout\s+vec4\s+fragColor\s*;/g, '').replace(/\bfragColor\b/g, 'gl_FragColor')
+          : frag;
         return new THREE.ShaderMaterial({
           uniforms: {
             uTime: { value: 0 },
+            uResolution: { value: new THREE.Vector2(Math.max(1, mount.clientWidth), Math.max(1, mount.clientHeight)) },
             uColor: { value: col },
+            uBaseColor: { value: col },
             uLightDir: { value: keyLight.position.clone().normalize() },
             uTev: { value: S.tevIntensity },
           },
           vertexShader: `varying vec3 vN; varying vec2 vUv; varying vec3 vV;
             void main(){ vUv=uv; vN=normalize(normalMatrix*normal); vec4 mv=modelViewMatrix*vec4(position,1.0); vV=-normalize(mv.xyz); gl_Position=projectionMatrix*mv; }`,
-          fragmentShader: frag.includes('gl_FragColor') ? frag : `
+          fragmentShader: hasUniforms ? mappedFrag : `
             uniform vec3 uColor; uniform vec3 uLightDir; varying vec3 vN; varying vec2 vUv; varying vec3 vV;
             void main(){ float d = max(dot(normalize(vN), normalize(uLightDir)), 0.15); gl_FragColor = vec4(uColor * d, 1.0); }`,
         });
@@ -2685,7 +2990,7 @@
                 aoMap: texCache.ao, aoMapIntensity: S.aoIntensity,
                 flatShading: flat,
               });
-        } else if (['gouraud', 'henry_gouraud', 'tev', 'minnaert', 'cooktorr', 'blinn_phong', 'custom'].includes(customMode)) {
+        } else if (['gouraud', 'henry_gouraud', 'tev', 'minnaert', 'cooktorr', 'blinn_phong', 'diffspec', 'custom'].includes(customMode)) {
           mat = compileCustomOrSpecialShader(customMode, baseHex);
         } else if (customMode === 'phong' || !S.allowPbr) {
           mat = new THREE.MeshPhongMaterial({
@@ -2693,51 +2998,67 @@
             shininess: clamp((1 - S.bsdf.roughness) * 180, 4, 240),
             specular: new THREE.Color('#ffffff').multiplyScalar(0.35 + S.bsdf.reflection * 0.65),
             flatShading: flat,
-            map: useTex && S.paintDirty ? texCache.paintTex : null,
-            normalMap: S.bumpMethod === 'normal' ? texCache.normal : null,
+            map: S.pbrMaps.albedo || (useTex && S.paintDirty ? texCache.paintTex : null),
+            normalMap: S.pbrMaps.normal || (S.bumpMethod === 'normal' ? texCache.normal : null),
             normalScale: new THREE.Vector2(S.normalIntensity, S.normalIntensity),
-            bumpMap: S.bumpMethod !== 'none' ? texCache.bump : null,
+            bumpMap: S.pbrMaps.bump || (S.bumpMethod !== 'none' ? texCache.bump : null),
             bumpScale: S.bumpScale * S.normalIntensity,
+            specularMap: S.pbrMaps.specular || null,
             emissive: new THREE.Color(glowEmColor),
+            emissiveMap: S.pbrMaps.emissive || null,
             emissiveIntensity: glowEmInt,
-            transparent: S.bsdf.alpha < 0.99 || S.bsdf.transparency > 0.01,
+            alphaMap: entry.alphaMaskTex || S.pbrMaps.alpha || null,
+            alphaTest: (entry.alphaMaskTex || S.pbrMaps.alpha) ? 0.45 : (S.miAlphaHash ? 0.35 : 0),
+            transparent: S.bsdf.alpha < 0.99 || S.bsdf.transparency > 0.01 || !!entry.alphaMaskTex || !!S.pbrMaps.alpha,
             opacity: clamp(S.bsdf.alpha * (1 - S.bsdf.transparency), 0.05, 1),
           });
         } else {
+          const hasAlphaMap = !!(entry.alphaMaskTex || S.pbrMaps.alpha);
           mat = new THREE.MeshPhysicalMaterial({
             color: new THREE.Color(baseHex),
             metalness: S.bsdf.metallic,
+            metalnessMap: S.pbrMaps.metalness || null,
             roughness: clamp(S.bsdf.roughness * S.roughnessIntensity, 0.03, 1),
+            roughnessMap: S.pbrMaps.roughness || (S.paintDirty ? null : (S.roughnessIntensity !== 1 ? texCache.roughness : null)),
             clearcoat: S.bsdf.clearcoat,
+            clearcoatMap: S.pbrMaps.clearcoat || null,
             clearcoatRoughness: S.bsdf.clearcoatRough,
             sheen: S.bsdf.sheen,
             sheenColor: new THREE.Color(S.bsdf.sheenColor),
+            sheenColorMap: S.pbrMaps.sheen || null,
             ior: S.bsdf.ior,
             iridescence: S.bsdf.iridescence,
+            iridescenceMap: S.pbrMaps.iridescence || null,
             anisotropy: S.bsdf.anisotropy,
             transmission: hwInfo.isSoftware ? 0 : S.bsdf.transmission,
+            transmissionMap: hwInfo.isSoftware ? null : (S.pbrMaps.transmission || null),
+            specularColorMap: S.pbrMaps.specular || null,
             thickness: 1.2 + S.miSubsurface * 1.5,
             attenuationColor: new THREE.Color(baseHex),
             flatShading: flat,
-            aoMap: (S.shadingOn && S.aoMode !== 'none') ? texCache.ao : null,
+            aoMap: S.pbrMaps.ao || ((S.shadingOn && S.aoMode !== 'none') ? texCache.ao : null),
             aoMapIntensity: S.aoIntensity * (S.aoMode === 'cacao' ? 1.25 : S.aoMode === 'hbao' ? 1.1 : 0.9),
-            map: (useTex && S.paintDirty) ? texCache.paintTex : null,
-            normalMap: (S.bumpMethod === 'normal' || S.bumpMethod === 'parallax' || S.bumpMethod === 'parallax_occlusion' || S.bumpMethod === 'relief' || S.bumpMethod === 'horizon' || S.bumpMethod === 'ptm') ? texCache.normal : null,
+            map: S.pbrMaps.albedo || ((useTex && S.paintDirty) ? texCache.paintTex : null),
+            normalMap: S.pbrMaps.normal || ((S.bumpMethod === 'normal' || S.bumpMethod === 'parallax' || S.bumpMethod === 'parallax_occlusion' || S.bumpMethod === 'relief' || S.bumpMethod === 'horizon' || S.bumpMethod === 'ptm') ? texCache.normal : null),
             normalScale: new THREE.Vector2(S.normalIntensity, S.normalIntensity),
-            bumpMap: S.bumpMethod !== 'none' ? texCache.bump : null,
+            bumpMap: S.pbrMaps.bump || (S.bumpMethod !== 'none' ? texCache.bump : null),
             bumpScale: S.bumpScale * (S.bumpMethod === 'parallax_occlusion' ? 1.6 : S.bumpMethod === 'relief' ? 2.0 : 1.0),
-            roughnessMap: S.paintDirty ? null : (S.roughnessIntensity !== 1 ? texCache.roughness : null),
-            envMapIntensity: S.bsdf.reflection * (S.ssr ? 1.45 : 1.0),
+            displacementMap: S.pbrMaps.displacement || null,
+            displacementScale: S.pbrMaps.displacement ? S.dispStrength : 0,
+            displacementBias: S.pbrMaps.displacement ? -S.dispMidlevel * S.dispStrength : 0,
+            envMapIntensity: S.bsdf.reflection * S.irradianceIntensity * (S.ssr ? 1.45 : 1.0),
             emissive: new THREE.Color(glowEmColor),
+            emissiveMap: S.pbrMaps.emissive || null,
             emissiveIntensity: glowEmInt,
-            transparent: S.bsdf.alpha < 0.99 || S.bsdf.transparency > 0.01 || S.miAlphaHash,
+            alphaMap: entry.alphaMaskTex || S.pbrMaps.alpha || null,
+            transparent: S.bsdf.alpha < 0.99 || S.bsdf.transparency > 0.01 || S.miAlphaHash || hasAlphaMap,
             opacity: clamp(S.bsdf.alpha * (1 - S.bsdf.transparency), 0.05, 1),
-            alphaTest: S.miAlphaHash ? 0.35 : 0,
-            side: THREE.FrontSide,
+            alphaTest: hasAlphaMap ? (entry.alphaMaskTest ?? 0.45) : (S.miAlphaHash ? 0.35 : 0),
+            side: (entry.type === 'Grid' || hasAlphaMap) ? THREE.DoubleSide : THREE.FrontSide,
           });
         }
         /* Apply UV transform to active textures */
-        [mat.map, mat.normalMap, mat.bumpMap].forEach((tx) => {
+        [mat.map, mat.normalMap, mat.bumpMap, mat.roughnessMap, mat.metalnessMap, mat.aoMap, mat.emissiveMap, mat.alphaMap, mat.displacementMap].forEach((tx) => {
           if (tx) {
             tx.offset.set(S.uvOffset.x, S.uvOffset.y);
             tx.rotation = (S.uvRot * Math.PI) / 180;
@@ -2761,6 +3082,7 @@
           c.add(om);
         }
       });
+      if (S.bufferViewEnabled && S.bufferView !== 'beauty') applyBufferView();
       requestRender();
     }
 
@@ -2768,26 +3090,9 @@
       S.bsdf.baseColor = hex;
       const entry = getSelectedEntry();
       if (entry) {
-        entry.obj.traverse((c) => { if (c.isMesh && !c.userData?.isOutline) c.userData.origColor = hex; });
+        entry.obj.traverse((c) => { if (c.isMesh && !c.userData?.isOutline && !c.userData?.isGizmo) c.userData.origColor = hex; });
         applyMaterialSystem();
       }
-    }
-
-    function applyPreset(preset) {
-      S.bsdf.baseColor = preset.c;
-      S.bsdf.metallic = preset.m;
-      S.bsdf.roughness = preset.r;
-      S.bsdf.clearcoat = preset.cc;
-      S.bsdf.transmission = preset.tr;
-      S.bsdf.sheen = preset.sh;
-      S.bumpScale = preset.bump;
-      S.bsdf.emission = preset.em || '#000000';
-      S.bsdf.emissionStrength = preset.emi || 0;
-      S.shadingModel = preset.mode || 'pbr';
-      S.customShaderActive = false;
-      applyColorToSelected(preset.c);
-      toast(`Applied preset: ${preset.n}`);
-      renderInspector();
     }
     /* ---------- Modeling Techniques, Modifiers & Topology ---------- */
     function forEachSelectedMesh(fn) {
@@ -2812,7 +3117,7 @@
       };
       const mid = (a, b) => [(a[0] + b[0]) * 0.5, (a[1] + b[1]) * 0.5, (a[2] + b[2]) * 0.5];
       const midUv = (a, b) => a && b ? [(a[0] + b[0]) * 0.5, (a[1] + b[1]) * 0.5] : null;
-      const maxTris = 28000;
+      const maxTris = hwInfo.maxTriangles;
       const triCount = Math.floor(pos.count / 3);
       if (triCount * 4 > maxTris) return null;
 
@@ -2906,14 +3211,37 @@
             p.setXYZ(i, x * k, y, z * k);
           }
           p.needsUpdate = true; g.computeVertexNormals(); toast('Taper applied');
-        } else if (op === 'noise') {
-          const p = g.attributes.position, n = g.attributes.normal;
+        } else if (op === 'noise' || op === 'displace') {
+          const p = g.attributes.position, n = g.attributes.normal, uv = g.attributes.uv;
           if (!n) g.computeVertexNormals();
-          for (let i = 0; i < p.count; i++) {
-            const h = Math.sin(p.getX(i) * 6.1 + p.getY(i) * 4.3 + p.getZ(i) * 5.7) * 0.07;
-            p.setXYZ(i, p.getX(i) + n.getX(i) * h, p.getY(i) + n.getY(i) * h, p.getZ(i) + n.getZ(i) * h);
+          const strength = op === 'displace' ? Number(S.dispStrength) || 0.14 : 0.07;
+          const sc = op === 'displace' ? Number(S.dispScale) || 2.5 : 5.5;
+          const mid = op === 'displace' ? Number(S.dispMidlevel) || 0.5 : 0.5;
+          const srcCanvas = (op === 'displace' && S.dispSource === 'map') ? (texCache.heightCanvas || texCache.bumpCanvas) : null;
+          let imgData = null;
+          if (srcCanvas) {
+            try {
+              imgData = srcCanvas.getContext('2d').getImageData(0, 0, srcCanvas.width, srcCanvas.height);
+            } catch (_e) { imgData = null; }
           }
-          p.needsUpdate = true; g.computeVertexNormals(); toast('Noise displace applied');
+          for (let i = 0; i < p.count; i++) {
+            const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+            let h = 0;
+            if (imgData && uv) {
+              const u = ((uv.getX(i) % 1) + 1) % 1;
+              const v = ((uv.getY(i) % 1) + 1) % 1;
+              const px = Math.min(imgData.width - 1, Math.floor(u * imgData.width));
+              const py = Math.min(imgData.height - 1, Math.floor(v * imgData.height));
+              h = (imgData.data[(py * imgData.width + px) * 4] / 255 - mid) * strength;
+            } else {
+              const raw = 0.5 + 0.3 * Math.sin(x * sc + y * sc * 0.7) * Math.cos(z * sc - x * 0.4)
+                + 0.2 * Math.sin((x + y + z) * sc * 1.3);
+              h = (raw - mid) * strength;
+            }
+            p.setXYZ(i, x + n.getX(i) * h, y + n.getY(i) * h, z + n.getZ(i) * h);
+          }
+          p.needsUpdate = true; g.computeVertexNormals();
+          toast(op === 'displace' ? `Displacement applied (${S.dispSource})` : 'Noise displace applied');
         } else if (op === 'smooth_normals') {
           const non = g.index ? g.toNonIndexed() : g;
           if (non !== g) { m.geometry.dispose(); m.geometry = non; }
@@ -3050,30 +3378,293 @@
       toast(`Resized active texture to ${newSize}×${newSize}`);
     }
 
+    /* ---------- Object Alpha Masks (strict max 256×256) ---------- */
+    const MAX_ALPHA_MASK_SIZE = 256;
+    function assignAlphaMaskToEntry(entry, srcCanvas, label = 'Alpha Mask') {
+      if (!entry) return toast('Select an object first');
+      const sw = srcCanvas.width || 256, sh = srcCanvas.height || 256;
+      const scale = Math.min(1, MAX_ALPHA_MASK_SIZE / Math.max(sw, sh));
+      const dw = Math.max(1, Math.round(sw * scale));
+      const dh = Math.max(1, Math.round(sh * scale));
+      const c = document.createElement('canvas'); c.width = dw; c.height = dh;
+      const ctx = c.getContext('2d');
+      ctx.drawImage(srcCanvas, 0, 0, dw, dh);
+      if (entry.alphaMaskInvert) {
+        const id = ctx.getImageData(0, 0, dw, dh);
+        for (let i = 0; i < id.data.length; i += 4) {
+          id.data[i] = 255 - id.data[i];
+          id.data[i + 1] = 255 - id.data[i + 1];
+          id.data[i + 2] = 255 - id.data[i + 2];
+        }
+        ctx.putImageData(id, 0, 0);
+      }
+      const tx = new THREE.CanvasTexture(c);
+      tx.wrapS = tx.wrapT = THREE.RepeatWrapping;
+      tx.colorSpace = THREE.NoColorSpace;
+      if (entry.alphaMaskTex && entry.alphaMaskTex.dispose) entry.alphaMaskTex.dispose();
+      entry.alphaMaskTex = tx;
+      entry.alphaMaskCanvas = c;
+      entry.alphaMaskName = label;
+      if (typeof entry.alphaMaskTest !== 'number') entry.alphaMaskTest = 0.45;
+      applyMaterialSystem();
+      renderInspector();
+      toast(`Applied alpha mask (${dw}×${dh}, max 256×256)`);
+    }
+
+    function clearAlphaMaskFromEntry(entry) {
+      if (!entry) return;
+      if (entry.alphaMaskTex && entry.alphaMaskTex.dispose) entry.alphaMaskTex.dispose();
+      entry.alphaMaskTex = null;
+      entry.alphaMaskCanvas = null;
+      entry.alphaMaskName = '';
+      applyMaterialSystem();
+      renderInspector();
+      toast('Removed alpha mask');
+    }
+
+    /* ---------- Procedural Texture Maker (ONLY Ramp, Procedural Image, Single RGB Color) ---------- */
+    function generateProceduralTextureCanvas(cfg = S.procTex) {
+      const sz = clamp(Number(cfg.size) || 256, 64, 512);
+      const c = document.createElement('canvas'); c.width = sz; c.height = sz;
+      const ctx = c.getContext('2d');
+      const a = hexToRgb(cfg.colA || '#1c1112');
+      const b = hexToRgb(cfg.colB || '#d32f2f');
+      if (cfg.mode === 'rgb') {
+        ctx.fillStyle = rgbToHex(b.r, b.g, b.b);
+        ctx.fillRect(0, 0, sz, sz);
+        return c;
+      }
+      if (cfg.mode === 'ramp') {
+        const ang = ((Number(cfg.angle) || 0) * Math.PI) / 180;
+        const cx = sz / 2, cy = sz / 2, r = sz / 2;
+        const grad = ctx.createLinearGradient(
+          cx - Math.cos(ang) * r, cy - Math.sin(ang) * r,
+          cx + Math.cos(ang) * r, cy + Math.sin(ang) * r
+        );
+        grad.addColorStop(0, cfg.colA || '#1c1112');
+        grad.addColorStop(1, cfg.colB || '#d32f2f');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, sz, sz);
+        return c;
+      }
+      /* Procedural Image (noise, fbm, checker, voronoi, waves, stripes) */
+      const img = ctx.createImageData(sz, sz);
+      const sc = clamp(Number(cfg.scale) || 6, 1, 32);
+      const seed = Number(cfg.seed) || 1;
+      const hash2 = (x, y) => {
+        const s = Math.sin(x * 127.1 + y * 311.7 + seed * 74.7) * 43758.5453123;
+        return s - Math.floor(s);
+      };
+      const vnoise = (x, y) => {
+        const ix = Math.floor(x), iy = Math.floor(y);
+        const fx = x - ix, fy = y - iy;
+        const ux = fx * fx * (3 - 2 * fx), uy = fy * fy * (3 - 2 * fy);
+        const n00 = hash2(ix, iy), n10 = hash2(ix + 1, iy);
+        const n01 = hash2(ix, iy + 1), n11 = hash2(ix + 1, iy + 1);
+        return (n00 * (1 - ux) + n10 * ux) * (1 - uy) + (n01 * (1 - ux) + n11 * ux) * uy;
+      };
+      for (let y = 0; y < sz; y++) {
+        for (let x = 0; x < sz; x++) {
+          const u = x / sz, v = y / sz;
+          let tVal = 0;
+          if (cfg.pattern === 'checker') {
+            tVal = ((Math.floor(u * sc) + Math.floor(v * sc)) % 2 === 0) ? 1 : 0;
+          } else if (cfg.pattern === 'stripes') {
+            tVal = 0.5 + 0.5 * Math.sin((u * sc + v * 0.25) * Math.PI * 2);
+          } else if (cfg.pattern === 'waves') {
+            tVal = 0.5 + 0.5 * Math.sin(u * sc * Math.PI * 2 + Math.sin(v * sc * Math.PI) * 1.8);
+          } else if (cfg.pattern === 'fbm') {
+            tVal = vnoise(u * sc, v * sc) * 0.5 + vnoise(u * sc * 2, v * sc * 2) * 0.25 + vnoise(u * sc * 4, v * sc * 4) * 0.15 + vnoise(u * sc * 8, v * sc * 8) * 0.1;
+          } else if (cfg.pattern === 'voronoi') {
+            const gx = u * sc, gy = v * sc;
+            const ix = Math.floor(gx), iy = Math.floor(gy);
+            let md = 9;
+            for (let oy = -1; oy <= 1; oy++) for (let ox = -1; ox <= 1; ox++) {
+              const px = ix + ox + hash2(ix + ox, iy + oy);
+              const py = iy + oy + hash2(iy + oy + 19, ix + ox + 7);
+              const d = Math.hypot(px - gx, py - gy);
+              if (d < md) md = d;
+            }
+            tVal = clamp(md, 0, 1);
+          } else {
+            tVal = vnoise(u * sc, v * sc);
+          }
+          const idx = (y * sz + x) * 4;
+          img.data[idx] = Math.round(a.r + (b.r - a.r) * tVal);
+          img.data[idx + 1] = Math.round(a.g + (b.g - a.g) * tVal);
+          img.data[idx + 2] = Math.round(a.b + (b.b - a.b) * tVal);
+          img.data[idx + 3] = 255;
+        }
+      }
+      ctx.putImageData(img, 0, 0);
+      return c;
+    }
+
+    /* ---------- Interactive UV Editor Modal ---------- */
+    function openUvEditorModal() {
+      const entry = getSelectedEntry();
+      modalTitle.textContent = entry ? `UV Editor · ${entry.name}` : 'UV Editor';
+      modalBody.innerHTML = `
+        <div class="uv-editor-wrap">
+          <canvas id="uvEditorCanvas" class="uv-canvas" width="440" height="440"></canvas>
+          <div class="lbl mono" id="uvStatsLbl">${entry ? 'Drag to offset UV · Scroll/Sliders to scale &amp; rotate' : 'Select a mesh object to inspect its UV map'}</div>
+          <div class="grid-2">
+            <div class="field"><label>Offset X <span id="uvOxVal">${S.uvOffset.x.toFixed(2)}</span></label><input type="range" id="uvModOx" min="-2" max="2" step="0.02" value="${S.uvOffset.x}" /></div>
+            <div class="field"><label>Offset Y <span id="uvOyVal">${S.uvOffset.y.toFixed(2)}</span></label><input type="range" id="uvModOy" min="-2" max="2" step="0.02" value="${S.uvOffset.y}" /></div>
+            <div class="field"><label>Scale X <span id="uvSxVal">${S.uvScale.x.toFixed(2)}</span></label><input type="range" id="uvModSx" min="0.1" max="6" step="0.05" value="${S.uvScale.x}" /></div>
+            <div class="field"><label>Scale Y <span id="uvSyVal">${S.uvScale.y.toFixed(2)}</span></label><input type="range" id="uvModSy" min="0.1" max="6" step="0.05" value="${S.uvScale.y}" /></div>
+          </div>
+          <div class="field"><label>Rotation <span id="uvRotVal">${S.uvRot}°</span></label><input type="range" id="uvModRot" min="0" max="360" step="1" value="${S.uvRot}" /></div>
+          <div class="grid-3">
+            <button class="btn btn-primary small-btn" id="uvModUnwrap">Planar Unwrap</button>
+            <button class="btn btn-tonal small-btn" id="uvModBest">Best Fit</button>
+            <button class="btn btn-tonal small-btn" id="uvModReset">Reset UV</button>
+          </div>
+        </div>`;
+      modalFoot.innerHTML = `<button class="btn btn-primary" id="btnCloseUvEd">Done</button>`;
+      modalBg.classList.add('open');
+
+      const drawUv = () => {
+        const cv = document.getElementById('uvEditorCanvas');
+        if (!cv) return;
+        const ctx = cv.getContext('2d');
+        const w = cv.width, h = cv.height;
+        ctx.fillStyle = '#141012'; ctx.fillRect(0, 0, w, h);
+        const bgTex = S.pbrMaps.albedo?.image || (S.paintDirty ? texCache.paintCanvas : texCache.checkerCanvas);
+        if (bgTex) {
+          ctx.save(); ctx.globalAlpha = 0.55;
+          ctx.drawImage(bgTex, 0, 0, w, h);
+          ctx.restore();
+        }
+        ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.lineWidth = 1;
+        for (let i = 0; i <= 8; i++) {
+          const p = (i / 8) * w;
+          ctx.beginPath(); ctx.moveTo(p, 0); ctx.lineTo(p, h); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(0, p); ctx.lineTo(w, p); ctx.stroke();
+        }
+        if (!entry?.obj) return;
+        const rad = (S.uvRot * Math.PI) / 180;
+        const cos = Math.cos(rad), sin = Math.sin(rad);
+        const xformUv = (u, v) => {
+          const cu = (u - 0.5) * S.uvScale.x;
+          const cv2 = (v - 0.5) * S.uvScale.y;
+          const ru = cu * cos - cv2 * sin + 0.5 + S.uvOffset.x;
+          const rv = cu * sin + cv2 * cos + 0.5 + S.uvOffset.y;
+          return [ru * w, (1 - rv) * h];
+        };
+        ctx.strokeStyle = '#ff6e66'; ctx.lineWidth = 1.1;
+        let tris = 0;
+        entry.obj.traverse((m) => {
+          if (!m.isMesh || m.userData?.isOutline || m.userData?.isGizmo || !m.geometry?.attributes?.uv) return;
+          const uv = m.geometry.attributes.uv;
+          const idx = m.geometry.index;
+          const triCount = idx ? Math.floor(idx.count / 3) : Math.floor(uv.count / 3);
+          const step = triCount > 3000 ? Math.ceil(triCount / 3000) : 1;
+          ctx.beginPath();
+          for (let tIdx = 0; tIdx < triCount; tIdx += step) {
+            const a = idx ? idx.getX(tIdx * 3) : tIdx * 3;
+            const b = idx ? idx.getX(tIdx * 3 + 1) : tIdx * 3 + 1;
+            const c = idx ? idx.getX(tIdx * 3 + 2) : tIdx * 3 + 2;
+            const [ax, ay] = xformUv(uv.getX(a), uv.getY(a));
+            const [bx, by] = xformUv(uv.getX(b), uv.getY(b));
+            const [cx, cy] = xformUv(uv.getX(c), uv.getY(c));
+            ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.lineTo(cx, cy); ctx.closePath();
+            tris++;
+          }
+          ctx.stroke();
+        });
+        const lbl = document.getElementById('uvStatsLbl');
+        if (lbl) lbl.textContent = `Showing ${tris.toLocaleString()} UV triangles · Drag to offset`;
+      };
+      drawUv();
+      const cv = document.getElementById('uvEditorCanvas');
+      if (cv) {
+        let dragging = false, lx = 0, ly = 0;
+        cv.onpointerdown = (e) => { dragging = true; lx = e.clientX; ly = e.clientY; cv.setPointerCapture?.(e.pointerId); };
+        cv.onpointermove = (e) => {
+          if (!dragging) return;
+          const rect = cv.getBoundingClientRect();
+          S.uvOffset.x = clamp(S.uvOffset.x + (e.clientX - lx) / rect.width, -2, 2);
+          S.uvOffset.y = clamp(S.uvOffset.y - (e.clientY - ly) / rect.height, -2, 2);
+          lx = e.clientX; ly = e.clientY;
+          const oxEl = document.getElementById('uvModOx'), oyEl = document.getElementById('uvModOy');
+          if (oxEl) oxEl.value = S.uvOffset.x; if (oyEl) oyEl.value = S.uvOffset.y;
+          const oxV = document.getElementById('uvOxVal'), oyV = document.getElementById('uvOyVal');
+          if (oxV) oxV.textContent = S.uvOffset.x.toFixed(2); if (oyV) oyV.textContent = S.uvOffset.y.toFixed(2);
+          drawUv(); applyMaterialSystem();
+        };
+        const stopD = () => { dragging = false; };
+        cv.onpointerup = stopD; cv.onpointercancel = stopD;
+      }
+      bind('uvModOx', 'input', (e) => { S.uvOffset.x = Number(e.target.value); document.getElementById('uvOxVal').textContent = S.uvOffset.x.toFixed(2); drawUv(); applyMaterialSystem(); });
+      bind('uvModOy', 'input', (e) => { S.uvOffset.y = Number(e.target.value); document.getElementById('uvOyVal').textContent = S.uvOffset.y.toFixed(2); drawUv(); applyMaterialSystem(); });
+      bind('uvModSx', 'input', (e) => { S.uvScale.x = Number(e.target.value); document.getElementById('uvSxVal').textContent = S.uvScale.x.toFixed(2); drawUv(); applyMaterialSystem(); });
+      bind('uvModSy', 'input', (e) => { S.uvScale.y = Number(e.target.value); document.getElementById('uvSyVal').textContent = S.uvScale.y.toFixed(2); drawUv(); applyMaterialSystem(); });
+      bind('uvModRot', 'input', (e) => { S.uvRot = Number(e.target.value); document.getElementById('uvRotVal').textContent = `${S.uvRot}°`; drawUv(); applyMaterialSystem(); });
+      bind('uvModUnwrap', 'click', () => { applyUvOp('unwrap'); drawUv(); });
+      bind('uvModBest', 'click', () => { applyUvOp('best'); drawUv(); });
+      bind('uvModReset', 'click', () => {
+        S.uvOffset = { x: 0, y: 0 }; S.uvScale = { x: 1, y: 1 }; S.uvRot = 0;
+        openUvEditorModal(); applyMaterialSystem();
+      });
+      bind('btnCloseUvEd', 'click', closeModal);
+    }
+
+    const PBR_MAP_SLOTS = [
+      ['albedo', 'Albedo / Base Color', true],
+      ['normal', 'Normal Map', false],
+      ['bump', 'Bump Map', false],
+      ['displacement', 'Height / Displacement', false],
+      ['roughness', 'Roughness', false],
+      ['metalness', 'Metalness', false],
+      ['ao', 'AO / Cavity', false],
+      ['emissive', 'Emissive', true],
+      ['specular', 'Specular', false],
+      ['clearcoat', 'Clearcoat', false],
+      ['sheen', 'Sheen', true],
+      ['iridescence', 'Iridescence', false],
+      ['transmission', 'Transmission', false],
+      ['alpha', 'Alpha / Opacity', false],
+    ];
+    let pendingPbrSlot = 'albedo';
+
+    function applyCanvasToPbrSlot(c, slot, label) {
+      const slotInfo = PBR_MAP_SLOTS.find((x) => x[0] === slot);
+      const isSrgb = slotInfo ? slotInfo[2] : (slot === 'albedo' || slot === 'particle');
+      if (slot === 'alpha') {
+        const entry = getSelectedEntry();
+        if (entry) assignAlphaMaskToEntry(entry, c, label);
+      }
+      const tx = new THREE.CanvasTexture(c);
+      tx.wrapS = tx.wrapT = THREE.RepeatWrapping;
+      tx.colorSpace = isSrgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+      if (renderer) tx.anisotropy = renderer.capabilities.getMaxAnisotropy();
+      tx.needsUpdate = true;
+      if (slot === 'particle') {
+        S.customParticleTex = tx;
+        rebuildParticleTextures();
+      } else if (slot === 'normal') { texCache.normal = tx; texCache.normalCanvas = c; S.pbrMaps.normal = tx; }
+      else if (slot === 'bump') { texCache.bump = tx; texCache.bumpCanvas = c; S.pbrMaps.bump = tx; }
+      else if (slot === 'displacement' || slot === 'height') { texCache.heightCanvas = c; S.pbrMaps.displacement = tx; }
+      else if (slot === 'roughness') { texCache.roughness = tx; texCache.roughCanvas = c; S.pbrMaps.roughness = tx; }
+      else if (slot === 'albedo') { texCache.paintCanvas = c; texCache.paintTex = tx; texCache.albedo = tx; S.pbrMaps.albedo = tx; S.paintDirty = true; }
+      else { S.pbrMaps[slot] = tx; }
+      S.importedTextures.push({ name: label, canvas: c, tex: tx, slot });
+      applyMaterialSystem();
+    }
+
     function importTextureFile(file, slot = 'albedo') {
       const ext = file.name.split('.').pop().toLowerCase();
+      const maxDim = slot === 'alpha' ? MAX_ALPHA_MASK_SIZE : Math.min(1024, hwInfo.maxTextureSize || 1024);
       const applyCanvas = (c, label) => {
-        const tx = new THREE.CanvasTexture(c);
-        tx.wrapS = tx.wrapT = THREE.RepeatWrapping;
-        tx.colorSpace = (slot === 'albedo' || slot === 'particle') ? THREE.SRGBColorSpace : THREE.NoColorSpace;
-        tx.anisotropy = renderer.capabilities.getMaxAnisotropy();
-        if (slot === 'particle') {
-          S.customParticleTex = tx;
-          rebuildParticleTextures();
-        } else if (slot === 'normal') { texCache.normal = tx; texCache.normalCanvas = c; }
-        else if (slot === 'bump') { texCache.bump = tx; texCache.bumpCanvas = c; }
-        else if (slot === 'roughness') { texCache.roughness = tx; texCache.roughCanvas = c; }
-        else {
-          texCache.paintCanvas = c; texCache.paintTex = tx; texCache.albedo = tx; S.paintDirty = true;
-        }
-        S.importedTextures.push({ name: `${label}: ${file.name}`, canvas: c, tex: tx });
-        applyMaterialSystem();
-        toast(`Loaded ${slot} texture: ${file.name}`);
+        applyCanvasToPbrSlot(c, slot, `${label}: ${file.name}`);
+        toast(`Loaded ${slot} texture: ${file.name} (${c.width}×${c.height})`);
+        renderInspector();
       };
       if (ext === 'bin') {
         file.arrayBuffer().then((buf) => {
           const u8 = new Uint8Array(buf);
-          const side = Math.max(4, Math.floor(Math.sqrt(u8.length / 3)));
+          const side = clamp(Math.floor(Math.sqrt(u8.length / 3)), 4, maxDim);
           const c = document.createElement('canvas'); c.width = side; c.height = side;
           const ctx = c.getContext('2d'); const img = ctx.createImageData(side, side);
           for (let i = 0; i < side * side; i++) {
@@ -3088,7 +3679,10 @@
       } else {
         const img = new Image();
         img.onload = () => {
-          const c = document.createElement('canvas'); c.width = Math.min(1024, img.width); c.height = Math.min(1024, img.height);
+          const sc = Math.min(1, maxDim / Math.max(img.width, img.height));
+          const c = document.createElement('canvas');
+          c.width = Math.max(1, Math.round(img.width * sc));
+          c.height = Math.max(1, Math.round(img.height * sc));
           c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
           applyCanvas(c, slot.toUpperCase());
           URL.revokeObjectURL(img.src);
@@ -3689,7 +4283,6 @@
         textures: ['texture', t('titleTextures')],
         effects: ['auto_awesome', t('titleEffects')],
         camera: ['videocam', t('titleCamera')],
-        ai: ['smart_toy', t('titleAi')],
         settings: ['tune', t('titleSettings')],
       };
       iconEl.textContent = tabTitles[S.tab][0];
@@ -3708,12 +4301,14 @@
                 <button class="btn btn-tonal small-btn" data-add="sphere">Sphere</button>
                 <button class="btn btn-tonal small-btn" data-add="cone">Cone</button>
                 <button class="btn btn-tonal small-btn" data-add="pyramid">Pyramid</button>
+                <button class="btn btn-tonal small-btn" id="btnAddGridObj"><span class="m3-icon" style="font-size:15px">grid_on</span>Grid</button>
                 <button class="btn btn-tonal small-btn" data-add="bspline">B-Spline Tube</button>
               </div>
               <div class="row-wrap">
                 <button class="btn btn-tonal small-btn" id="btnAddPointLight"><span class="m3-icon" style="font-size:15px">lightbulb</span>Point Light</button>
                 <button class="btn btn-tonal small-btn" id="btnAddHemiLight"><span class="m3-icon" style="font-size:15px">wb_twilight</span>Hemi Light</button>
                 <button class="btn btn-tonal small-btn" id="btnAddCameraObj"><span class="m3-icon" style="font-size:15px">videocam</span>Camera</button>
+                <button class="btn btn-tonal small-btn" id="btnAddBoneObj"><span class="m3-icon" style="font-size:15px">polyline</span>Bone</button>
               </div>
               <button class="btn btn-primary" id="btnInspImport"><span class="m3-icon">upload_file</span>Import OBJ / FBX / GLTF / DAE / BIN</button>
             </div>
@@ -3754,9 +4349,15 @@
                 <input type="number" step="0.1" id="sclY" value="${s.y.toFixed(2)}" />
                 <input type="number" step="0.1" id="sclZ" value="${s.z.toFixed(2)}" />
               </div>
-              <div class="field"><label>Material Class</label>
+              <div class="field"><label>Shading Algorithm</label>
                 <select id="propMatClass">
-                  ${['CrimsonPBR', 'SmoothPlastic', 'Metal', 'Glass', 'Neon', 'Fabric', 'Wood', 'Concrete', 'Ice', 'Marble'].map((m) => `<option ${entry.materialName === m ? 'selected' : ''}>${m}</option>`).join('')}
+                  <option value="pbr" ${S.shadingModel === 'pbr' ? 'selected' : ''}>PBR</option>
+                  <option value="diffspec" ${S.shadingModel === 'diffspec' ? 'selected' : ''}>Diffusion-Specular</option>
+                  <option value="phong" ${S.shadingModel === 'phong' ? 'selected' : ''}>Phong</option>
+                  <option value="blinn_phong" ${S.shadingModel === 'blinn_phong' ? 'selected' : ''}>Blinn-Phong</option>
+                  <option value="gouraud" ${S.shadingModel === 'gouraud' ? 'selected' : ''}>Gouraud</option>
+                  <option value="cooktorr" ${S.shadingModel === 'cooktorr' ? 'selected' : ''}>Cook-Torrance</option>
+                  <option value="tev" ${S.shadingModel === 'tev' ? 'selected' : ''}>TEV</option>
                 </select>
               </div>
               <label class="check"><input type="checkbox" id="propAnchored" ${entry.anchored ? 'checked' : ''} />Anchored</label>
@@ -3766,6 +4367,40 @@
               <div class="field"><label>Reflectance <span>${S.bsdf.reflection.toFixed(2)}</span></label><input type="range" id="propRefl" min="0" max="2" step="0.05" value="${S.bsdf.reflection}" /></div>
             </div>
           </details>
+          ${entry && !['PointLight', 'HemiLight', 'Camera', 'Bone'].includes(entry.type) ? `
+          <details class="sec" open>
+            <summary>Object Alpha Mask (max 256×256) <span class="m3-icon">expand_more</span></summary>
+            <div class="sec-body">
+              <div class="alpha-mask-row">
+                ${entry.alphaMaskCanvas ? `<img class="alpha-mask-thumb" src="${entry.alphaMaskCanvas.toDataURL('image/png')}" alt="Alpha mask" />` : `<div class="alpha-mask-thumb"></div>`}
+                <div style="flex:1;min-width:0;font-size:11px;">
+                  <div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><strong>${entry.alphaMaskName || 'No alpha mask'}</strong></div>
+                  <div class="mono" style="opacity:0.75;font-size:10px;">${entry.alphaMaskCanvas ? `${entry.alphaMaskCanvas.width}×${entry.alphaMaskCanvas.height} px (max 256×256)` : 'Auto-resized to max 256×256'}</div>
+                </div>
+              </div>
+              <div class="grid-2">
+                <button class="btn btn-tonal small-btn" id="btnUploadAlphaMask"><span class="m3-icon" style="font-size:15px">upload</span>Upload Mask</button>
+                <button class="btn btn-tonal small-btn" id="btnClearAlphaMask">Clear Mask</button>
+              </div>
+              <label class="check"><input type="checkbox" id="chkAlphaInvert" ${entry.alphaMaskInvert ? 'checked' : ''} />Invert Alpha Mask</label>
+              <div class="field"><label>Alpha Cutoff <span>${(entry.alphaMaskTest ?? 0.45).toFixed(2)}</span></label><input type="range" id="rngAlphaTest" min="0.05" max="0.95" step="0.02" value="${entry.alphaMaskTest ?? 0.45}" /></div>
+            </div>
+          </details>` : ''}
+          ${entry && entry.type === 'Bone' ? `
+          <details class="sec" open>
+            <summary>Rig Bone Properties (${countBonesInFolder(entry.folderId)}/128) <span class="m3-icon">expand_more</span></summary>
+            <div class="sec-body">
+              <div class="field"><label>Length <span>${(entry.boneLength || 1.1).toFixed(2)}</span></label><input type="range" id="boneLen" min="0.2" max="5" step="0.05" value="${entry.boneLength || 1.1}" /></div>
+              <div class="field"><label>Roll <span>${Math.round(entry.boneRoll || 0)}°</span></label><input type="range" id="boneRoll" min="-180" max="180" step="1" value="${entry.boneRoll || 0}" /></div>
+              <div class="field"><label>Parent Bone</label>
+                <select id="boneParent">
+                  <option value="">None (Root)</option>
+                  ${S.objects.filter((x) => x.type === 'Bone' && x.id !== entry.id).map((b) => `<option value="${b.id}" ${entry.parentBoneId === b.id ? 'selected' : ''}>${b.name}</option>`).join('')}
+                </select>
+              </div>
+              <div class="hw-limit-bar">Folder bone usage: ${countBonesInFolder(entry.folderId)} / 128 max</div>
+            </div>
+          </details>` : ''}
           ${entry && entry.type === 'PointLight' && entry.obj.userData.pointLight ? `
           <details class="sec" open>
             <summary>Point Light Properties <span class="m3-icon">expand_more</span></summary>
@@ -3804,9 +4439,11 @@
           </details>` : ''}`;
 
         document.querySelectorAll('[data-add]').forEach((b) => b.onclick = () => addPrimitive(b.dataset.add));
+        bind('btnAddGridObj', 'click', openAddGridModal);
         bind('btnAddPointLight', 'click', addPointLightObject);
         bind('btnAddHemiLight', 'click', addHemiLightObject);
         bind('btnAddCameraObj', 'click', addCameraObject);
+        bind('btnAddBoneObj', 'click', () => addBoneObject());
         bind('btnInspImport', 'click', () => document.getElementById('fileMesh').click());
         document.querySelectorAll('[data-sel]').forEach((el) => el.onclick = (e) => {
           if (e.target.closest('[data-vis]') || e.target.closest('[data-del]')) return;
@@ -3838,12 +4475,27 @@
           bind('propCanCollide', 'change', (e) => { entry.canCollide = e.target.checked; });
           bind('propCastShadow', 'change', (e) => { entry.castShadow = e.target.checked; applyMaterialSystem(); });
           bind('propMatClass', 'change', (e) => {
-            entry.materialName = e.target.value;
-            const found = SHADER_PRESETS.find((p) => p.n.toLowerCase().includes(e.target.value.toLowerCase().slice(0, 4)));
-            if (found) applyPreset(found);
+            S.shadingModel = e.target.value;
+            S.customShaderActive = false;
+            applyMaterialSystem();
           });
           bind('propTrans', 'input', (e) => { S.bsdf.transparency = Number(e.target.value); applyMaterialSystem(); });
           bind('propRefl', 'input', (e) => { S.bsdf.reflection = Number(e.target.value); applyMaterialSystem(); });
+          bind('btnUploadAlphaMask', 'click', () => document.getElementById('fileAlphaMask').click());
+          bind('btnClearAlphaMask', 'click', () => clearAlphaMaskFromEntry(entry));
+          bind('chkAlphaInvert', 'change', (e) => {
+            entry.alphaMaskInvert = e.target.checked;
+            if (entry.alphaMaskCanvas) assignAlphaMaskToEntry(entry, entry.alphaMaskCanvas, entry.alphaMaskName || 'Alpha Mask');
+          });
+          bind('rngAlphaTest', 'input', (e) => {
+            entry.alphaMaskTest = Number(e.target.value);
+            applyMaterialSystem();
+          });
+          if (entry.type === 'Bone') {
+            bind('boneLen', 'input', (e) => { entry.boneLength = Number(e.target.value); rebuildBoneVisual(entry); });
+            bind('boneRoll', 'input', (e) => { entry.boneRoll = Number(e.target.value); rebuildBoneVisual(entry); });
+            bind('boneParent', 'change', (e) => { entry.parentBoneId = e.target.value || null; toast('Bone parent updated'); });
+          }
           if (entry.type === 'PointLight' && entry.obj.userData.pointLight) {
             const pl = entry.obj.userData.pointLight;
             bind('plColor', 'input', (e) => { pl.color.set(e.target.value); requestRender(); });
@@ -3880,13 +4532,19 @@
       if (S.tab === 'hierarchy') {
         const renderObjNode = (o) => {
           const stats = countObjectGeometry(o.obj);
+          const icon = o.type === 'PointLight' ? 'lightbulb'
+            : o.type === 'HemiLight' ? 'wb_twilight'
+            : o.type === 'Camera' ? 'videocam'
+            : o.type === 'Bone' ? 'polyline'
+            : o.type === 'Grid' ? 'grid_on'
+            : 'deployed_code';
           return `
             <div class="hier-node ${o.id === S.selectedId ? 'selected' : ''}" data-hsel="${o.id}">
               <div class="hier-node-left">
-                <span class="m3-icon" style="font-size:16px">${o.type === 'PointLight' ? 'lightbulb' : o.type === 'HemiLight' ? 'wb_twilight' : o.type === 'Camera' ? 'videocam' : 'deployed_code'}</span>
+                <span class="m3-icon" style="font-size:16px">${icon}</span>
                 <span class="truncate">${o.name}</span>
               </div>
-              <span class="hier-meta mono">${stats.faces}f</span>
+              <span class="hier-meta mono">${o.type === 'Bone' ? 'bone' : `${stats.faces}f`}</span>
               <select data-hmove="${o.id}" title="Move to folder" style="width:74px;height:22px;font-size:10px;padding:0 3px;">
                 <option value="" ${!o.folderId ? 'selected' : ''}>Root</option>
                 ${S.folders.map((f) => `<option value="${f.id}" ${o.folderId === f.id ? 'selected' : ''}>${f.name}</option>`).join('')}
@@ -3900,16 +4558,21 @@
             </div>`;
         };
         const rootObjs = S.objects.filter((o) => !o.folderId || !S.folders.some((f) => f.id === o.folderId));
+        const rootBones = countBonesInFolder(null);
         bodyEl.innerHTML = `
-          <div class="row">
+          <div class="row" style="gap:4px;">
             <span class="lbl">Scene Hierarchy</span>
-            <button class="btn btn-primary small-btn" id="btnNewFolder"><span class="m3-icon" style="font-size:15px">create_new_folder</span>New Folder</button>
+            <div class="row" style="gap:4px;">
+              <button class="btn btn-tonal small-btn" id="btnHierAddBone"><span class="m3-icon" style="font-size:15px">polyline</span>Bone</button>
+              <button class="btn btn-primary small-btn" id="btnNewFolder"><span class="m3-icon" style="font-size:15px">create_new_folder</span>Folder</button>
+            </div>
           </div>
           <details class="hier-group" open>
-            <summary><span style="display:flex;align-items:center;gap:6px;"><span class="m3-icon" style="font-size:17px">folder</span>Folders &amp; Objects (${S.objects.length})</span><span class="m3-icon" style="font-size:16px">expand_more</span></summary>
+            <summary><span style="display:flex;align-items:center;gap:6px;"><span class="m3-icon" style="font-size:17px">folder</span>Folders &amp; Objects (${S.objects.length})</span><span class="bone-badge ${rootBones >= 128 ? 'full' : ''}">Root bones ${rootBones}/128</span></summary>
             <div class="hier-list">
               ${S.folders.map((f) => {
                 const kids = S.objects.filter((o) => o.folderId === f.id);
+                const fBones = countBonesInFolder(f.id);
                 return `
                   <details ${f.open ? 'open' : ''} data-fdet="${f.id}">
                     <summary class="hier-node" style="list-style:none;background:var(--md-surface-c2);border:1px solid var(--md-outline);">
@@ -3917,7 +4580,10 @@
                         <span class="m3-icon fill" style="font-size:16px;color:var(--md-secondary)">folder</span>
                         <span class="truncate"><strong>${f.name}</strong></span>
                       </div>
-                      <span class="hier-meta mono">${kids.length}</span>
+                      <span class="bone-badge ${fBones >= 128 ? 'full' : ''}">${fBones}/128b</span>
+                      <button class="btn btn-icon" style="width:24px;height:24px" data-fbone="${f.id}" title="Add Bone to Folder">
+                        <span class="m3-icon" style="font-size:15px">polyline</span>
+                      </button>
                       <button class="btn btn-icon" style="width:24px;height:24px" data-fvis="${f.id}" title="Folder visibility">
                         <span class="m3-icon" style="font-size:15px">${f.visible ? 'visibility' : 'visibility_off'}</span>
                       </button>
@@ -3937,7 +4603,7 @@
           <details class="hier-group" open>
             <summary><span style="display:flex;align-items:center;gap:6px;"><span class="m3-icon" style="font-size:17px">texture</span>Textures (${S.importedTextures.length})</span><span class="m3-icon" style="font-size:16px">expand_more</span></summary>
             <div class="hier-list">
-              ${S.importedTextures.map((it, idx) => {
+              ${S.importedTextures.length ? S.importedTextures.map((it, idx) => {
                 let thumb = '';
                 try { thumb = it.canvas ? it.canvas.toDataURL('image/png') : ''; } catch (e) {}
                 return `
@@ -3948,32 +4614,23 @@
                     </div>
                     <span class="hier-meta mono">${it.canvas ? `${it.canvas.width}×${it.canvas.height}` : ''}</span>
                   </div>`;
-              }).join('')}
+              }).join('') : `<div style="font-size:11px;color:var(--md-on-surface-var);padding:6px;">No textures imported or generated yet.</div>`}
             </div>
           </details>
           <details class="hier-group" open>
-            <summary><span style="display:flex;align-items:center;gap:6px;"><span class="m3-icon" style="font-size:17px">auto_fix_high</span>Shaders (${SHADER_PRESETS.length + (S.customShaderActive ? 1 : 0)})</span><span class="m3-icon" style="font-size:16px">expand_more</span></summary>
+            <summary><span style="display:flex;align-items:center;gap:6px;"><span class="m3-icon" style="font-size:17px">auto_fix_high</span>Active Shader (${S.customShaderActive ? 1 : 0})</span><span class="m3-icon" style="font-size:16px">expand_more</span></summary>
             <div class="hier-list">
               <div class="hier-node selected" id="hActiveShd">
                 <div class="hier-node-left">
                   <span class="m3-icon" style="font-size:16px">layers</span>
-                  <span class="truncate">Active: ${S.customShaderActive ? `Custom (${S.customShaderLang})` : S.shadingModel.toUpperCase()}</span>
+                  <span class="truncate">${S.customShaderActive ? `Custom (${S.customShaderLang})` : S.shadingModel.toUpperCase()}</span>
                 </div>
                 <span class="hier-meta">Edit</span>
-              </div>
-              <div class="hier-indent scroll-m3" style="max-height:200px;overflow-y:auto;">
-                ${SHADER_PRESETS.map((p, i) => `
-                  <div class="hier-node" data-hpreset="${i}">
-                    <div class="hier-node-left">
-                      <span class="preset-swatch" style="width:12px;height:12px;background:${p.c}"></span>
-                      <span class="truncate">${p.n}</span>
-                    </div>
-                    <span class="hier-meta">${p.mode || 'pbr'}</span>
-                  </div>`).join('')}
               </div>
             </div>
           </details>`;
 
+        bind('btnHierAddBone', 'click', () => addBoneObject());
         bind('btnNewFolder', 'click', () => {
           const id = 'fld_' + (folderCounter++);
           S.folders.push({ id, name: `Folder ${folderCounter - 1}`, open: true, visible: true });
@@ -3985,6 +4642,10 @@
             const f = S.folders.find((x) => x.id === d.dataset.fdet);
             if (f) f.open = d.open;
           };
+        });
+        document.querySelectorAll('[data-fbone]').forEach((b) => b.onclick = (e) => {
+          e.stopPropagation(); e.preventDefault();
+          addBoneObject(b.dataset.fbone);
         });
         document.querySelectorAll('[data-fvis]').forEach((b) => b.onclick = (e) => {
           e.stopPropagation(); e.preventDefault();
@@ -4007,7 +4668,16 @@
         });
         document.querySelectorAll('[data-hmove]').forEach((sel) => sel.onchange = () => {
           const o = S.objects.find((x) => x.id === sel.dataset.hmove);
-          if (o) { o.folderId = sel.value || null; renderInspector(); toast(`Moved ${o.name}`); }
+          if (!o) return;
+          const nextFid = sel.value || null;
+          if (o.type === 'Bone' && nextFid !== (o.folderId || null) && countBonesInFolder(nextFid) >= MAX_BONES_PER_FOLDER) {
+            toast(`Target folder is full (${MAX_BONES_PER_FOLDER} bones max)`);
+            renderInspector();
+            return;
+          }
+          o.folderId = nextFid;
+          renderInspector();
+          toast(`Moved ${o.name}`);
         });
         document.querySelectorAll('[data-hvis]').forEach((b) => b.onclick = () => {
           const o = S.objects.find((x) => x.id === b.dataset.hvis);
@@ -4021,9 +4691,6 @@
         bind('hActiveShd', 'click', () => {
           const btn = document.querySelector('.itab[data-tab="material"]');
           if (btn) btn.click();
-        });
-        document.querySelectorAll('[data-hpreset]').forEach((el) => el.onclick = () => {
-          applyPreset(SHADER_PRESETS[Number(el.dataset.hpreset)]);
         });
       }
 
@@ -4121,12 +4788,25 @@
               <div class="field"><label>Shading Modifier</label>
                 <select id="modShading">
                   <option value="pbr" ${S.shadingModel === 'pbr' ? 'selected' : ''}>Smooth PBR</option>
+                  <option value="diffspec" ${S.shadingModel === 'diffspec' ? 'selected' : ''}>Diffusion-Specular</option>
                   <option value="phong" ${S.shadingModel === 'phong' ? 'selected' : ''}>Phong</option>
                   <option value="blinn_phong" ${S.shadingModel === 'blinn_phong' ? 'selected' : ''}>Blinn-Phong</option>
                   <option value="gouraud" ${S.shadingModel === 'gouraud' ? 'selected' : ''}>Gouraud</option>
                   <option value="henry_gouraud" ${S.shadingModel === 'henry_gouraud' ? 'selected' : ''}>Henry Gouraud</option>
                 </select>
               </div>
+              <div class="divider"></div>
+              <div class="lbl">Displacement Modifier</div>
+              <div class="field"><label>Source</label>
+                <select id="dispSrc">
+                  <option value="noise" ${S.dispSource === 'noise' ? 'selected' : ''}>Procedural 3D Noise</option>
+                  <option value="map" ${S.dispSource === 'map' ? 'selected' : ''}>Height / Displacement Map</option>
+                </select>
+              </div>
+              <div class="field"><label>Strength <span>${S.dispStrength.toFixed(2)}</span></label><input type="range" id="dispStr" min="-1" max="1" step="0.02" value="${S.dispStrength}" /></div>
+              <div class="field"><label>Scale <span>${S.dispScale.toFixed(1)}</span></label><input type="range" id="dispScl" min="0.5" max="12" step="0.2" value="${S.dispScale}" /></div>
+              <div class="field"><label>Midlevel <span>${S.dispMidlevel.toFixed(2)}</span></label><input type="range" id="dispMid" min="0" max="1" step="0.02" value="${S.dispMidlevel}" /></div>
+              <button class="btn btn-primary small-btn" data-mop="displace"><span class="m3-icon" style="font-size:15px">terrain</span>Apply Displacement Modifier</button>
             </div>
           </details>
           <details class="sec" open>
@@ -4178,6 +4858,10 @@
         bind('modUvPlanar', 'click', () => applyUvOp('unwrap'));
         bind('modUvBest', 'click', () => applyUvOp('best'));
         bind('modShading', 'change', (e) => { S.shadingModel = e.target.value; applyMaterialSystem(); });
+        bind('dispSrc', 'change', (e) => { S.dispSource = e.target.value; });
+        bind('dispStr', 'input', (e) => { S.dispStrength = Number(e.target.value); });
+        bind('dispScl', 'input', (e) => { S.dispScale = Number(e.target.value); });
+        bind('dispMid', 'input', (e) => { S.dispMidlevel = Number(e.target.value); });
         bind('vpCol', 'input', (e) => { S.vertexPaintColor = e.target.value; });
         bind('wpVal', 'input', (e) => { S.weightValue = Number(e.target.value); });
 
@@ -4328,6 +5012,7 @@
               <div class="field"><label>Shading Algorithm</label>
                 <select id="shdModel">
                   <option value="pbr" ${S.shadingModel === 'pbr' ? 'selected' : ''}>PBR (Standard/Physical)</option>
+                  <option value="diffspec" ${S.shadingModel === 'diffspec' ? 'selected' : ''}>Diffusion-Specular Algorithm</option>
                   <option value="phong" ${S.shadingModel === 'phong' ? 'selected' : ''}>Phong Shading</option>
                   <option value="blinn_phong" ${S.shadingModel === 'blinn_phong' ? 'selected' : ''}>Blinn-Phong Specularity</option>
                   <option value="gouraud" ${S.shadingModel === 'gouraud' ? 'selected' : ''}>Gouraud Shading</option>
@@ -4348,6 +5033,7 @@
               </div>
               <div class="field"><label>AO Intensity <span>${S.aoIntensity.toFixed(2)}</span></label><input type="range" id="aoInt" min="0" max="2" step="0.05" value="${S.aoIntensity}" /></div>
               <div class="field"><label>Normal Map Intensity <span>${S.normalIntensity.toFixed(2)}</span></label><input type="range" id="normInt" min="0" max="3" step="0.05" value="${S.normalIntensity}" /></div>
+              <div class="field"><label>Irradiance Intensity <span>${S.irradianceIntensity.toFixed(2)}</span></label><input type="range" id="matIrrInt" min="0" max="3" step="0.05" value="${S.irradianceIntensity}" /></div>
               <div class="field"><label>Roughness Map Intensity <span>${S.roughnessIntensity.toFixed(2)}</span></label><input type="range" id="roughInt" min="0.1" max="2" step="0.05" value="${S.roughnessIntensity}" /></div>
               <div class="field"><label>TEV Intensity <span>${S.tevIntensity.toFixed(2)}</span></label><input type="range" id="tevInt" min="0" max="2" step="0.05" value="${S.tevIntensity}" /></div>
               <div class="field"><label>Bump Mapping (Castle Game Engine)</label>
@@ -4384,29 +5070,48 @@
             </div>
           </details>
           <details class="sec" open>
-            <summary>50 Shader Presets <span class="m3-icon">expand_more</span></summary>
+            <summary>Diffusion-Specular Controls <span class="m3-icon">expand_more</span></summary>
             <div class="sec-body">
-              <input type="text" id="presetFilter" aria-label="Filter presets" />
-              <div class="preset-grid" id="presetGrid">
-                ${SHADER_PRESETS.map((p, i) => `
-                  <button class="preset-card" data-preset="${i}">
-                    <span class="preset-swatch" style="background:${p.c}"></span>
-                    <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${p.n}</span>
-                  </button>`).join('')}
-              </div>
+              <div class="field"><label>Diffuse Gain <span>${S.diffSpec.diffuse.toFixed(2)}</span></label><input type="range" id="dsDiff" min="0" max="2" step="0.05" value="${S.diffSpec.diffuse}" /></div>
+              <div class="field"><label>Specular Intensity <span>${S.diffSpec.specularIntensity.toFixed(2)}</span></label><input type="range" id="dsSpecInt" min="0" max="3" step="0.05" value="${S.diffSpec.specularIntensity}" /></div>
+              <div class="field"><label>Shininess <span>${S.diffSpec.shininess}</span></label><input type="range" id="dsShine" min="2" max="256" step="2" value="${S.diffSpec.shininess}" /></div>
+              <div class="row"><span class="lbl">Specular Color</span><input type="color" id="dsSpecCol" value="${S.diffSpec.specularColor}" /></div>
+              <button class="btn btn-tonal small-btn" id="btnUseDiffSpec">Activate Diffusion-Specular</button>
             </div>
           </details>
           <details class="sec" open>
-            <summary>ShaderLab / Shader Editor <span class="m3-icon">expand_more</span></summary>
+            <summary>PBR Map Slots (${Object.keys(S.pbrMaps).length}/${PBR_MAP_SLOTS.length}) <span class="m3-icon">expand_more</span></summary>
+            <div class="sec-body">
+              ${PBR_MAP_SLOTS.map(([slot, label]) => {
+                const tx = S.pbrMaps[slot];
+                let thumb = '';
+                try { if (tx?.image?.toDataURL) thumb = tx.image.toDataURL('image/png'); } catch (_e) {}
+                return `
+                  <div class="pbr-slot-row">
+                    <div style="display:flex;align-items:center;gap:6px;min-width:0;">
+                      ${thumb ? `<img class="pbr-slot-thumb" src="${thumb}" alt="${label}" />` : `<div class="pbr-slot-thumb"></div>`}
+                      <strong style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${label}</strong>
+                    </div>
+                    <div style="display:flex;gap:3px;flex-shrink:0;">
+                      <button class="btn btn-tonal small-btn" style="padding:0 7px;height:22px;font-size:10px;" data-pbrload="${slot}">Load</button>
+                      ${tx ? `<button class="btn btn-icon" style="width:22px;height:22px;" data-pbrclr="${slot}" title="Clear"><span class="m3-icon" style="font-size:14px">close</span></button>` : ''}
+                    </div>
+                  </div>`;
+              }).join('')}
+            </div>
+          </details>
+          <details class="sec" open>
+            <summary>ShaderLab / GLSL / FSH Editor <span class="m3-icon">expand_more</span></summary>
             <div class="sec-body">
               <div class="grid-2">
                 <select id="shdLang">
                   <option ${S.customShaderLang === 'ShaderLab' ? 'selected' : ''}>ShaderLab</option>
                   <option ${S.customShaderLang === 'GLSL' ? 'selected' : ''}>GLSL</option>
+                  <option ${S.customShaderLang === 'FSH' ? 'selected' : ''}>FSH</option>
                   <option ${S.customShaderLang === 'HLSL' ? 'selected' : ''}>HLSL</option>
                   <option ${S.customShaderLang === 'CG' ? 'selected' : ''}>CG</option>
                 </select>
-                <button class="btn btn-tonal small-btn" id="btnLoadShdFile">Load File</button>
+                <button class="btn btn-tonal small-btn" id="btnLoadShdFile"><span class="m3-icon" style="font-size:15px">upload_file</span>Import GLSL / FSH</button>
               </div>
               <div class="shader-editor-wrap">
                 <pre class="shader-highlight" id="shdHighlight" aria-hidden="true"></pre>
@@ -4424,10 +5129,28 @@
         bind('aoMode', 'change', (e) => { S.aoMode = e.target.value; applyMaterialSystem(); });
         bind('aoInt', 'input', (e) => { S.aoIntensity = Number(e.target.value); applyMaterialSystem(); });
         bind('normInt', 'input', (e) => { S.normalIntensity = Number(e.target.value); applyMaterialSystem(); });
+        bind('matIrrInt', 'input', (e) => { S.irradianceIntensity = Number(e.target.value); applyLightingAndEnv(); applyMaterialSystem(); });
         bind('roughInt', 'input', (e) => { S.roughnessIntensity = Number(e.target.value); applyMaterialSystem(); });
         bind('tevInt', 'input', (e) => { S.tevIntensity = Number(e.target.value); applyMaterialSystem(); });
         bind('bumpMethod', 'change', (e) => { S.bumpMethod = e.target.value; applyMaterialSystem(); });
         bind('chkSphereMap', 'change', (e) => { S.bsdf.sphereMap = e.target.checked; if (e.target.checked) S.shadingModel = 'tev'; applyMaterialSystem(); });
+        bind('dsDiff', 'input', (e) => { S.diffSpec.diffuse = Number(e.target.value); S.shadingModel = 'diffspec'; applyMaterialSystem(); });
+        bind('dsSpecInt', 'input', (e) => { S.diffSpec.specularIntensity = Number(e.target.value); S.shadingModel = 'diffspec'; applyMaterialSystem(); });
+        bind('dsShine', 'input', (e) => { S.diffSpec.shininess = Number(e.target.value); S.shadingModel = 'diffspec'; applyMaterialSystem(); });
+        bind('dsSpecCol', 'input', (e) => { S.diffSpec.specularColor = e.target.value; S.shadingModel = 'diffspec'; applyMaterialSystem(); });
+        bind('btnUseDiffSpec', 'click', () => { S.shadingModel = 'diffspec'; S.customShaderActive = false; applyMaterialSystem(); renderInspector(); toast('Diffusion-Specular active'); });
+        document.querySelectorAll('[data-pbrload]').forEach((b) => b.onclick = () => {
+          pendingPbrSlot = b.dataset.pbrload;
+          if (pendingPbrSlot === 'alpha') document.getElementById('fileAlphaMask').click();
+          else document.getElementById('fileTex').click();
+        });
+        document.querySelectorAll('[data-pbrclr]').forEach((b) => b.onclick = () => {
+          const sl = b.dataset.pbrclr;
+          if (sl === 'alpha') clearAlphaMaskFromEntry(getSelectedEntry());
+          delete S.pbrMaps[sl];
+          applyMaterialSystem();
+          renderInspector();
+        });
         bind('btnApplyBsdf', 'click', () => {
           S.bsdf.metallic = clamp(Number(document.getElementById('bsdfM').value), 0, 1);
           S.bsdf.roughness = clamp(Number(document.getElementById('bsdfR').value), 0, 1);
@@ -4441,13 +5164,6 @@
           S.bsdf.emission = document.getElementById('bsdfEm').value;
           applyMaterialSystem();
           toast('BSDF material updated');
-        });
-        document.querySelectorAll('[data-preset]').forEach((b) => b.onclick = () => applyPreset(SHADER_PRESETS[Number(b.dataset.preset)]));
-        bind('presetFilter', 'input', (e) => {
-          const q = e.target.value.toLowerCase();
-          document.querySelectorAll('[data-preset]').forEach((b) => {
-            b.style.display = b.textContent.toLowerCase().includes(q) ? 'flex' : 'none';
-          });
         });
         bind('shdLang', 'change', (e) => { S.customShaderLang = e.target.value; });
         bind('btnLoadShdFile', 'click', () => document.getElementById('fileShader').click());
@@ -4618,6 +5334,23 @@
                 <div class="field"><label>Shift Left</label><input type="color" id="csLeft" value="${S.colorShiftLeft}" style="width:100%" /></div>
               </div>
             </div>
+          </details>
+          <details class="sec" open>
+            <summary>Irradiance Editor <span class="m3-icon">expand_more</span></summary>
+            <div class="sec-body">
+              <canvas id="irrPreviewCanvas" class="irr-preview" width="256" height="84"></canvas>
+              <div class="field"><label>Irradiance Intensity <span>${S.irradianceIntensity.toFixed(2)}</span></label><input type="range" id="irrGlobalInt" min="0" max="3" step="0.05" value="${S.irradianceIntensity}" /></div>
+              <div class="field"><label>Bounce Factor <span>${S.irradiance.bounce.toFixed(2)}</span></label><input type="range" id="irrBounce" min="0" max="1.5" step="0.05" value="${S.irradiance.bounce}" /></div>
+              <div class="grid-3">
+                <div class="field"><label>Zenith</label><input type="color" id="irrZenith" value="${S.irradiance.zenith}" style="width:100%" /></div>
+                <div class="field"><label>Horizon</label><input type="color" id="irrHorizon" value="${S.irradiance.horizon}" style="width:100%" /></div>
+                <div class="field"><label>Ground</label><input type="color" id="irrGround" value="${S.irradiance.ground}" style="width:100%" /></div>
+                <div class="field"><label>Key Tint</label><input type="color" id="irrKey" value="${S.irradiance.keyTint}" style="width:100%" /></div>
+                <div class="field"><label>Fill Tint</label><input type="color" id="irrFill" value="${S.irradiance.fillTint}" style="width:100%" /></div>
+                <div class="field"><label>Back Tint</label><input type="color" id="irrBack" value="${S.irradiance.backTint}" style="width:100%" /></div>
+              </div>
+              <button class="btn btn-primary small-btn" id="btnBakeIrr"><span class="m3-icon" style="font-size:15px">wb_iridescent</span>Bake Irradiance Environment</button>
+            </div>
           </details>`;
         bind('rlTech', 'change', (e) => { S.rblxTechnology = e.target.value; applyLightingAndEnv(); });
         bind('rlAmb', 'input', (e) => { S.rblxAmbient = e.target.value; applyLightingAndEnv(); });
@@ -4643,6 +5376,18 @@
         bind('csTop', 'input', (e) => { S.colorShiftTop = e.target.value; applyMaterialSystem(); });
         bind('csBot', 'input', (e) => { S.colorShiftBottom = e.target.value; applyMaterialSystem(); });
         bind('csLeft', 'input', (e) => { S.colorShiftLeft = e.target.value; applyMaterialSystem(); });
+        const irrCv = document.getElementById('irrPreviewCanvas');
+        const syncIrr = () => drawIrradiancePreview(irrCv);
+        syncIrr();
+        bind('irrGlobalInt', 'input', (e) => { S.irradianceIntensity = Number(e.target.value); S.irradiance.intensity = S.irradianceIntensity; syncIrr(); applyLightingAndEnv(); applyMaterialSystem(); });
+        bind('irrBounce', 'input', (e) => { S.irradiance.bounce = Number(e.target.value); syncIrr(); });
+        bind('irrZenith', 'input', (e) => { S.irradiance.zenith = e.target.value; syncIrr(); });
+        bind('irrHorizon', 'input', (e) => { S.irradiance.horizon = e.target.value; syncIrr(); });
+        bind('irrGround', 'input', (e) => { S.irradiance.ground = e.target.value; syncIrr(); });
+        bind('irrKey', 'input', (e) => { S.irradiance.keyTint = e.target.value; syncIrr(); });
+        bind('irrFill', 'input', (e) => { S.irradiance.fillTint = e.target.value; syncIrr(); });
+        bind('irrBack', 'input', (e) => { S.irradiance.backTint = e.target.value; syncIrr(); });
+        bind('btnBakeIrr', 'click', () => bakeIrradianceEnv(true));
       }
       if (S.tab === 'textures') {
         bodyEl.innerHTML = `
@@ -4684,6 +5429,58 @@
             </div>
           </details>
           <details class="sec" open>
+            <summary>Procedural Texture Maker <span class="m3-icon">expand_more</span></summary>
+            <div class="sec-body">
+              <div class="lbl">Supports: Ramp, Procedural Image, Single RGB Color</div>
+              <div class="grid-2">
+                <div class="field"><label>Generator Mode</label>
+                  <select id="ptMode">
+                    <option value="ramp" ${S.procTex.mode === 'ramp' ? 'selected' : ''}>Color Ramp</option>
+                    <option value="procedural" ${S.procTex.mode === 'procedural' ? 'selected' : ''}>Procedural Image</option>
+                    <option value="rgb" ${S.procTex.mode === 'rgb' ? 'selected' : ''}>Single RGB Color</option>
+                  </select>
+                </div>
+                <div class="field"><label>Size</label>
+                  <select id="ptSizeSel">
+                    ${[64, 128, 256, 512].map((sz) => `<option value="${sz}" ${S.procTex.size === sz ? 'selected' : ''}>${sz}×${sz}</option>`).join('')}
+                  </select>
+                </div>
+              </div>
+              <canvas id="procTexPreview" class="proctex-preview" width="220" height="220"></canvas>
+              ${S.procTex.mode === 'procedural' ? `
+              <div class="field"><label>Procedural Pattern</label>
+                <select id="ptPattern">
+                  <option value="noise" ${S.procTex.pattern === 'noise' ? 'selected' : ''}>Noise</option>
+                  <option value="fbm" ${S.procTex.pattern === 'fbm' ? 'selected' : ''}>FBM Noise</option>
+                  <option value="checker" ${S.procTex.pattern === 'checker' ? 'selected' : ''}>Checker</option>
+                  <option value="voronoi" ${S.procTex.pattern === 'voronoi' ? 'selected' : ''}>Voronoi Cells</option>
+                  <option value="waves" ${S.procTex.pattern === 'waves' ? 'selected' : ''}>Waves</option>
+                  <option value="stripes" ${S.procTex.pattern === 'stripes' ? 'selected' : ''}>Stripes</option>
+                </select>
+              </div>
+              <div class="grid-2">
+                <div class="field"><label>Scale <span>${S.procTex.scale}</span></label><input type="range" id="ptScale" min="1" max="24" step="1" value="${S.procTex.scale}" /></div>
+                <div class="field"><label>Seed <span>${S.procTex.seed}</span></label><input type="range" id="ptSeed" min="1" max="99" step="1" value="${S.procTex.seed}" /></div>
+              </div>` : ''}
+              ${S.procTex.mode === 'ramp' ? `
+              <div class="field"><label>Ramp Angle <span>${S.procTex.angle}°</span></label><input type="range" id="ptAngle" min="0" max="360" step="5" value="${S.procTex.angle}" /></div>` : ''}
+              ${S.procTex.mode !== 'rgb' ? `<div class="grid-2">
+                <div class="field"><label>Color A</label><input type="color" id="ptColA" value="${S.procTex.colA}" style="width:100%" /></div>
+                <div class="field"><label>Color B</label><input type="color" id="ptColB" value="${S.procTex.colB}" style="width:100%" /></div>
+              </div>` : `<div class="field"><label>RGB Color</label>
+                <div class="field"><label>R <span>${hexToRgb(S.procTex.colB).r}</span></label><input type="range" id="ptR" min="0" max="255" value="${hexToRgb(S.procTex.colB).r}" /></div>
+                <div class="field"><label>G <span>${hexToRgb(S.procTex.colB).g}</span></label><input type="range" id="ptG" min="0" max="255" value="${hexToRgb(S.procTex.colB).g}" /></div>
+                <div class="field"><label>B <span>${hexToRgb(S.procTex.colB).b}</span></label><input type="range" id="ptB" min="0" max="255" value="${hexToRgb(S.procTex.colB).b}" /></div>
+              </div>`}
+              <div class="field"><label>Apply To PBR Slot</label>
+                <select id="ptTargetSlot">
+                  ${PBR_MAP_SLOTS.map(([k, l]) => `<option value="${k}" ${S.procTex.targetSlot === k ? 'selected' : ''}>${l}</option>`).join('')}
+                </select>
+              </div>
+              <button class="btn btn-primary small-btn" id="btnGenProcTex"><span class="m3-icon" style="font-size:15px">texture</span>Generate &amp; Apply Texture</button>
+            </div>
+          </details>
+          <details class="sec" open>
             <summary>Import PBR / Atlasing / Texture Viewer <span class="m3-icon">expand_more</span></summary>
             <div class="sec-body">
               <div class="grid-2">
@@ -4692,11 +5489,11 @@
               </div>
               <button class="btn btn-primary small-btn" id="btnBuildAtlas">Generate Texture Atlas</button>
               <div class="divider"></div>
-              ${S.importedTextures.map((it, idx) => `
+              ${S.importedTextures.length ? S.importedTextures.map((it, idx) => `
                 <div class="outliner-item" data-viewtex="${idx}">
                   <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${it.name}</span>
                   <span class="m3-icon" style="font-size:16px">zoom_in</span>
-                </div>`).join('')}
+                </div>`).join('') : `<div style="font-size:11px;color:var(--md-on-surface-var);padding:4px 2px;">No textures loaded yet.</div>`}
             </div>
           </details>`;
         bind('uvUnwrap', 'click', () => applyUvOp('unwrap'));
@@ -4707,13 +5504,47 @@
         bind('uvSy', 'change', (e) => { S.uvScale.y = Number(e.target.value); S.paintDirty = true; applyMaterialSystem(); });
         bind('uvRot', 'input', (e) => { S.uvRot = Number(e.target.value); S.paintDirty = true; applyMaterialSystem(); });
         bind('texelSc', 'input', (e) => { S.texelScale = Number(e.target.value); applyMaterialSystem(); });
-        bind('btnImpTex', 'click', () => document.getElementById('fileTex').click());
+        bind('btnImpTex', 'click', () => { pendingPbrSlot = 'albedo'; document.getElementById('fileTex').click(); });
         bind('btnImpPbr', 'click', () => document.getElementById('filePbr').click());
         bind('btnBuildAtlas', 'click', buildTextureAtlas);
         document.querySelectorAll('[data-rsz]').forEach((b) => b.onclick = () => resizeActiveTexture(Number(b.dataset.rsz)));
         document.querySelectorAll('[data-viewtex]').forEach((el) => el.onclick = () => {
           const item = S.importedTextures[Number(el.dataset.viewtex)];
           if (item && item.canvas) openTextureViewer(item.canvas, item.name);
+        });
+        /* Procedural Texture Maker Live Preview */
+        const drawProcPrev = () => {
+          const pv = document.getElementById('procTexPreview');
+          if (!pv) return;
+          const out = generateProceduralTextureCanvas({ ...S.procTex, size: 128 });
+          const pctx = pv.getContext('2d');
+          pctx.clearRect(0, 0, pv.width, pv.height);
+          pctx.drawImage(out, 0, 0, pv.width, pv.height);
+        };
+        drawProcPrev();
+        bind('ptMode', 'change', (e) => { S.procTex.mode = e.target.value; renderInspector(); });
+        bind('ptSizeSel', 'change', (e) => { S.procTex.size = Number(e.target.value); });
+        bind('ptPattern', 'change', (e) => { S.procTex.pattern = e.target.value; drawProcPrev(); });
+        bind('ptScale', 'input', (e) => { S.procTex.scale = Number(e.target.value); drawProcPrev(); });
+        bind('ptSeed', 'input', (e) => { S.procTex.seed = Number(e.target.value); drawProcPrev(); });
+        bind('ptAngle', 'input', (e) => { S.procTex.angle = Number(e.target.value); drawProcPrev(); });
+        bind('ptColA', 'input', (e) => { S.procTex.colA = e.target.value; drawProcPrev(); });
+        bind('ptColB', 'input', (e) => { S.procTex.colB = e.target.value; drawProcPrev(); });
+        ['ptR', 'ptG', 'ptB'].forEach((id) => bind(id, 'input', () => {
+          const r = Number(document.getElementById('ptR')?.value || 0);
+          const g = Number(document.getElementById('ptG')?.value || 0);
+          const b = Number(document.getElementById('ptB')?.value || 0);
+          S.procTex.colB = rgbToHex(r, g, b);
+          drawProcPrev();
+        }));
+        bind('ptTargetSlot', 'change', (e) => { S.procTex.targetSlot = e.target.value; });
+        bind('btnGenProcTex', 'click', () => {
+          const c = generateProceduralTextureCanvas(S.procTex);
+          const slot = S.procTex.targetSlot || 'albedo';
+          const tag = S.procTex.mode === 'rgb' ? `RGB ${S.procTex.colB}` : S.procTex.mode === 'ramp' ? `Ramp ${S.procTex.angle}°` : `Proc ${S.procTex.pattern}`;
+          applyCanvasToPbrSlot(c, slot, `${tag} (${slot})`);
+          renderInspector();
+          toast(`Generated ${tag} -> ${slot}`);
         });
         /* Interactive Paint Canvas */
         const pcv = document.getElementById('texPaintCanvas');
@@ -4924,18 +5755,18 @@
         bind('btnImpFont', 'click', () => document.getElementById('fileFont').click());
       }
 
-      if (S.tab === 'ai') {
-        if (window.__cf3AiEngine) window.__cf3AiEngine.renderTab(bodyEl);
-      }
-
       if (S.tab === 'settings') {
         const qOpts = Array.from({ length: 25 }, (_, i) => i + 1);
+        const sceneStats = countSceneGeometry();
         bodyEl.innerHTML = `
           <details class="sec" open>
-            <summary>Graphics Quality &amp; Hardware Adaptation <span class="m3-icon">expand_more</span></summary>
+            <summary>Graphics Quality &amp; Hardware Limits <span class="m3-icon">expand_more</span></summary>
             <div class="sec-body">
-              <div class="warn-note">
-                Detected: ${hwInfo.cores} CPU threads · ${hwInfo.isSoftware ? 'Software WebGL (auto-tuned)' : 'Hardware GPU'} · Rec Quality: ${hwInfo.recQuality}/25
+              <div class="hw-limit-bar">
+                Hardware: ${hwInfo.cores} threads · ${hwInfo.deviceMem} GB RAM · Max Tex ${hwInfo.maxTextureSize}px · ${hwInfo.isSoftware ? 'Software WebGL' : 'Hardware GPU'}<br/>
+                Triangle Limit: ${sceneStats.faces.toLocaleString()} / ${hwInfo.maxTriangles.toLocaleString()} tris<br/>
+                Vertex Limit: ${sceneStats.verts.toLocaleString()} / ${hwInfo.maxVertices.toLocaleString()} verts<br/>
+                Grid Cap: 20,000 faces · Bones: 128/folder · Alpha Mask: 256×256
               </div>
               <label class="check"><input type="checkbox" id="chkForceDef" ${S.forceDefaults ? 'checked' : ''} />Force Defaults (locks to hardware)</label>
               <div class="field"><label>Graphics Quality (1=Basic, 15=Avg, 25=Max)</label>
@@ -4954,9 +5785,17 @@
                 <select id="selAA">
                   <option value="fxaa" ${S.aaMode === 'fxaa' ? 'selected' : ''}>FXAA</option>
                   <option value="msaa" ${S.aaMode === 'msaa' ? 'selected' : ''}>MSAA (Hardware)</option>
+                  <option value="gaussian" ${S.aaMode === 'gaussian' ? 'selected' : ''}>Gaussian Anti-Aliasing</option>
                   <option value="off" ${S.aaMode === 'off' ? 'selected' : ''}>Off</option>
                 </select>
               </div>
+            </div>
+          </details>
+          <details class="sec" open>
+            <summary>Normal Map &amp; Irradiance Intensity <span class="m3-icon">expand_more</span></summary>
+            <div class="sec-body">
+              <div class="field"><label>Normal Map Intensity <span>${S.normalIntensity.toFixed(2)}</span></label><input type="range" id="setNormInt" min="0" max="3" step="0.05" value="${S.normalIntensity}" /></div>
+              <div class="field"><label>Irradiance Intensity <span>${S.irradianceIntensity.toFixed(2)}</span></label><input type="range" id="setIrrInt" min="0" max="3" step="0.05" value="${S.irradianceIntensity}" /></div>
             </div>
           </details>
           <details class="sec" open>
@@ -4978,7 +5817,14 @@
         });
         bind('selQuality', 'change', (e) => { S.qualityLevel = Number(e.target.value); applyLightingAndEnv(); });
         bind('selEngine', 'change', (e) => { S.renderEngine = e.target.value; toast(`Engine preference: ${S.renderEngine}`); });
-        bind('selAA', 'change', (e) => { S.aaMode = e.target.value; toast(`AA set to ${S.aaMode.toUpperCase()}`); });
+        bind('selAA', 'change', (e) => {
+          S.aaMode = e.target.value;
+          if (gaussianPass) gaussianPass.enabled = (S.aaMode === 'gaussian');
+          requestRender();
+          toast(`AA set to ${S.aaMode === 'gaussian' ? 'Gaussian Anti-Aliasing' : S.aaMode.toUpperCase()}`);
+        });
+        bind('setNormInt', 'input', (e) => { S.normalIntensity = Number(e.target.value); applyMaterialSystem(); });
+        bind('setIrrInt', 'input', (e) => { S.irradianceIntensity = Number(e.target.value); S.irradiance.intensity = S.irradianceIntensity; applyLightingAndEnv(); applyMaterialSystem(); });
         bind('miSss', 'input', (e) => { S.miSubsurface = Number(e.target.value); applyMaterialSystem(); });
         bind('miGlow', 'input', (e) => {
           S.miGlow = Number(e.target.value);
@@ -5014,35 +5860,6 @@
       renderInspector();
       toast(`Duplicated ${entry.name}`);
     }
-
-    /* ---------- Bridge for Dedicated AI Engine Script Tag ---------- */
-    window.__cf3Bridge = {
-      getState: () => S,
-      getThree: () => THREE,
-      getCamera: () => camera,
-      getOrbit: () => orbit,
-      getThemeColors: () => THEME_COLORS,
-      clamp,
-      toast,
-      pushUndo,
-      requestRender,
-      renderInspector,
-      getSelectedEntry,
-      selectObject,
-      deleteObjectById,
-      duplicateSelected,
-      addPrimitive,
-      addPointLightObject,
-      addHemiLightObject,
-      addCameraObject,
-      addTextObject,
-      applyMaterialSystem,
-      applyLightingAndEnv,
-      applySmoothShadingToEntry,
-      applyModelingOp,
-      applyThemeColor,
-      frameCamera,
-    };
 
     /* ---------- Modals ---------- */
     const modalBg = document.getElementById('modalBg');
@@ -5109,10 +5926,32 @@
     /* ---------- Studio Settings: Themes, UI Styles, 256 Languages & localStorage ---------- */
     const STORAGE_KEY_SETTINGS = 'cf3_studio_settings';
     const STORAGE_KEY_CHANGELOG = 'cf3_seen_changelog_version';
-    const CURRENT_VERSION = 'v1.6.0';
+    const CURRENT_VERSION = 'v1.7.0';
     const UI_STYLES = ['CF3', 'Blender', 'Cinema 4D', 'Autodesk Maya', '3ds Max', 'Seamless 3D'];
     const UI_PLACEMENTS = ['CF3', 'Blender', 'Autodesk Maya', '3ds Max', 'Seamless 3D', 'GDevelop', 'Unity', 'Unreal Engine'];
     const CHANGELOG = [
+      {
+        version: 'v1.7.0',
+        date: '2026-12-29',
+        changes: [
+          'Added 14 PBR Map Slots (Albedo, Normal, Bump, Height/Displacement, Roughness, Metalness, AO/Cavity, Emissive, Specular, Clearcoat, Sheen, Iridescence, Transmission, Alpha/Opacity)',
+          'Added Diffusion-Specular shading algorithm with options: Diffuse Gain, Specular Intensity, Shininess, and Specular Color',
+          'Added Displacement Modifier in the Model tab with options: Source (Procedural 3D Noise / Height-Displacement Map), Strength, Scale, and Midlevel',
+          'Added Grid Objects (default 2-face quad) with X Subdivision, Y Subdivision, and Size options up to 20,000 faces max',
+          'Updated Triangle & Vertex Limits to scale dynamically from detected hardware (CPU threads, memory, WebGL max texture size, GPU vs software renderer)',
+          'Moved UV Editor icon button onto the main viewport transform bar alongside Select, Move, Rotate, and Scale (shortcut U) with live UV wireframe, drag offset, scale, rotate, unwrap, best-fit, and reset options',
+          'Added Irradiance Editor in Lighting with live preview, Zenith/Horizon/Ground/Key/Fill/Back color controls, Irradiance Intensity, Bounce Factor, and PMREM baking',
+          'Added Procedural Texture Maker supporting only Color Ramp, Procedural Image (Noise, FBM, Checker, Voronoi, Waves, Stripes), and Single RGB Color with size (64/128/256/512), scale, seed, angle, and target PBR slot options',
+          'Added Buffer Views toggle icon and dropdown in the viewport HUD (Beauty, Normal, Depth, Roughness, Metallic, Albedo, Emissive, Alpha Mask, Wireframe, UV Grid, AO / Cavity); click the icon again to disable',
+          'Removed the AI tool, AI tab, chip currency badge, and AI engine script completely',
+          'Removed all preset materials, shader presets, and preset textures (including SmoothPlastic, Wood, Marble, Ice, Concrete, etc.)',
+          'Added Rig Bones with Length, Roll, and Parent Bone options and a strict maximum limit of 128 bones per folder (with live folder usage counters)',
+          'Added Normal Map Intensity and Irradiance Intensity sliders in Settings, Mat/BSDF, and Lighting',
+          'Added per-object Alpha Masks via texture upload (strictly capped at 256×256 px) with Invert Alpha Mask and Alpha Cutoff options',
+          'Added Gaussian Anti-Aliasing option to the Anti-Aliasing selector in Settings (real 9-tap Gaussian post-processing pass)',
+          'Added GLSL and FSH shader file import (.glsl, .fsh, .frag, .vert, .hlsl, .wgsl, .shader, .cg, .txt) with dedicated FSH language option'
+        ]
+      },
       {
         version: 'v1.6.0',
         date: '2026-12-18',
@@ -5574,7 +6413,6 @@
       bind('btnRedo', 'click', doRedo);
       bind('btnOpenRender', 'click', openRenderModal);
       bind('btnShortcuts', 'click', openShortcutsModal);
-      bind('btnChipBadge', 'click', () => switchTab('ai'));
 
       document.querySelectorAll('[data-rmode]').forEach((b) => b.onclick = () => {
         S.renderMode = b.dataset.rmode;
@@ -5699,6 +6537,22 @@
       };
       document.querySelectorAll('[data-tool]').forEach((b) => b.onclick = () => setTool(b.dataset.tool));
       bind('btnResetView', 'click', () => frameCamera(getSelectedEntry(), 'iso'));
+      bind('btnOpenUvEditor', 'click', openUvEditorModal);
+      bind('btnBufferViews', 'click', (e) => {
+        S.bufferViewEnabled = !S.bufferViewEnabled;
+        e.currentTarget.classList.toggle('active', S.bufferViewEnabled);
+        const sel = document.getElementById('selBufferView');
+        if (sel) sel.classList.toggle('hidden', !S.bufferViewEnabled);
+        applyBufferView();
+        toast(S.bufferViewEnabled ? `Buffer View: ${S.bufferView}` : 'Buffer Views disabled');
+      });
+      bind('selBufferView', 'change', (e) => {
+        S.bufferView = e.target.value;
+        S.bufferViewEnabled = true;
+        document.getElementById('btnBufferViews')?.classList.add('active');
+        applyBufferView();
+        toast(`Buffer View: ${S.bufferView}`);
+      });
       bind('btnToggleBBox', 'click', () => { S.showBBox = !S.showBBox; selectObject(S.selectedId); });
       bind('btnToggleCamView', 'click', (e) => {
         S.cameraView = !S.cameraView;
@@ -5840,6 +6694,8 @@
         if (a === 'add-pointlight') addPointLightObject();
         else if (a === 'add-hemilight') addHemiLightObject();
         else if (a === 'add-camera') addCameraObject();
+        else if (a === 'add-grid') openAddGridModal();
+        else if (a === 'add-bone') addBoneObject();
         else if (a.startsWith('add-')) addPrimitive(a.replace('add-', ''));
         if (a === 'duplicate') duplicateSelected();
         if (a === 'subdivide') applyModelingOp('catmull');
@@ -5894,6 +6750,7 @@
         else if (!hasMod && e.code === 'KeyH') { S.zenMode = !S.zenMode; shell.classList.toggle('zen-mode', S.zenMode); setTimeout(resizeViewport, 40); }
         else if (!hasMod && e.code === 'KeyB') { S.showBBox = !S.showBBox; selectObject(S.selectedId); }
         else if (!hasMod && e.code === 'KeyF') frameCamera(getSelectedEntry(), 'iso');
+        else if (!hasMod && e.code === 'KeyU') openUvEditorModal();
         else if (!hasMod && e.code === 'KeyC') document.getElementById('btnToggleCamView').click();
         else if (!hasMod && e.code === 'Delete' && S.selectedId) deleteObjectById(S.selectedId);
       });
@@ -5903,11 +6760,33 @@
 
       /* File Inputs */
       document.getElementById('fileMesh').onchange = (e) => { if (e.target.files[0]) importMeshFile(e.target.files[0]); e.target.value = ''; };
-      document.getElementById('fileTex').onchange = (e) => { if (e.target.files[0]) importTextureFile(e.target.files[0], 'albedo'); e.target.value = ''; };
+      document.getElementById('fileTex').onchange = (e) => {
+        if (e.target.files[0]) importTextureFile(e.target.files[0], pendingPbrSlot || 'albedo');
+        pendingPbrSlot = 'albedo';
+        e.target.value = '';
+      };
+      document.getElementById('fileAlphaMask').onchange = (e) => {
+        const f = e.target.files[0];
+        if (f) importTextureFile(f, 'alpha');
+        e.target.value = '';
+      };
       document.getElementById('filePbr').onchange = (e) => {
         Array.from(e.target.files).forEach((f) => {
           const n = f.name.toLowerCase();
-          const slot = n.includes('norm') ? 'normal' : n.includes('bump') || n.includes('height') ? 'bump' : n.includes('rough') ? 'roughness' : 'albedo';
+          const slot = n.includes('norm') ? 'normal'
+            : (n.includes('disp') || n.includes('height')) ? 'displacement'
+            : n.includes('bump') ? 'bump'
+            : n.includes('rough') ? 'roughness'
+            : (n.includes('metal') || n.includes('met')) ? 'metalness'
+            : (n.includes('ao') || n.includes('occ')) ? 'ao'
+            : n.includes('emis') ? 'emissive'
+            : n.includes('spec') ? 'specular'
+            : (n.includes('clear') || n.includes('coat')) ? 'clearcoat'
+            : n.includes('sheen') ? 'sheen'
+            : n.includes('irid') ? 'iridescence'
+            : n.includes('trans') ? 'transmission'
+            : (n.includes('alpha') || n.includes('opac') || n.includes('mask')) ? 'alpha'
+            : 'albedo';
           importTextureFile(f, slot);
         });
         e.target.value = '';
@@ -5919,7 +6798,11 @@
         f.text().then((txt) => {
           S.customShaderCode = txt; S.customShaderActive = true;
           const ext = f.name.split('.').pop().toLowerCase();
-          S.customShaderLang = ext === 'hlsl' ? 'HLSL' : ext === 'shader' ? 'ShaderLab' : ext === 'cg' ? 'CG' : 'GLSL';
+          S.customShaderLang = ext === 'hlsl' ? 'HLSL'
+            : ext === 'shader' ? 'ShaderLab'
+            : ext === 'cg' ? 'CG'
+            : ext === 'fsh' ? 'FSH'
+            : 'GLSL';
           applyMaterialSystem(); renderInspector(); toast(`Imported ${S.customShaderLang} shader: ${f.name}`);
         });
         e.target.value = '';
@@ -5941,7 +6824,6 @@
       document.getElementById('btnShadeSwitch').classList.add('active');
       applyStudioPreferences();
       applyI18n();
-      if (window.__cf3AiEngine) window.__cf3AiEngine.init();
       renderFramesStrip();
       drawGraphCanvas();
       requestRender();
@@ -5951,729 +6833,6 @@
         }
       } catch (_e) {}
     }
-  </script>
-
-  <!-- Dedicated Gemini AI & Chip Currency Engine -->
-  <script id="cf3-ai-engine-script">
-    (function () {
-      'use strict';
-
-      const STORAGE_KEY_CHIPS = 'cf3_ai_chips_v1';
-      const CHIP_DEFAULT = 128;
-      const CHIP_COST = 5;
-      const CHIP_BONUS = 700;
-      const CHIP_INTERVAL_MS = 20 * 60 * 1000;
-      const MAX_RETRIES = 2;
-      const REQUEST_TIMEOUT_MS = 35000;
-      const HISTORY_LIMIT = 10;
-
-      const NAMED_COLORS = {
-        red: '#ef4444', crimson: '#d32f2f', scarlet: '#ff2400', ruby: '#e0115f',
-        orange: '#f97316', amber: '#f59e0b', gold: '#eab308', yellow: '#facc15',
-        lime: '#84cc16', green: '#22c55e', emerald: '#10b981', teal: '#14b8a6',
-        cyan: '#06b6d4', aqua: '#00ffff', sky: '#38bdf8', blue: '#3b82f6',
-        indigo: '#4f46e5', violet: '#7c3aed', purple: '#9333ea', magenta: '#d946ef',
-        pink: '#ec4899', rose: '#f43f5e', white: '#f8fafc', silver: '#cbd5e1',
-        gray: '#64748b', grey: '#64748b', charcoal: '#334155', black: '#0f172a',
-        brown: '#92400e', copper: '#b87333', bronze: '#cd7f32', beige: '#d6c6b2'
-      };
-
-      const INTENT_LEXICON = [
-        { key: 'object_create', re: /\b(add|create|spawn|make|place|insert|new)\b/i },
-        { key: 'object_modify', re: /\b(move|rotate|turn|spin|scale|resize|bigger|smaller|hide|show|rename|color|paint|recolor)\b/i },
-        { key: 'object_delete', re: /\b(delete|remove|destroy|erase|clear)\b/i },
-        { key: 'lighting', re: /\b(light|bright|dark|dim|shadow|exposure|sky|fog|hemi|pointlight|point light|sun|night|day)\b/i },
-        { key: 'glow', re: /\b(glow|bloom|neon|emissive|halo|flare)\b/i },
-        { key: 'material', re: /\b(material|shader|metal|metallic|rough|roughness|shiny|gloss|matte|glass|transparent|toon|pbr|phong|blinn|unlit|shaderlab|glsl|hlsl|wgsl)\b/i },
-        { key: 'smoothing', re: /\b(smooth|flat|subdiv|subdivide|catmull|bevel|normal)\b/i },
-        { key: 'camera', re: /\b(camera|zoom|fov|angle|frame|front|back|side|top|iso|orbit|reset view)\b/i },
-        { key: 'theme', re: /\b(theme|accent|ui color|hillsworth|limi|verde|russian indigo|imagination|chinese white)\b/i },
-        { key: 'hierarchy', re: /\b(folder|group|hierarchy|organize)\b/i }
-      ];
-
-      const ALLOWED_ACTIONS = new Set([
-        'add_object', 'update_object', 'delete_object', 'duplicate_object',
-        'select_object', 'set_material', 'set_glow', 'set_lighting',
-        'set_smoothing', 'set_camera', 'set_shader', 'add_folder',
-        'set_theme', 'clear_scene'
-      ]);
-
-      const ALLOWED_SHADING = new Set(['pbr', 'phong', 'blinn', 'gouraud', 'flat', 'toon', 'tev', 'unlit']);
-
-      let chipState = { chips: CHIP_DEFAULT, nextRefillAt: Date.now() + CHIP_INTERVAL_MS, lockUntil: 0 };
-      let intervalId = 0;
-      let initialized = false;
-      let activeAbort = null;
-
-      const B = () => window.__cf3Bridge || null;
-      const escHtml = (s) => String(s == null ? '' : s)
-        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-      const round2 = (n) => Math.round((Number(n) || 0) * 100) / 100;
-      const clampNum = (v, min, max) => Math.max(min, Math.min(max, v));
-
-      function chipSvg(size) {
-        const sz = Number(size) || 16;
-        return `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">`
-          + `<rect x="6" y="6" width="12" height="12" rx="2.5" fill="currentColor" fill-opacity="0.18"></rect>`
-          + `<rect x="9.5" y="9.5" width="5" height="5" rx="0.8" fill="currentColor"></rect>`
-          + `<line x1="9" y1="2.5" x2="9" y2="6"></line><line x1="15" y1="2.5" x2="15" y2="6"></line>`
-          + `<line x1="9" y1="18" x2="9" y2="21.5"></line><line x1="15" y1="18" x2="15" y2="21.5"></line>`
-          + `<line x1="2.5" y1="9" x2="6" y2="9"></line><line x1="2.5" y1="15" x2="6" y2="15"></line>`
-          + `<line x1="18" y1="9" x2="21.5" y2="9"></line><line x1="18" y1="15" x2="21.5" y2="15"></line>`
-          + `</svg>`;
-      }
-
-      /* ---- Chip Currency State Machine (localStorage + cross-tab sync) ---- */
-      function normalizeChipState(raw, now) {
-        const chips = Number.isFinite(Number(raw?.chips))
-          ? Math.max(0, Math.floor(Number(raw.chips)))
-          : CHIP_DEFAULT;
-        let nextRefillAt = Number.isFinite(Number(raw?.nextRefillAt))
-          ? Number(raw.nextRefillAt)
-          : now + CHIP_INTERVAL_MS;
-        let lockUntil = Number.isFinite(Number(raw?.lockUntil))
-          ? Math.max(0, Number(raw.lockUntil))
-          : 0;
-        if (nextRefillAt > now + CHIP_INTERVAL_MS * 2) nextRefillAt = now + CHIP_INTERVAL_MS;
-        if (lockUntil > now + CHIP_INTERVAL_MS * 2) lockUntil = now + CHIP_INTERVAL_MS;
-        if (chips === 0 && lockUntil === 0) {
-          lockUntil = now + CHIP_INTERVAL_MS;
-          nextRefillAt = lockUntil;
-        }
-        return { chips, nextRefillAt, lockUntil };
-      }
-
-      function saveChipState() {
-        try { localStorage.setItem(STORAGE_KEY_CHIPS, JSON.stringify(chipState)); } catch (_e) {}
-      }
-
-      function loadChipState() {
-        const now = Date.now();
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY_CHIPS);
-          if (raw) {
-            chipState = normalizeChipState(JSON.parse(raw), now);
-            return;
-          }
-        } catch (_e) {}
-        chipState = { chips: CHIP_DEFAULT, nextRefillAt: now + CHIP_INTERVAL_MS, lockUntil: 0 };
-        saveChipState();
-      }
-
-      function isLocked() {
-        return chipState.chips <= 0 || chipState.lockUntil > Date.now();
-      }
-
-      function formatTimer() {
-        const now = Date.now();
-        const target = chipState.chips === 0 && chipState.lockUntil > 0 ? chipState.lockUntil : chipState.nextRefillAt;
-        const totalSec = Math.ceil(Math.max(0, target - now) / 1000);
-        return `${String(Math.floor(totalSec / 60)).padStart(2, '0')}:${String(totalSec % 60).padStart(2, '0')}`;
-      }
-
-      function syncUi() {
-        const bridge = B();
-        const busy = !!bridge?.getState?.()?.aiBusy;
-        const locked = isLocked();
-        const low = !locked && chipState.chips < CHIP_COST;
-        const formatted = formatTimer();
-
-        const hdrCnt = document.getElementById('hdrChipCount');
-        const hdrBadge = document.getElementById('btnChipBadge');
-        if (hdrCnt) hdrCnt.textContent = String(chipState.chips);
-        if (hdrBadge) {
-          hdrBadge.classList.toggle('locked', locked);
-          hdrBadge.classList.toggle('low', low);
-          hdrBadge.title = locked
-            ? `Out of chips · Unlocks in ${formatted}`
-            : `${chipState.chips} chips · ${chipState.chips === 0 ? 'Reset' : '+700'} in ${formatted}`;
-        }
-
-        const aiCnt = document.getElementById('aiChipCount');
-        const aiTimer = document.getElementById('aiChipTimer');
-        const aiTimerLbl = document.getElementById('aiTimerLabel');
-        const lockBanner = document.getElementById('aiLockBanner');
-        const lockText = document.getElementById('aiLockText');
-        const promptEl = document.getElementById('aiPrompt');
-        const sendBtn = document.getElementById('btnAiSend');
-        if (aiCnt) aiCnt.textContent = String(chipState.chips);
-        if (aiTimer) aiTimer.textContent = formatted;
-        if (aiTimerLbl) aiTimerLbl.textContent = chipState.chips === 0 ? `Reset to ${CHIP_DEFAULT} in` : `+${CHIP_BONUS} chips in`;
-        if (lockBanner) lockBanner.classList.toggle('hidden', !locked);
-        if (lockText) lockText.textContent = `Out of chips. AI messaging unlocks in ${formatted} (resets to ${CHIP_DEFAULT} chips).`;
-        if (promptEl) promptEl.disabled = locked || busy;
-        if (sendBtn) sendBtn.disabled = locked || busy;
-      }
-
-      function tick(silent) {
-        const bridge = B();
-        const now = Date.now();
-        let changed = false;
-
-        if (chipState.lockUntil > 0 && now >= chipState.lockUntil) {
-          chipState.lockUntil = 0;
-          if (chipState.chips === 0) {
-            chipState.chips = CHIP_DEFAULT;
-            chipState.nextRefillAt = now + CHIP_INTERVAL_MS;
-            if (!silent && bridge) bridge.toast(`AI unlocked · Chips reset to ${CHIP_DEFAULT}`);
-          }
-          changed = true;
-        } else if (now >= chipState.nextRefillAt) {
-          if (chipState.chips === 0) {
-            if (chipState.lockUntil <= now) {
-              chipState.chips = CHIP_DEFAULT;
-              chipState.lockUntil = 0;
-              chipState.nextRefillAt = now + CHIP_INTERVAL_MS;
-              if (!silent && bridge) bridge.toast(`Chips reset to ${CHIP_DEFAULT}`);
-              changed = true;
-            }
-          } else {
-            chipState.chips += CHIP_BONUS;
-            chipState.nextRefillAt = now + CHIP_INTERVAL_MS;
-            if (!silent && bridge) bridge.toast(`+${CHIP_BONUS} chips added`);
-            changed = true;
-          }
-        }
-        if (changed) saveChipState();
-        syncUi();
-      }
-
-      function spendForMessage() {
-        const bridge = B();
-        const deduct = Math.min(chipState.chips, CHIP_COST);
-        chipState.chips = Math.max(0, chipState.chips - deduct);
-        if (chipState.chips === 0) {
-          const unlockAt = Date.now() + CHIP_INTERVAL_MS;
-          chipState.lockUntil = unlockAt;
-          chipState.nextRefillAt = unlockAt;
-          if (bridge) bridge.toast('Out of chips · AI locked for 20 minutes');
-        }
-        saveChipState();
-        syncUi();
-      }
-
-      /* ---- Color & Vector Sanitizers ---- */
-      function normalizeColor(raw) {
-        if (!raw) return null;
-        const s = String(raw).trim().toLowerCase();
-        if (NAMED_COLORS[s]) return NAMED_COLORS[s];
-        const m3 = /^#?([0-9a-f]{3})$/i.exec(s);
-        if (m3) return '#' + m3[1].split('').map((c) => c + c).join('');
-        const m6 = /^#?([0-9a-f]{6})$/i.exec(s);
-        if (m6) return '#' + m6[1];
-        return null;
-      }
-
-      function normalizeVec3(arr, minVal, maxVal, fallback) {
-        if (!Array.isArray(arr) || arr.length < 3) return null;
-        return [0, 1, 2].map((i) => {
-          const n = Number(arr[i]);
-          return Number.isFinite(n) ? clampNum(n, minVal, maxVal) : fallback;
-        });
-      }
-
-      /* ---- NLP Intent & Scene Context Analyzer ---- */
-      function analyzePromptContext(text, S) {
-        const intents = [];
-        for (const item of INTENT_LEXICON) {
-          if (item.re.test(text)) intents.push(item.key);
-        }
-        const lower = text.toLowerCase();
-        const referencedObjects = (S.objects || [])
-          .filter((o) => {
-            const nm = String(o.name || '').toLowerCase();
-            const id = String(o.id || '').toLowerCase();
-            return (nm && lower.includes(nm)) || (id && lower.includes(id));
-          })
-          .map((o) => o.name);
-        return { intents, referencedObjects };
-      }
-
-      function buildSceneSnapshot() {
-        const bridge = B();
-        if (!bridge) return {};
-        const S = bridge.getState();
-        const THREE = bridge.getThree();
-        const camera = bridge.getCamera();
-        const orbit = bridge.getOrbit();
-        const objects = (S.objects || []).slice(0, 48).map((o) => {
-          const info = {
-            id: o.id,
-            name: o.name,
-            type: o.type,
-            visible: o.visible !== false,
-            position: [round2(o.obj.position.x), round2(o.obj.position.y), round2(o.obj.position.z)],
-            rotationDeg: [
-              round2(THREE.MathUtils.radToDeg(o.obj.rotation.x)),
-              round2(THREE.MathUtils.radToDeg(o.obj.rotation.y)),
-              round2(THREE.MathUtils.radToDeg(o.obj.rotation.z)),
-            ],
-            scale: [round2(o.obj.scale.x), round2(o.obj.scale.y), round2(o.obj.scale.z)],
-          };
-          if (o.obj.userData?.pointLight) {
-            info.color = '#' + o.obj.userData.pointLight.color.getHexString();
-            info.intensity = round2(o.obj.userData.pointLight.intensity);
-          } else if (o.obj.userData?.hemiLight) {
-            info.skyColor = '#' + o.obj.userData.hemiLight.color.getHexString();
-            info.groundColor = '#' + o.obj.userData.hemiLight.groundColor.getHexString();
-            info.intensity = round2(o.obj.userData.hemiLight.intensity);
-          } else if (o.obj.userData?.camObj) {
-            info.fov = round2(o.obj.userData.camObj.fov);
-          } else {
-            info.color = o.baseColor || S.bsdf.baseColor;
-          }
-          return info;
-        });
-        return {
-          selectedId: S.selectedId,
-          objectCount: (S.objects || []).length,
-          objects,
-          folders: (S.folders || []).map((f) => ({ id: f.id, name: f.name })),
-          shadingModel: S.shadingModel,
-          smoothShading: !!S.smoothShading,
-          allowPbr: !!S.allowPbr,
-          themeColor: S.themeColor,
-          glow: { enabled: !!S.glowEnabled, strength: round2(S.glowStrength), radius: round2(S.glowRadius), threshold: round2(S.glowThreshold), color: S.glowColor },
-          lighting: { skyTop: S.skyTop, skyBottom: S.skyBottom, fogColor: S.rblxFogColor, fogDensity: S.fogDensity, brightness: round2(S.rblxBrightness), clockTime: round2(S.rblxClockTime), exposure: round2(S.rblxExposure) },
-          material: { baseColor: S.bsdf.baseColor, roughness: round2(S.bsdf.roughness), metallic: round2(S.bsdf.metallic), transparency: round2(S.bsdf.transparency), reflection: round2(S.bsdf.reflection) },
-          camera: camera ? { position: [round2(camera.position.x), round2(camera.position.y), round2(camera.position.z)], fov: round2(camera.fov), target: orbit ? [round2(orbit.target.x), round2(orbit.target.y), round2(orbit.target.z)] : [0, 1, 0] } : null,
-          shader: { lang: S.customShaderLang, active: !!S.customShaderActive },
-        };
-      }
-
-      /* ---- Schema Validation & Atomic Scene Action Executor ---- */
-      function findTargetEntry(S, target) {
-        if (!target) return B().getSelectedEntry();
-        const q = String(target).trim().toLowerCase();
-        return S.objects.find((o) => o.id.toLowerCase() === q)
-          || S.objects.find((o) => o.name.toLowerCase() === q)
-          || S.objects.find((o) => o.name.toLowerCase().includes(q))
-          || null;
-      }
-
-      function applyEntryColor(S, entry, rawColor) {
-        const hex = normalizeColor(rawColor);
-        if (!entry || !hex) return false;
-        if (entry.obj?.userData?.pointLight) {
-          entry.obj.userData.pointLight.color.set(hex);
-        } else if (entry.obj?.userData?.hemiLight) {
-          entry.obj.userData.hemiLight.color.set(hex);
-        } else {
-          entry.baseColor = hex;
-          S.bsdf.baseColor = hex;
-          entry.obj?.traverse?.((c) => {
-            if (c.isMesh && !c.userData?.isGizmo && c.material && c.material.color) c.material.color.set(hex);
-          });
-        }
-        return true;
-      }
-
-      function sanitizeActions(rawActions) {
-        if (!Array.isArray(rawActions)) return [];
-        const clean = [];
-        for (const a of rawActions.slice(0, 30)) {
-          if (!a || typeof a !== 'object') continue;
-          const t = String(a.type || '').trim().toLowerCase();
-          if (!ALLOWED_ACTIONS.has(t)) continue;
-          clean.push(Object.assign({}, a, { type: t }));
-        }
-        return clean;
-      }
-
-      function executeActions(rawActions) {
-        const bridge = B();
-        if (!bridge) return [];
-        const S = bridge.getState();
-        const THREE = bridge.getThree();
-        const camera = bridge.getCamera();
-        const orbit = bridge.getOrbit();
-        const themeColors = bridge.getThemeColors();
-        const actions = sanitizeActions(rawActions);
-        if (!actions.length) return [];
-
-        try { bridge.pushUndo('AI Assistant Edit'); } catch (_e) {}
-
-        const applied = [];
-        let needsMat = false;
-        let needsLight = false;
-
-        for (const act of actions) {
-          try {
-            if (act.type === 'add_object') {
-              const k = String(act.kind || 'cube').toLowerCase();
-              if (k === 'pointlight' || k === 'point_light' || k === 'light') bridge.addPointLightObject();
-              else if (k === 'hemilight' || k === 'hemi_light' || k === 'hemispherelight') bridge.addHemiLightObject();
-              else if (k === 'camera' || k === 'cam') bridge.addCameraObject();
-              else if (k === 'text') bridge.addTextObject(String(act.text || 'Text').slice(0, 48), S.detectedFonts[0] || 'Plus Jakarta Sans', normalizeColor(act.color) || '#ff453a');
-              else if (k === 'sphere' || k === 'cone' || k === 'pyramid' || k === 'bspline' || k === 'cube') bridge.addPrimitive(k);
-              else bridge.addPrimitive('cube');
-              const created = bridge.getSelectedEntry();
-              if (created) {
-                if (act.name) created.name = String(act.name).slice(0, 40);
-                const pos = normalizeVec3(act.position, -80, 80, 0);
-                const rot = normalizeVec3(act.rotation, -3600, 3600, 0);
-                const scl = normalizeVec3(act.scale, 0.05, 50, 1);
-                if (pos) created.obj.position.set(pos[0], pos[1], pos[2]);
-                if (rot) created.obj.rotation.set(THREE.MathUtils.degToRad(rot[0]), THREE.MathUtils.degToRad(rot[1]), THREE.MathUtils.degToRad(rot[2]));
-                if (scl) created.obj.scale.set(scl[0], scl[1], scl[2]);
-                if (act.color) applyEntryColor(S, created, act.color);
-                const skyH = normalizeColor(act.skyColor);
-                const gndH = normalizeColor(act.groundColor);
-                if (skyH && created.obj.userData?.hemiLight) created.obj.userData.hemiLight.color.set(skyH);
-                if (gndH && created.obj.userData?.hemiLight) created.obj.userData.hemiLight.groundColor.set(gndH);
-                if (Number.isFinite(Number(act.intensity))) {
-                  const val = clampNum(Number(act.intensity), 0, 20);
-                  if (created.obj.userData?.pointLight) created.obj.userData.pointLight.intensity = val;
-                  if (created.obj.userData?.hemiLight) created.obj.userData.hemiLight.intensity = val;
-                }
-                if (Number.isFinite(Number(act.fov)) && created.obj.userData?.camObj) {
-                  created.obj.userData.camObj.fov = clampNum(Number(act.fov), 15, 120);
-                  created.obj.userData.camObj.updateProjectionMatrix();
-                }
-                needsMat = true;
-                applied.push(`+ ${created.name}`);
-              }
-            } else if (act.type === 'update_object') {
-              const entry = findTargetEntry(S, act.target);
-              if (!entry) continue;
-              if (act.name) entry.name = String(act.name).slice(0, 40);
-              const pos = normalizeVec3(act.position, -80, 80, 0);
-              const rot = normalizeVec3(act.rotation, -3600, 3600, 0);
-              const scl = normalizeVec3(act.scale, 0.05, 50, 1);
-              if (pos) entry.obj.position.set(pos[0], pos[1], pos[2]);
-              if (rot) entry.obj.rotation.set(THREE.MathUtils.degToRad(rot[0]), THREE.MathUtils.degToRad(rot[1]), THREE.MathUtils.degToRad(rot[2]));
-              if (scl) entry.obj.scale.set(scl[0], scl[1], scl[2]);
-              if (typeof act.flag === 'boolean') { entry.visible = act.flag; entry.obj.visible = act.flag; }
-              if (act.color) applyEntryColor(S, entry, act.color);
-              const skyH = normalizeColor(act.skyColor);
-              const gndH = normalizeColor(act.groundColor);
-              if (skyH && entry.obj.userData?.hemiLight) entry.obj.userData.hemiLight.color.set(skyH);
-              if (gndH && entry.obj.userData?.hemiLight) entry.obj.userData.hemiLight.groundColor.set(gndH);
-              if (Number.isFinite(Number(act.intensity))) {
-                const val = clampNum(Number(act.intensity), 0, 20);
-                if (entry.obj.userData?.pointLight) entry.obj.userData.pointLight.intensity = val;
-                if (entry.obj.userData?.hemiLight) entry.obj.userData.hemiLight.intensity = val;
-              }
-              if (Number.isFinite(Number(act.fov)) && entry.obj.userData?.camObj) {
-                entry.obj.userData.camObj.fov = clampNum(Number(act.fov), 15, 120);
-                entry.obj.userData.camObj.updateProjectionMatrix();
-              }
-              if (Number.isFinite(Number(act.roughness))) S.bsdf.roughness = clampNum(Number(act.roughness), 0, 1);
-              if (Number.isFinite(Number(act.metalness))) S.bsdf.metallic = clampNum(Number(act.metalness), 0, 1);
-              needsMat = true;
-              applied.push(`Updated ${entry.name}`);
-            } else if (act.type === 'delete_object') {
-              const entry = findTargetEntry(S, act.target);
-              if (entry) { const nm = entry.name; bridge.deleteObjectById(entry.id); applied.push(`Deleted ${nm}`); }
-            } else if (act.type === 'duplicate_object') {
-              const entry = findTargetEntry(S, act.target);
-              if (entry) { bridge.selectObject(entry.id); bridge.duplicateSelected(); applied.push(`Duplicated ${entry.name}`); }
-            } else if (act.type === 'select_object') {
-              const entry = findTargetEntry(S, act.target);
-              if (entry) { bridge.selectObject(entry.id); applied.push(`Selected ${entry.name}`); }
-            } else if (act.type === 'set_material') {
-              const sm = String(act.shadingModel || '').toLowerCase();
-              if (ALLOWED_SHADING.has(sm)) S.shadingModel = sm;
-              const hex = normalizeColor(act.color);
-              if (hex) S.bsdf.baseColor = hex;
-              if (Number.isFinite(Number(act.roughness))) S.bsdf.roughness = clampNum(Number(act.roughness), 0, 1);
-              if (Number.isFinite(Number(act.metalness))) S.bsdf.metallic = clampNum(Number(act.metalness), 0, 1);
-              if (Number.isFinite(Number(act.transparency))) S.bsdf.transparency = clampNum(Number(act.transparency), 0, 1);
-              if (Number.isFinite(Number(act.reflection))) S.bsdf.reflection = clampNum(Number(act.reflection), 0, 1);
-              S.customShaderActive = false;
-              needsMat = true;
-              applied.push(`Material (${S.shadingModel.toUpperCase()})`);
-            } else if (act.type === 'set_glow') {
-              if (typeof act.flag === 'boolean') S.glowEnabled = act.flag;
-              if (Number.isFinite(Number(act.strength))) S.glowStrength = clampNum(Number(act.strength), 0, 3);
-              if (Number.isFinite(Number(act.radius))) S.glowRadius = clampNum(Number(act.radius), 0, 1.5);
-              if (Number.isFinite(Number(act.threshold))) S.glowThreshold = clampNum(Number(act.threshold), 0, 1.5);
-              const hex = normalizeColor(act.color);
-              if (hex) S.glowColor = hex;
-              const glowBtn = document.getElementById('btnGlowTop');
-              if (glowBtn) glowBtn.classList.toggle('active', S.glowEnabled);
-              needsMat = true;
-              applied.push(S.glowEnabled ? 'Glow ON' : 'Glow OFF');
-            } else if (act.type === 'set_lighting') {
-              const sTop = normalizeColor(act.skyColor);
-              const sBot = normalizeColor(act.groundColor);
-              const fCol = normalizeColor(act.color);
-              if (sTop) S.skyTop = sTop;
-              if (sBot) S.skyBottom = sBot;
-              if (fCol) S.rblxFogColor = fCol;
-              if (Number.isFinite(Number(act.intensity))) S.rblxBrightness = clampNum(Number(act.intensity), 0, 10);
-              if (Number.isFinite(Number(act.exposure))) S.rblxExposure = clampNum(Number(act.exposure), -2, 2);
-              if (Number.isFinite(Number(act.fogDensity))) S.fogDensity = clampNum(Number(act.fogDensity), 0, 0.25);
-              needsLight = true;
-              applied.push('Lighting updated');
-            } else if (act.type === 'set_smoothing') {
-              if (typeof act.flag === 'boolean') {
-                S.smoothShading = act.flag;
-                S.objects.forEach((o) => bridge.applySmoothShadingToEntry(o, act.flag));
-                applied.push(act.flag ? 'Smooth ON' : 'Smooth OFF');
-              }
-              if (String(act.kind || '').toLowerCase() === 'subdivide') {
-                bridge.applyModelingOp('catmull');
-                applied.push('Subdivided');
-              }
-            } else if (act.type === 'set_camera') {
-              if (Number.isFinite(Number(act.fov)) && camera) {
-                S.camFov = clampNum(Number(act.fov), 15, 120);
-                camera.fov = S.camFov;
-                camera.updateProjectionMatrix();
-              }
-              if (act.preset) {
-                const p = String(act.preset).toLowerCase();
-                bridge.frameCamera(bridge.getSelectedEntry(), p === 'iso' || p === 'reset' ? null : p);
-              } else {
-                const pos = normalizeVec3(act.position, -120, 120, 0);
-                const tgt = normalizeVec3(act.target, -80, 80, 0);
-                if (pos && camera) camera.position.set(pos[0], pos[1], pos[2]);
-                if (tgt && orbit) orbit.target.set(tgt[0], tgt[1], tgt[2]);
-                orbit?.update();
-              }
-              applied.push('Camera updated');
-            } else if (act.type === 'set_shader') {
-              if (act.lang) S.customShaderLang = String(act.lang);
-              if (typeof act.text === 'string') S.customShaderCode = act.text;
-              S.customShaderActive = typeof act.flag === 'boolean' ? act.flag : true;
-              needsMat = true;
-              applied.push(`${S.customShaderLang} shader`);
-            } else if (act.type === 'add_folder') {
-              const nm = String(act.name || 'Folder').slice(0, 32);
-              S.folders.push({ id: 'fld_' + Date.now() + '_' + Math.floor(Math.random() * 1000), name: nm });
-              applied.push(`Folder: ${nm}`);
-            } else if (act.type === 'set_theme') {
-              if (act.color && themeColors && themeColors[act.color]) {
-                bridge.applyThemeColor(act.color);
-                applied.push(`Theme: ${act.color}`);
-              }
-            } else if (act.type === 'clear_scene') {
-              const ids = S.objects.map((o) => o.id);
-              ids.forEach((id) => bridge.deleteObjectById(id));
-              applied.push('Cleared scene');
-            }
-          } catch (_err) {}
-        }
-
-        if (needsLight) bridge.applyLightingAndEnv();
-        if (needsMat) bridge.applyMaterialSystem();
-        bridge.requestRender();
-        return applied;
-      }
-
-      /* ---- Network Pipeline with Exponential Backoff & Timeout ---- */
-      async function postWithRetry(payload) {
-        let lastErr = null;
-        for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
-          const controller = new AbortController();
-          activeAbort = controller;
-          const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
-          try {
-            const resp = await fetch('/api/ai', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(payload),
-              signal: controller.signal,
-            });
-            clearTimeout(timer);
-            const data = await resp.json().catch(() => ({}));
-            if (resp.ok) return data;
-            const err = new Error(data.error || `Request failed (${resp.status})`);
-            err.status = resp.status;
-            if ((resp.status === 429 || resp.status === 502 || resp.status === 503) && attempt < MAX_RETRIES) {
-              lastErr = err;
-              await new Promise((r) => setTimeout(r, 450 * Math.pow(2, attempt) + Math.floor(Math.random() * 200)));
-              continue;
-            }
-            throw err;
-          } catch (err) {
-            clearTimeout(timer);
-            if (err && err.name === 'AbortError') {
-              lastErr = new Error('AI request timed out. Please try again.');
-            } else {
-              lastErr = err;
-            }
-            const status = Number(err?.status) || 0;
-            if (status >= 400 && status < 500 && status !== 429) throw lastErr;
-            if (attempt < MAX_RETRIES) {
-              await new Promise((r) => setTimeout(r, 450 * Math.pow(2, attempt)));
-              continue;
-            }
-            throw lastErr;
-          } finally {
-            activeAbort = null;
-          }
-        }
-        throw lastErr || new Error('Could not reach Gemini AI.');
-      }
-
-      /* ---- Public Send / Render / Clear / Init Controller ---- */
-      async function send() {
-        const bridge = B();
-        if (!bridge) return;
-        const S = bridge.getState();
-        if (S.aiBusy) return;
-
-        tick(false);
-        if (isLocked()) {
-          bridge.toast(`Out of chips · Unlocks in ${formatTimer()}`);
-          return;
-        }
-
-        const promptEl = document.getElementById('aiPrompt');
-        const text = String(promptEl ? promptEl.value : S.aiDraft).trim();
-        if (!text) return;
-
-        const history = (S.aiMessages || [])
-          .filter((m) => m.role === 'user' || m.role === 'assistant')
-          .slice(-HISTORY_LIMIT)
-          .map((m) => ({ role: m.role, text: m.text }));
-
-        const analysis = analyzePromptContext(text, S);
-        const snapshot = buildSceneSnapshot();
-        snapshot.analysisHints = analysis;
-
-        S.aiDraft = '';
-        S.aiMessages.push({ role: 'user', text });
-        S.aiBusy = true;
-        bridge.renderInspector();
-
-        try {
-          const data = await postWithRetry({
-            prompt: text,
-            history,
-            sceneState: snapshot,
-          });
-          const applied = executeActions(data.actions || []);
-          spendForMessage();
-          S.aiMessages.push({
-            role: 'assistant',
-            text: String(data.reply || 'Done.'),
-            actions: applied,
-          });
-        } catch (err) {
-          S.aiMessages.push({
-            role: 'error',
-            text: err?.message || 'Could not reach Gemini AI.',
-          });
-        } finally {
-          S.aiBusy = false;
-          syncUi();
-          bridge.renderInspector();
-        }
-      }
-
-      function clear() {
-        const bridge = B();
-        if (!bridge) return;
-        if (activeAbort) { try { activeAbort.abort(); } catch (_e) {} }
-        const S = bridge.getState();
-        S.aiMessages = [];
-        S.aiBusy = false;
-        bridge.renderInspector();
-        bridge.toast('AI chat cleared');
-      }
-
-      function renderTab(bodyEl) {
-        const bridge = B();
-        if (!bridge || !bodyEl) return;
-        const S = bridge.getState();
-        tick(true);
-        const locked = isLocked();
-        const msgs = S.aiMessages || [];
-        const msgHtml = msgs.length
-          ? msgs.map((m) => {
-              const acts = Array.isArray(m.actions) && m.actions.length
-                ? `<div class="ai-msg-actions">${m.actions.map((a) => `<span class="ai-act-tag">${escHtml(a)}</span>`).join('')}</div>`
-                : '';
-              return `<div class="ai-msg ${m.role}">${escHtml(m.text)}${acts}</div>`;
-            }).join('')
-          : `<div class="ai-empty"><span class="m3-icon" style="font-size:28px;color:var(--md-primary)">smart_toy</span><span>Describe any scene, object, light, material, shader, or camera change and press Send.</span></div>`;
-
-        bodyEl.innerHTML = `
-          <div class="ai-wrap">
-            <div class="ai-chip-card">
-              <div class="ai-chip-main">
-                ${chipSvg(28)}
-                <div>
-                  <div class="ai-chip-count" id="aiChipCount">${chipState.chips}</div>
-                  <div class="ai-chip-sub">Chips · ${CHIP_COST} per message</div>
-                </div>
-              </div>
-              <div class="ai-chip-timer">
-                <span id="aiTimerLabel">${chipState.chips === 0 ? `Reset to ${CHIP_DEFAULT} in` : `+${CHIP_BONUS} chips in`}</span>
-                <strong id="aiChipTimer">${formatTimer()}</strong>
-              </div>
-            </div>
-            <div class="ai-lock-banner ${locked ? '' : 'hidden'}" id="aiLockBanner">
-              <span class="m3-icon" style="font-size:18px;flex-shrink:0">lock</span>
-              <span id="aiLockText">Out of chips. AI messaging unlocks in ${formatTimer()} (resets to ${CHIP_DEFAULT} chips).</span>
-            </div>
-            <div class="ai-messages scroll-m3" id="aiMessages">${msgHtml}</div>
-            <div class="ai-composer">
-              <label for="aiPrompt" style="font-size:11px;font-weight:700;color:var(--md-on-surface-var);">Message Gemini AI</label>
-              <textarea id="aiPrompt" class="ai-prompt" rows="3" ${locked || S.aiBusy ? 'disabled' : ''}></textarea>
-              <div class="ai-composer-bar">
-                <button class="btn btn-tonal small-btn" id="btnAiClear" type="button"><span class="m3-icon" style="font-size:15px">delete_sweep</span>Clear</button>
-                <button class="btn btn-primary small-btn ai-send-btn" id="btnAiSend" type="button" ${locked || S.aiBusy ? 'disabled' : ''}>
-                  <span class="m3-icon" style="font-size:16px">${S.aiBusy ? 'hourglass_top' : 'send'}</span>
-                  <span>${S.aiBusy ? 'Sending...' : 'Send'}</span>
-                  ${chipSvg(13)}
-                  <span>${CHIP_COST}</span>
-                </button>
-              </div>
-            </div>
-          </div>`;
-
-        const promptEl = document.getElementById('aiPrompt');
-        const listEl = document.getElementById('aiMessages');
-        if (listEl) listEl.scrollTop = listEl.scrollHeight;
-        if (promptEl) {
-          promptEl.value = S.aiDraft || '';
-          promptEl.addEventListener('input', (e) => { S.aiDraft = e.target.value; });
-          promptEl.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' && !e.shiftKey) {
-              e.preventDefault();
-              send();
-            }
-          });
-        }
-        const sendBtn = document.getElementById('btnAiSend');
-        const clearBtn = document.getElementById('btnAiClear');
-        if (sendBtn) sendBtn.addEventListener('click', send);
-        if (clearBtn) clearBtn.addEventListener('click', clear);
-      }
-
-      function init() {
-        loadChipState();
-        tick(true);
-        if (!initialized) {
-          initialized = true;
-          window.addEventListener('storage', (ev) => {
-            if (ev.key === STORAGE_KEY_CHIPS && ev.newValue) {
-              try {
-                chipState = normalizeChipState(JSON.parse(ev.newValue), Date.now());
-                syncUi();
-              } catch (_e) {}
-            }
-          });
-        }
-        if (intervalId) clearInterval(intervalId);
-        intervalId = setInterval(() => tick(false), 1000);
-      }
-
-      window.__cf3AiEngine = {
-        init,
-        tick,
-        syncUi,
-        renderTab,
-        send,
-        clear,
-        chipSvg,
-        getChipState: () => Object.assign({}, chipState),
-      };
-    })();
   </script>
 
   <!-- Automatic Self-Healing UI Fixer -->
