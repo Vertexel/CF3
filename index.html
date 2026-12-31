@@ -14,27 +14,27 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..600,0..1,-25..0&family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --md-primary: #d32f2f;
+      --md-primary: #e53935;
       --md-on-primary: #ffffff;
-      --md-primary-container: #5c1010;
-      --md-on-primary-container: #ffd9d6;
-      --md-secondary: #ff6e66;
+      --md-primary-container: rgba(229, 57, 53, 0.18);
+      --md-on-primary-container: #ffdad6;
+      --md-secondary: #ff6b6b;
       --md-tertiary: #ffb4ab;
-      --md-surface: #141213;
-      --md-surface-dim: #0e0c0d;
-      --md-surface-c1: #1c191a;
-      --md-surface-c2: #242022;
-      --md-surface-c3: #2e292b;
-      --md-surface-c4: #383235;
-      --md-on-surface: #f2ecee;
-      --md-on-surface-var: #bdb2b5;
-      --md-outline: rgba(255, 232, 235, 0.14);
-      --md-outline-strong: rgba(255, 232, 235, 0.26);
-      --md-scrim: rgba(14, 12, 13, 0.88);
-      --md-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
+      --md-surface: #121217;
+      --md-surface-dim: #0c0c10;
+      --md-surface-c1: #16161c;
+      --md-surface-c2: #1c1c24;
+      --md-surface-c3: #24242f;
+      --md-surface-c4: #2e2e3b;
+      --md-on-surface: #f4f4f7;
+      --md-on-surface-var: #9c9cae;
+      --md-outline: rgba(255, 255, 255, 0.08);
+      --md-outline-strong: rgba(255, 255, 255, 0.16);
+      --md-scrim: rgba(16, 16, 22, 0.72);
+      --md-shadow: 0 16px 40px rgba(0, 0, 0, 0.52), 0 2px 8px rgba(0, 0, 0, 0.32);
       --radius-sm: 8px;
       --radius-md: 12px;
-      --radius-lg: 18px;
+      --radius-lg: 16px;
       --radius-full: 999px;
       --font-display: 'Roboto', system-ui, sans-serif;
       --font-body: 'Roboto', system-ui, sans-serif;
@@ -42,31 +42,32 @@
     }
 
     html[data-theme="light"] {
-      --md-primary: #c62828;
+      --md-primary: #d32f2f;
       --md-on-primary: #ffffff;
-      --md-primary-container: #ffdad6;
-      --md-on-primary-container: #410002;
-      --md-secondary: #9c2b27;
-      --md-tertiary: #771f1d;
-      --md-surface: #fcf7f7;
-      --md-surface-dim: #f1e9ea;
-      --md-surface-c1: #f7f0f0;
+      --md-primary-container: rgba(211, 47, 47, 0.13);
+      --md-on-primary-container: #7f1212;
+      --md-secondary: #b71c1c;
+      --md-tertiary: #8e2424;
+      --md-surface: #f6f6f9;
+      --md-surface-dim: #ebebf0;
+      --md-surface-c1: #f2f2f6;
       --md-surface-c2: #ffffff;
-      --md-surface-c3: #f2e8e9;
-      --md-surface-c4: #e7dbdd;
-      --md-on-surface: #201a1b;
-      --md-on-surface-var: #5d5153;
-      --md-outline: rgba(32, 26, 27, 0.12);
-      --md-outline-strong: rgba(32, 26, 27, 0.24);
-      --md-scrim: rgba(248, 241, 242, 0.9);
-      --md-shadow: 0 10px 28px rgba(40, 12, 12, 0.12);
+      --md-surface-c3: #e8e8ef;
+      --md-surface-c4: #dcdce6;
+      --md-on-surface: #18181f;
+      --md-on-surface-var: #5d5d6e;
+      --md-outline: rgba(20, 20, 32, 0.085);
+      --md-outline-strong: rgba(20, 20, 32, 0.17);
+      --md-scrim: rgba(255, 255, 255, 0.78);
+      --md-shadow: 0 12px 32px rgba(18, 18, 30, 0.12), 0 2px 6px rgba(18, 18, 30, 0.06);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
       margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
       background: var(--md-surface-dim); color: var(--md-on-surface);
-      font-family: var(--font-body); font-size: 13px; font-weight: 600; line-height: 1.4;
+      font-family: var(--font-body); font-size: 12.5px; font-weight: 600; line-height: 1.42;
+      -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
       user-select: none;
     }
     button, input, select, textarea { font-family: inherit; color: inherit; }
@@ -76,7 +77,7 @@
 
     .m3-icon {
       font-family: 'Material Symbols Rounded';
-      font-weight: normal; font-style: normal; font-size: 20px; line-height: 1;
+      font-weight: normal; font-style: normal; font-size: 19px; line-height: 1;
       display: inline-flex; align-items: center; justify-content: center;
       letter-spacing: normal; text-transform: none; white-space: nowrap;
       font-variation-settings: 'FILL' 0, 'wght' 450, 'GRAD' 0, 'opsz' 20;
@@ -89,27 +90,29 @@
     .scroll-m3 {
       scroll-behavior: smooth;
       scrollbar-width: thin;
-      scrollbar-color: rgba(211, 47, 47, 0.55) transparent;
+      scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
     }
-    .scroll-m3::-webkit-scrollbar { width: 6px; height: 6px; }
+    html[data-theme="light"] .scroll-m3 { scrollbar-color: rgba(20, 20, 32, 0.18) transparent; }
+    .scroll-m3::-webkit-scrollbar { width: 5px; height: 5px; }
     .scroll-m3::-webkit-scrollbar-track { background: transparent; }
     .scroll-m3::-webkit-scrollbar-thumb {
-      background: rgba(211, 47, 47, 0.48); border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18); border-radius: 999px;
     }
+    html[data-theme="light"] .scroll-m3::-webkit-scrollbar-thumb { background: rgba(20, 20, 32, 0.18); }
     .scroll-m3::-webkit-scrollbar-thumb:hover { background: var(--md-primary); }
 
     /* App shell */
     .app-shell {
       position: fixed; inset: 0; display: grid;
-      grid-template-rows: 52px minmax(0, 1fr) auto;
-      grid-template-columns: 74px minmax(0, 1fr) 348px;
+      grid-template-rows: 48px minmax(0, 1fr) auto;
+      grid-template-columns: 64px minmax(0, 1fr) 332px;
       grid-template-areas:
         "topbar topbar topbar"
         "rail viewport inspector"
         "timeline timeline timeline";
     }
     .app-shell.inspector-closed {
-      grid-template-columns: 74px minmax(0, 1fr) 0px;
+      grid-template-columns: 64px minmax(0, 1fr) 0px;
     }
     .app-shell.zen-mode {
       grid-template-rows: 0px minmax(0, 1fr) 0px;
@@ -122,7 +125,7 @@
 
     /* Mobile UI mode */
     html[data-ui="mobile"] .app-shell {
-      grid-template-rows: 52px minmax(0, 1fr) auto 64px;
+      grid-template-rows: 48px minmax(0, 1fr) auto 64px;
       grid-template-columns: minmax(0, 1fr);
       grid-template-areas:
         "topbar"
@@ -132,29 +135,37 @@
     }
     html[data-ui="mobile"] .inspector {
       position: fixed; left: 0; right: 0; bottom: 64px; top: auto;
-      height: 54vh; max-height: calc(100vh - 124px); width: 100%; z-index: 45;
+      height: 54vh; max-height: calc(100vh - 120px); width: 100%; z-index: 45;
       border-left: none; border-top: 1px solid var(--md-outline-strong);
-      border-radius: 20px 20px 0 0; box-shadow: 0 -10px 30px rgba(0,0,0,0.48);
-      transform: translateY(0); transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      border-radius: 22px 22px 0 0;
+      background: var(--md-scrim);
+      backdrop-filter: blur(22px) saturate(150%);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      box-shadow: 0 -14px 40px rgba(0, 0, 0, 0.54);
+      transform: translateY(0); transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
     html[data-ui="mobile"] .app-shell.inspector-closed .inspector {
       transform: translateY(115%); pointer-events: none;
     }
     html[data-ui="mobile"] .rail-shell {
-      flex-direction: row; border-right: none; border-top: 1px solid var(--md-outline);
-      padding: 0 2px;
+      flex-direction: row; border-right: none; border-top: 1px solid var(--md-outline-strong);
+      padding: 0 2px; background: var(--md-surface-c1);
     }
     html[data-ui="mobile"] .rail-scroll-btn {
-      width: 26px; height: 100%; border-radius: 0; border: none;
+      width: 24px; height: 100%; border-radius: 0; border: none; background: transparent;
     }
     html[data-ui="mobile"] .rail-scroll-btn .m3-icon { transform: rotate(-90deg); }
     html[data-ui="mobile"] .nav-rail {
       flex-direction: row; overflow-x: auto; overflow-y: hidden;
-      padding: 5px 4px; gap: 5px; align-items: center; justify-content: flex-start;
+      padding: 5px 4px; gap: 4px; align-items: center; justify-content: flex-start;
       -webkit-overflow-scrolling: touch;
     }
     html[data-ui="mobile"] .rail-btn {
-      width: auto; min-width: 64px; height: 48px; padding: 0 8px; flex: 0 0 auto; font-size: 10.5px;
+      width: auto; min-width: 60px; height: 48px; padding: 0 10px; flex: 0 0 auto; font-size: 10px;
+      border-radius: 12px;
+    }
+    html[data-ui="mobile"] .rail-btn.active::before {
+      left: 16px; right: 16px; top: auto; bottom: 2px; width: auto; height: 3px;
     }
     html[data-ui="mobile"] .desktop-only { display: none !important; }
     html[data-ui="desktop"] .mobile-only { display: none !important; }
@@ -162,59 +173,71 @@
     /* Top Bar */
     .topbar {
       grid-area: topbar; display: flex; align-items: center; justify-content: space-between;
-      gap: 10px; padding: 0 12px; background: var(--md-surface-c1);
+      gap: 10px; padding: 0 12px;
+      background: var(--md-surface-c1);
       border-bottom: 1px solid var(--md-outline); z-index: 30;
       overflow-x: auto; overflow-y: hidden; min-width: 0;
       -webkit-overflow-scrolling: touch;
     }
     .brand {
-      display: flex; align-items: center; gap: 8px;
-      font-family: var(--font-display); font-weight: 700; font-size: 15px;
+      display: flex; align-items: center; gap: 9px;
+      font-family: var(--font-display); font-weight: 700; font-size: 14px;
       letter-spacing: -0.02em; white-space: nowrap; flex-shrink: 0;
+      padding-right: 4px;
     }
     .brand-mark {
       width: 28px; height: 28px; border-radius: 9px;
-      background: var(--md-primary); color: var(--md-on-primary);
+      background: linear-gradient(135deg, var(--md-primary), color-mix(in srgb, var(--md-primary) 72%, #ff6b6b));
+      color: var(--md-on-primary);
+      box-shadow: 0 2px 12px color-mix(in srgb, var(--md-primary) 42%, transparent);
       display: grid; place-items: center;
     }
-    .top-group { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .top-group { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
 
     /* Buttons */
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      height: 32px; padding: 0 11px; border-radius: var(--radius-sm);
+      height: 30px; padding: 0 11px; border-radius: var(--radius-sm);
       border: 1px solid transparent; background: transparent; color: var(--md-on-surface);
-      font-size: 12px; font-weight: 500; cursor: pointer; white-space: nowrap; flex-shrink: 0;
-      transition: background 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+      font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; flex-shrink: 0;
+      transition: background 0.14s ease, border-color 0.14s ease, transform 0.1s ease, box-shadow 0.14s ease;
     }
     .btn:hover { background: var(--md-surface-c3); }
-    .btn:active { transform: scale(0.97); }
-    .btn-tonal { background: var(--md-surface-c3); border-color: var(--md-outline); }
-    .btn-tonal:hover { background: var(--md-surface-c4); }
-    .btn-primary { background: var(--md-primary); color: var(--md-on-primary); }
-    .btn-primary:hover { filter: brightness(1.08); }
-    .btn-icon { width: 32px; height: 32px; padding: 0; border-radius: var(--radius-sm); }
+    .btn:active { transform: scale(0.96); }
+    .btn-tonal {
+      background: var(--md-surface-c2); border-color: var(--md-outline-strong);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.16);
+    }
+    .btn-tonal:hover { background: var(--md-surface-c3); border-color: var(--md-outline-strong); }
+    .btn-primary {
+      background: var(--md-primary); color: var(--md-on-primary);
+      box-shadow: 0 2px 10px color-mix(in srgb, var(--md-primary) 34%, transparent);
+    }
+    .btn-primary:hover { filter: brightness(1.08); box-shadow: 0 4px 14px color-mix(in srgb, var(--md-primary) 44%, transparent); }
+    .btn-icon { width: 30px; height: 30px; padding: 0; border-radius: var(--radius-sm); }
     .btn.active {
       background: var(--md-primary-container); color: var(--md-on-primary-container);
-      border-color: rgba(211, 47, 47, 0.45);
+      border-color: color-mix(in srgb, var(--md-primary) 55%, transparent);
     }
     html[data-ui="mobile"] .btn { height: 36px; }
     html[data-ui="mobile"] .btn-icon { width: 36px; height: 36px; }
 
     .seg {
-      display: inline-flex; align-items: center; gap: 2px; padding: 2px;
-      border-radius: var(--radius-sm); background: var(--md-surface-c2);
+      display: inline-flex; align-items: center; gap: 2px; padding: 3px;
+      border-radius: 10px; background: var(--md-surface-dim);
       border: 1px solid var(--md-outline); flex-shrink: 0;
     }
     .seg button {
-      height: 26px; padding: 0 9px; border: none; border-radius: 6px;
+      height: 24px; padding: 0 10px; border: none; border-radius: 7px;
       background: transparent; color: var(--md-on-surface-var);
-      font-size: 11.5px; font-weight: 500; cursor: pointer; white-space: nowrap;
+      font-size: 11.5px; font-weight: 600; cursor: pointer; white-space: nowrap;
       display: inline-flex; align-items: center; gap: 4px;
+      transition: background 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
     }
-    .seg button:hover { color: var(--md-on-surface); }
+    .seg button:hover { color: var(--md-on-surface); background: rgba(255, 255, 255, 0.05); }
     .seg button.active {
       background: var(--md-primary); color: var(--md-on-primary);
+      box-shadow: 0 1px 6px color-mix(in srgb, var(--md-primary) 40%, transparent);
     }
 
     /* Scrollable Navigation Rail Shell */
@@ -225,63 +248,73 @@
     }
     .rail-scroll-btn {
       flex-shrink: 0; height: 22px; width: 100%; border: none;
-      background: var(--md-surface-c2); color: var(--md-on-surface-var);
+      background: transparent; color: var(--md-on-surface-var);
       display: flex; align-items: center; justify-content: center;
       cursor: pointer; border-bottom: 1px solid var(--md-outline);
       transition: background 0.14s, color 0.14s;
     }
     .rail-scroll-btn.end { border-bottom: none; border-top: 1px solid var(--md-outline); }
-    .rail-scroll-btn:hover { background: var(--md-primary-container); color: var(--md-on-primary-container); }
+    .rail-scroll-btn:hover { background: var(--md-surface-c3); color: var(--md-on-surface); }
     .rail-scroll-btn .m3-icon { font-size: 16px; }
     .nav-rail {
       flex: 1 1 auto; min-height: 0; min-width: 0;
       display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
-      padding: 6px 4px; gap: 5px;
+      padding: 6px 4px; gap: 3px;
       overflow-y: auto; overflow-x: hidden;
       overscroll-behavior: contain;
     }
     .rail-btn {
-      width: 62px; min-height: 50px; padding: 4px 2px; border: 1px solid transparent; border-radius: 12px;
+      position: relative; width: 54px; min-height: 48px; padding: 5px 2px;
+      border: 1px solid transparent; border-radius: 11px;
       background: transparent; color: var(--md-on-surface-var);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 2px; font-size: 10px; font-weight: 500; cursor: pointer; flex-shrink: 0;
+      gap: 2px; font-size: 9.5px; font-weight: 600; cursor: pointer; flex-shrink: 0;
       text-align: center; line-height: 1.1; white-space: nowrap;
       transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
     }
     .rail-btn:hover { background: var(--md-surface-c2); color: var(--md-on-surface); }
     .rail-btn.active {
       background: var(--md-primary-container); color: var(--md-on-primary-container);
-      border-color: rgba(211, 47, 47, 0.45);
+      border-color: color-mix(in srgb, var(--md-primary) 42%, transparent);
     }
-    .rail-btn .m3-icon { font-size: 20px; }
+    .rail-btn.active::before {
+      content: ''; position: absolute; left: 0px; top: 10px; bottom: 10px; width: 3px;
+      border-radius: 999px; background: var(--md-primary);
+    }
+    .rail-btn .m3-icon { font-size: 19px; }
 
     /* Viewport */
     .viewport-wrap {
       grid-area: viewport; position: relative; overflow: hidden;
-      background: #171314; touch-action: none; min-width: 0; min-height: 0;
+      background: #0d0d11; touch-action: none; min-width: 0; min-height: 0;
     }
     #gl-canvas-mount { position: absolute; inset: 0; width: 100%; height: 100%; }
     #gl-canvas-mount canvas { display: block; width: 100%; height: 100%; }
 
     .vp-hud-top {
-      position: absolute; top: 10px; left: 10px; right: 10px;
+      position: absolute; top: 12px; left: 12px; right: 12px;
       display: flex; align-items: flex-start; justify-content: space-between;
-      gap: 6px; pointer-events: none; z-index: 10; flex-wrap: wrap;
+      gap: 8px; pointer-events: none; z-index: 10; flex-wrap: wrap;
     }
     .vp-hud-top > * { pointer-events: auto; flex-shrink: 0; }
     .vp-bar {
-      display: flex; align-items: center; gap: 3px; padding: 3px;
-      background: var(--md-scrim); border: 1px solid var(--md-outline);
-      border-radius: 12px; flex-shrink: 0; max-width: 100%; overflow-x: auto;
+      display: flex; align-items: center; gap: 3px; padding: 4px;
+      background: var(--md-scrim); border: 1px solid var(--md-outline-strong);
+      backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%);
+      border-radius: 13px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.34);
+      flex-shrink: 0; max-width: 100%; overflow-x: auto;
     }
     .vp-meta {
-      padding: 5px 10px; border-radius: 10px; background: var(--md-scrim);
-      border: 1px solid var(--md-outline); font-size: 11px; color: var(--md-on-surface-var);
+      padding: 6px 12px; border-radius: 11px; background: var(--md-scrim);
+      border: 1px solid var(--md-outline-strong);
+      backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      font-size: 11px; color: var(--md-on-surface-var);
       display: flex; align-items: center; gap: 6px; white-space: nowrap; flex-shrink: 0;
       max-width: 100%; overflow-x: auto;
     }
     .vp-hud-bottom {
-      position: absolute; bottom: 10px; left: 10px; right: 10px;
+      position: absolute; bottom: 12px; left: 12px; right: 12px;
       display: flex; align-items: flex-end; justify-content: space-between;
       gap: 8px; pointer-events: none; z-index: 10; flex-wrap: wrap;
     }
@@ -300,7 +333,9 @@
     .touch-pad {
       display: grid; grid-template-columns: repeat(3, 40px); grid-template-rows: repeat(3, 40px);
       gap: 4px; padding: 6px; border-radius: 16px;
-      background: var(--md-scrim); border: 1px solid var(--md-outline);
+      background: var(--md-scrim); border: 1px solid var(--md-outline-strong);
+      backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.34);
     }
     .touch-pad button {
       border: 1px solid var(--md-outline); border-radius: 10px;
@@ -317,31 +352,32 @@
       overflow: hidden; z-index: 24; min-width: 0; min-height: 0;
     }
     .sheet-handle {
-      width: 44px; height: 5px; border-radius: 999px; cursor: pointer;
-      background: var(--md-outline-strong); margin: 8px auto 3px; flex-shrink: 0;
+      width: 42px; height: 4px; border-radius: 999px; cursor: pointer;
+      background: var(--md-outline-strong); margin: 9px auto 3px; flex-shrink: 0;
     }
     .inspector-head {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 8px 12px; border-bottom: 1px solid var(--md-outline); flex-shrink: 0;
+      padding: 10px 14px; border-bottom: 1px solid var(--md-outline); flex-shrink: 0;
       gap: 8px;
     }
     .inspector-title {
-      font-family: var(--font-display); font-size: 13.5px; font-weight: 700;
-      display: flex; align-items: center; gap: 6px; min-width: 0;
+      font-family: var(--font-display); font-size: 13px; font-weight: 700;
+      letter-spacing: -0.01em;
+      display: flex; align-items: center; gap: 7px; min-width: 0;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     /* Scrollable Horizontal Inspector Tab Bar */
     .insp-tabs-wrap {
       display: flex; align-items: center; flex-shrink: 0;
-      background: var(--md-surface-c2); border-bottom: 1px solid var(--md-outline);
+      background: var(--md-surface-dim); border-bottom: 1px solid var(--md-outline);
       min-width: 0;
     }
     .insp-tab-arrow {
-      flex-shrink: 0; width: 24px; height: 34px; border: none;
-      background: var(--md-surface-c2); color: var(--md-on-surface-var);
+      flex-shrink: 0; width: 22px; height: 34px; border: none;
+      background: transparent; color: var(--md-on-surface-var);
       display: flex; align-items: center; justify-content: center; cursor: pointer;
     }
-    .insp-tab-arrow:hover { background: var(--md-primary-container); color: var(--md-on-primary-container); }
+    .insp-tab-arrow:hover { background: var(--md-surface-c2); color: var(--md-on-surface); }
     .insp-tab-arrow .m3-icon { font-size: 16px; }
     .inspector-tabs {
       flex: 1 1 auto; min-width: 0; display: flex; align-items: center;
@@ -349,21 +385,22 @@
       -webkit-overflow-scrolling: touch;
     }
     .itab {
-      flex: 0 0 auto; height: 28px; padding: 0 10px; border: none; border-radius: 7px;
+      flex: 0 0 auto; height: 26px; padding: 0 10px; border: none; border-radius: 7px;
       background: transparent; color: var(--md-on-surface-var);
-      font-size: 11.5px; font-weight: 500; cursor: pointer; white-space: nowrap;
+      font-size: 11px; font-weight: 600; cursor: pointer; white-space: nowrap;
       display: inline-flex; align-items: center; gap: 5px;
-      transition: background 0.14s, color 0.14s;
+      transition: background 0.14s, color 0.14s, box-shadow 0.14s;
     }
     .itab .m3-icon { font-size: 15px; }
-    .itab:hover { background: var(--md-surface-c3); color: var(--md-on-surface); }
+    .itab:hover { background: var(--md-surface-c2); color: var(--md-on-surface); }
     .itab.active {
       background: var(--md-primary); color: var(--md-on-primary);
+      box-shadow: 0 1px 6px color-mix(in srgb, var(--md-primary) 40%, transparent);
     }
     .inspector-body {
       flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden;
-      padding: 10px 12px 28px;
-      display: flex; flex-direction: column; gap: 10px;
+      padding: 10px 11px 28px;
+      display: flex; flex-direction: column; gap: 9px;
       overscroll-behavior: contain;
     }
 
@@ -371,18 +408,21 @@
     .sec {
       border: 1px solid var(--md-outline); border-radius: var(--radius-md);
       background: var(--md-surface-c2); overflow: hidden; flex-shrink: 0;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
     }
     .sec > summary {
-      list-style: none; padding: 9px 11px; cursor: pointer;
+      list-style: none; padding: 9px 12px; cursor: pointer;
       display: flex; align-items: center; justify-content: space-between;
-      font-weight: 600; font-size: 12px; color: var(--md-on-surface);
+      font-weight: 600; font-size: 11.5px; letter-spacing: 0.01em; color: var(--md-on-surface);
       background: var(--md-surface-c2); user-select: none; gap: 6px;
+      transition: background 0.14s ease;
     }
-    .sec > summary > .m3-icon:last-child { transition: transform 0.16s ease; }
-    .sec[open] > summary > .m3-icon:last-child { transform: rotate(180deg); }
+    .sec > summary:hover { background: var(--md-surface-c3); }
+    .sec > summary > .m3-icon:last-child { transition: transform 0.16s ease; opacity: 0.72; }
+    .sec[open] > summary > .m3-icon:last-child { transform: rotate(180deg); opacity: 1; }
     .sec > summary::-webkit-details-marker { display: none; }
     .sec[open] > summary { border-bottom: 1px solid var(--md-outline); }
-    .sec-body { padding: 10px 11px; display: flex; flex-direction: column; gap: 8px; }
+    .sec-body { padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
 
     /* Form Controls */
     .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -392,25 +432,48 @@
     .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
     .field { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
     .field label, .lbl {
-      font-size: 11px; color: var(--md-on-surface-var); display: flex;
+      font-size: 10.5px; color: var(--md-on-surface-var); display: flex;
       justify-content: space-between; align-items: center; gap: 4px;
     }
     input[type="text"], input[type="number"], select, textarea {
-      width: 100%; min-width: 0; height: 29px; padding: 0 8px;
-      border-radius: 7px; border: 1px solid var(--md-outline-strong);
-      background: var(--md-surface-c1); color: var(--md-on-surface);
-      font-size: 12px;
+      width: 100%; min-width: 0; height: 29px; padding: 0 9px;
+      border-radius: 8px; border: 1px solid var(--md-outline-strong);
+      background: var(--md-surface-dim); color: var(--md-on-surface);
+      font-size: 11.5px; transition: border-color 0.14s ease, box-shadow 0.14s ease;
     }
-    textarea { height: 76px; padding: 7px 8px; resize: vertical; font-family: var(--font-mono); font-size: 11px; }
+    input[type="text"]:focus, input[type="number"]:focus, select:focus, textarea:focus {
+      outline: none; border-color: var(--md-primary);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--md-primary) 28%, transparent);
+    }
+    textarea { height: 76px; padding: 7px 9px; resize: vertical; font-family: var(--font-mono); font-size: 11px; }
     input[type="color"] {
       width: 34px; height: 29px; padding: 2px; border: 1px solid var(--md-outline-strong);
-      border-radius: 7px; background: var(--md-surface-c1); cursor: pointer; flex-shrink: 0;
+      border-radius: 8px; background: var(--md-surface-dim); cursor: pointer; flex-shrink: 0;
     }
     input[type="range"] {
-      width: 100%; accent-color: var(--md-primary); cursor: pointer; height: 18px; margin: 0;
+      -webkit-appearance: none; appearance: none;
+      width: 100%; height: 18px; background: transparent; cursor: pointer; margin: 0;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 4px; border-radius: 999px; background: var(--md-surface-c4);
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none; width: 14px; height: 14px;
+      border-radius: 50%; margin-top: -5px; background: #ffffff;
+      border: 2px solid var(--md-primary);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+      transition: transform 0.12s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.14); }
+    input[type="range"]::-moz-range-track {
+      height: 4px; border-radius: 999px; background: var(--md-surface-c4);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 14px; height: 14px; border-radius: 50%; background: #ffffff;
+      border: 2px solid var(--md-primary); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
     }
     .check {
-      display: flex; align-items: center; gap: 7px; font-size: 12px;
+      display: flex; align-items: center; gap: 7px; font-size: 11.5px;
       cursor: pointer; min-height: 24px;
     }
     .check input[type="checkbox"] {
@@ -481,24 +544,28 @@
 
     /* Context Menu */
     .ctx-menu {
-      position: fixed; z-index: 90; min-width: 210px; padding: 5px;
-      border-radius: 12px; background: var(--md-surface-c2);
+      position: fixed; z-index: 90; min-width: 218px; padding: 6px;
+      border-radius: 14px; background: var(--md-scrim);
+      backdrop-filter: blur(18px) saturate(150%); -webkit-backdrop-filter: blur(18px) saturate(150%);
       border: 1px solid var(--md-outline-strong); box-shadow: var(--md-shadow);
       display: none; flex-direction: column; gap: 2px;
     }
     .ctx-menu.open { display: flex; }
     .ctx-menu button {
-      width: 100%; height: 32px; padding: 0 10px; border: none; border-radius: 8px;
+      width: 100%; height: 31px; padding: 0 10px; border: none; border-radius: 8px;
       background: transparent; color: var(--md-on-surface); cursor: pointer;
-      display: flex; align-items: center; justify-content: space-between; font-size: 12px;
+      display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; font-weight: 600;
+      transition: background 0.12s ease, color 0.12s ease;
     }
     .ctx-menu button:hover { background: var(--md-primary-container); color: var(--md-on-primary-container); }
-    .ctx-sep { height: 1px; background: var(--md-outline); margin: 3px 6px; }
+    .ctx-sep { height: 1px; background: var(--md-outline); margin: 4px 6px; }
     .kbd { font-family: var(--font-mono); font-size: 10px; color: var(--md-on-surface-var); }
 
     /* Modal */
     .modal-bg {
-      position: fixed; inset: 0; z-index: 80; background: rgba(0, 0, 0, 0.58);
+      position: fixed; inset: 0; z-index: 80;
+      background: rgba(8, 8, 12, 0.62);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
       display: none; align-items: center; justify-content: center; padding: 14px;
     }
     .modal-bg.open { display: flex; }
@@ -508,13 +575,15 @@
       border: 1px solid var(--md-outline-strong); box-shadow: var(--md-shadow); overflow: hidden;
     }
     .modal-head {
-      padding: 12px 16px; border-bottom: 1px solid var(--md-outline);
+      padding: 13px 16px; border-bottom: 1px solid var(--md-outline);
+      background: var(--md-surface-c1);
       display: flex; align-items: center; justify-content: space-between;
       font-family: var(--font-display); font-weight: 700; font-size: 14px;
     }
     .modal-body { padding: 14px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
     .modal-foot {
       padding: 10px 16px; border-top: 1px solid var(--md-outline);
+      background: var(--md-surface-c1);
       display: flex; align-items: center; justify-content: flex-end; gap: 8px;
     }
 
@@ -727,64 +796,64 @@
 
     /* UI Placement Presets (Desktop) */
     html[data-ui="desktop"][data-uiplacement="CF3"] .app-shell {
-      grid-template-rows: 52px minmax(0, 1fr) auto;
-      grid-template-columns: 74px minmax(0, 1fr) 348px;
+      grid-template-rows: 48px minmax(0, 1fr) auto;
+      grid-template-columns: 64px minmax(0, 1fr) 332px;
       grid-template-areas:
         "topbar topbar topbar"
         "rail viewport inspector"
         "timeline timeline timeline";
     }
     html[data-ui="desktop"][data-uiplacement="Blender"] .app-shell {
-      grid-template-rows: 52px minmax(0, 1fr) auto;
-      grid-template-columns: minmax(0, 1fr) 74px 348px;
+      grid-template-rows: 48px minmax(0, 1fr) auto;
+      grid-template-columns: minmax(0, 1fr) 64px 332px;
       grid-template-areas:
         "topbar topbar topbar"
         "viewport rail inspector"
         "timeline timeline timeline";
     }
     html[data-ui="desktop"][data-uiplacement="Autodesk Maya"] .app-shell {
-      grid-template-rows: 52px minmax(0, 1fr) auto;
-      grid-template-columns: 74px 348px minmax(0, 1fr);
+      grid-template-rows: 48px minmax(0, 1fr) auto;
+      grid-template-columns: 64px 332px minmax(0, 1fr);
       grid-template-areas:
         "topbar topbar topbar"
         "rail inspector viewport"
         "timeline timeline timeline";
     }
     html[data-ui="desktop"][data-uiplacement="3ds Max"] .app-shell {
-      grid-template-rows: 52px minmax(0, 1fr) auto;
-      grid-template-columns: minmax(0, 1fr) 348px 74px;
+      grid-template-rows: 48px minmax(0, 1fr) auto;
+      grid-template-columns: minmax(0, 1fr) 332px 64px;
       grid-template-areas:
         "topbar topbar topbar"
         "viewport inspector rail"
         "timeline timeline timeline";
     }
     html[data-ui="desktop"][data-uiplacement="Seamless 3D"] .app-shell {
-      grid-template-rows: 52px minmax(0, 1fr) auto;
-      grid-template-columns: 348px minmax(0, 1fr) 74px;
+      grid-template-rows: 48px minmax(0, 1fr) auto;
+      grid-template-columns: 332px minmax(0, 1fr) 64px;
       grid-template-areas:
         "topbar topbar topbar"
         "inspector viewport rail"
         "timeline timeline timeline";
     }
     html[data-ui="desktop"][data-uiplacement="GDevelop"] .app-shell {
-      grid-template-rows: 52px minmax(0, 1fr) auto;
-      grid-template-columns: 74px 348px minmax(0, 1fr);
+      grid-template-rows: 48px minmax(0, 1fr) auto;
+      grid-template-columns: 64px 332px minmax(0, 1fr);
       grid-template-areas:
         "topbar topbar topbar"
         "rail inspector viewport"
         "rail timeline timeline";
     }
     html[data-ui="desktop"][data-uiplacement="Unity"] .app-shell {
-      grid-template-rows: 52px minmax(0, 1fr) auto;
-      grid-template-columns: 74px minmax(0, 1fr) 348px;
+      grid-template-rows: 48px minmax(0, 1fr) auto;
+      grid-template-columns: 64px minmax(0, 1fr) 332px;
       grid-template-areas:
         "topbar topbar topbar"
         "rail viewport inspector"
         "rail timeline inspector";
     }
     html[data-ui="desktop"][data-uiplacement="Unreal Engine"] .app-shell {
-      grid-template-rows: 52px minmax(0, 1fr) auto;
-      grid-template-columns: 74px minmax(0, 1fr) 348px;
+      grid-template-rows: 48px minmax(0, 1fr) auto;
+      grid-template-columns: 64px minmax(0, 1fr) 332px;
       grid-template-areas:
         "topbar topbar topbar"
         "rail viewport inspector"
@@ -954,11 +1023,14 @@
     }
     .phys-tri-row input { width: 100%; height: 22px; font-size: 10px; padding: 0 3px; }
     .vp-sculpt-chip {
-      position: absolute; bottom: 52px; left: 50%; transform: translateX(-50%);
-      padding: 5px 11px; border-radius: 999px; font-size: 11px; font-weight: 600;
-      background: var(--md-primary-container); color: var(--md-on-primary-container);
-      border: 1px solid var(--md-primary); box-shadow: var(--md-shadow);
-      display: none; align-items: center; gap: 6px; z-index: 12; pointer-events: none;
+      position: absolute; bottom: 56px; left: 50%; transform: translateX(-50%);
+      padding: 6px 14px; border-radius: 999px; font-size: 11px; font-weight: 600;
+      background: var(--md-scrim); color: var(--md-on-surface);
+      border: 1px solid var(--md-primary);
+      backdrop-filter: blur(16px) saturate(150%); -webkit-backdrop-filter: blur(16px) saturate(150%);
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.42), 0 0 0 1px color-mix(in srgb, var(--md-primary) 24%, transparent);
+      display: none; align-items: center; gap: 7px; z-index: 12; pointer-events: none;
+      white-space: nowrap; max-width: calc(100% - 24px); overflow: hidden; text-overflow: ellipsis;
     }
     .vp-sculpt-chip.show { display: inline-flex; }
   </style>
@@ -986,6 +1058,9 @@
         </button>
         <button class="btn btn-icon desktop-only" id="btnRedo" title="Redo (Ctrl+Y)">
           <span class="m3-icon">redo</span>
+        </button>
+        <button class="btn btn-tonal desktop-only" id="btnExportObjTop" title="Export OBJ Model">
+          <span class="m3-icon">download</span><span>OBJ</span>
         </button>
       </div>
 
@@ -1095,6 +1170,8 @@
           <button class="btn btn-icon" data-tool="scale" title="Scale (S / 3)"><span class="m3-icon">open_in_full</span></button>
           <span class="vp-sep" aria-hidden="true"></span>
           <button class="btn btn-icon" id="btnOpenUvEditor" title="UV Editor (U)"><span class="m3-icon">grid_on</span></button>
+          <button class="btn btn-icon" id="btnFaceSelectMode" title="Face Select Mode (Tab)"><span class="m3-icon">pentagon</span></button>
+          <button class="btn btn-icon" id="btnQuickExtrude" title="Extrude Selected Faces (E)"><span class="m3-icon">upload</span></button>
           <span class="vp-sep" aria-hidden="true"></span>
           <button class="btn btn-icon" id="btnToggleCamView" title="Camera View (C)"><span class="m3-icon">photo_camera</span></button>
           <button class="btn btn-icon" id="btnResetView" title="Frame Selected (F)"><span class="m3-icon">center_focus_strong</span></button>
@@ -1164,7 +1241,7 @@
           </select>
         </div>
       </div>
-      <div class="vp-sculpt-chip" id="vpSculptChip"><span class="m3-icon" style="font-size:15px">brush</span><span id="vpSculptChipTxt">Sculpt Mode</span></div>
+      <div class="vp-sculpt-chip" id="vpSculptChip"><span class="m3-icon" id="vpSculptChipIcon" style="font-size:15px">brush</span><span id="vpSculptChipTxt">Sculpt Mode</span></div>
     </main>
 
     <!-- Right / Mobile Sheet Inspector -->
@@ -1274,10 +1351,14 @@
     <button data-ctx="add-camera"><span>Add Camera</span><span class="kbd">Cam</span></button>
     <div class="ctx-sep"></div>
     <button data-ctx="duplicate"><span>Duplicate Selected</span><span class="kbd">Shift+D</span></button>
+    <button data-ctx="extrude-faces"><span>Extrude Faces</span><span class="kbd">E</span></button>
     <button data-ctx="subdivide"><span>Catmull-Clark Subdivide</span><span class="kbd">Mod</span></button>
     <button data-ctx="tri2quad"><span>Triangle to Quad View</span><span class="kbd">Topo</span></button>
     <button data-ctx="bbox"><span>Toggle Bounding Box</span><span class="kbd">B</span></button>
     <button data-ctx="frame"><span>Frame Selected</span><span class="kbd">F</span></button>
+    <div class="ctx-sep"></div>
+    <button data-ctx="export-obj-sel"><span>Export Selected (.obj)</span><span class="kbd">OBJ</span></button>
+    <button data-ctx="export-obj-scene"><span>Export Scene (.obj)</span><span class="kbd">OBJ</span></button>
     <div class="ctx-sep"></div>
     <button data-ctx="delete" style="color:var(--md-secondary)"><span>Delete Selected</span><span class="kbd">Del</span></button>
   </div>
@@ -1516,6 +1597,15 @@
       importedTextures: [],
       atlasCanvas: null,
       detectedFonts: ['Roboto', 'JetBrains Mono'],
+      /* Face Select & Real Topology Extrusion */
+      faceEdit: {
+        enabled: false,
+        selectedFaces: [],
+        distance: 0.35,
+        inset: 0.0,
+        mode: 'selected',
+        faceIndexInput: 0,
+      },
       /* Sculpting & VDM (max 32x32) */
       sculpt: {
         enabled: false,
@@ -1965,6 +2055,7 @@
       });
       xform.addEventListener('change', () => {
         if (bboxHelper && xform.object) bboxHelper.update();
+        if (typeof syncFaceHighlightMatrix === 'function') syncFaceHighlightMatrix();
         requestRender();
       });
       scene.add(xform.getHelper ? xform.getHelper() : xform);
@@ -2074,6 +2165,7 @@
 
     function renderSceneFrame() {
       if (!renderer) return;
+      if (typeof syncFaceHighlightMatrix === 'function') syncFaceHighlightMatrix();
       const needComposer = !hwInfo.isSoftware && composer && (S.glowEnabled || S.aaMode === 'gaussian');
       if (needComposer) {
         if (bloomPass) {
@@ -2613,7 +2705,12 @@
     }
 
     function selectObject(id) {
+      const prevId = S.selectedId;
       S.selectedId = id;
+      if (prevId !== id && S.faceEdit) {
+        S.faceEdit.selectedFaces = [];
+        S.faceEdit.faceIndexInput = 0;
+      }
       const entry = getSelectedEntry();
       if (bboxHelper) { scene.remove(bboxHelper); bboxHelper = null; }
       if (entry && entry.obj) {
@@ -2639,6 +2736,7 @@
         const mf = document.getElementById('metaFaces');
         if (mf) mf.textContent = '0 faces';
       }
+      if (typeof updateFaceHighlight === 'function') updateFaceHighlight();
       if (typeof syncPhysFluidAndCloth === 'function' && (S.physics?.fluid?.enabled || S.simLiquid)) {
         syncPhysFluidAndCloth();
       }
@@ -3399,7 +3497,362 @@
       return out;
     }
 
+    /* ---------- Wavefront OBJ Export ---------- */
+    function exportSceneToOBJ(scope = 'selected') {
+      const entry = getSelectedEntry();
+      if (scope === 'selected' && !entry) {
+        toast('Select an object to export');
+        return;
+      }
+      const targetEntries = scope === 'scene'
+        ? S.objects.filter((o) => o && o.obj)
+        : [entry];
+
+      const lines = [
+        '# CrimsonForge 3D Wavefront OBJ Export',
+        `# Scope: ${scope}`,
+        '',
+      ];
+      let vOffset = 1;
+      let vtOffset = 1;
+      let vnOffset = 1;
+      let totalVerts = 0;
+      let totalTris = 0;
+      const vTmp = new THREE.Vector3();
+      const nTmp = new THREE.Vector3();
+      const normMat = new THREE.Matrix3();
+      const fmt = (n) => Number.isFinite(n) ? Number(n.toFixed(6)) : 0;
+
+      const writeMeshToOBJ = (mesh, label) => {
+        const geo = mesh?.geometry;
+        if (!geo?.attributes?.position) return;
+        const pos = geo.attributes.position;
+        const rawCount = (geo.drawRange && Number.isFinite(geo.drawRange.count) && geo.drawRange.count >= 0 && geo.drawRange.count < pos.count)
+          ? geo.drawRange.count
+          : pos.count;
+        if (rawCount < 3) return;
+        const uv = geo.attributes.uv || null;
+        if (!geo.attributes.normal) geo.computeVertexNormals();
+        const norm = geo.attributes.normal || null;
+
+        mesh.updateMatrixWorld(true);
+        normMat.getNormalMatrix(mesh.matrixWorld);
+        const safeLabel = String(label || 'Object').replace(/[^a-zA-Z0-9._-]+/g, '_');
+        lines.push(`o ${safeLabel}`);
+
+        const useIndexed = !!geo.index && rawCount === pos.count;
+        const vCount = useIndexed ? pos.count : rawCount;
+        for (let i = 0; i < vCount; i++) {
+          vTmp.fromBufferAttribute(pos, i).applyMatrix4(mesh.matrixWorld);
+          lines.push(`v ${fmt(vTmp.x)} ${fmt(vTmp.y)} ${fmt(vTmp.z)}`);
+        }
+        if (uv) {
+          for (let i = 0; i < vCount; i++) {
+            lines.push(`vt ${fmt(uv.getX(i))} ${fmt(uv.getY(i))}`);
+          }
+        }
+        if (norm) {
+          for (let i = 0; i < vCount; i++) {
+            nTmp.fromBufferAttribute(norm, i).applyMatrix3(normMat);
+            if (nTmp.lengthSq() > 1e-12) nTmp.normalize();
+            lines.push(`vn ${fmt(nTmp.x)} ${fmt(nTmp.y)} ${fmt(nTmp.z)}`);
+          }
+        }
+        const fToken = (idx) => {
+          const vi = vOffset + idx;
+          if (uv && norm) return `${vi}/${vtOffset + idx}/${vnOffset + idx}`;
+          if (uv) return `${vi}/${vtOffset + idx}`;
+          if (norm) return `${vi}//${vnOffset + idx}`;
+          return `${vi}`;
+        };
+        if (useIndexed) {
+          const ix = geo.index;
+          for (let i = 0; i + 2 < ix.count; i += 3) {
+            lines.push(`f ${fToken(ix.getX(i))} ${fToken(ix.getX(i + 1))} ${fToken(ix.getX(i + 2))}`);
+            totalTris++;
+          }
+        } else {
+          for (let i = 0; i + 2 < vCount; i += 3) {
+            lines.push(`f ${fToken(i)} ${fToken(i + 1)} ${fToken(i + 2)}`);
+            totalTris++;
+          }
+        }
+        lines.push('');
+        vOffset += vCount;
+        totalVerts += vCount;
+        if (uv) vtOffset += vCount;
+        if (norm) vnOffset += vCount;
+      };
+
+      for (const item of targetEntries) {
+        if (!item?.obj) continue;
+        let meshIdx = 0;
+        const fluidReplacing = typeof physFluidMC !== 'undefined' && physFluidMC && physFluidMC.parent && physFluidEntryId === item.id && (S.physics?.fluid?.enabled || S.simLiquid);
+        if (fluidReplacing) {
+          writeMeshToOBJ(physFluidMC, `${item.name}_fluid`);
+          continue;
+        }
+        item.obj.traverse((child) => {
+          if (!child.isMesh || child.userData?.isOutline || child.userData?.isGizmo || !child.geometry) return;
+          meshIdx++;
+          const partName = meshIdx === 1 ? item.name : `${item.name}_${meshIdx}`;
+          writeMeshToOBJ(child, partName);
+        });
+      }
+
+      if (scope === 'scene' && typeof physFluidMC !== 'undefined' && physFluidMC && physFluidMC.parent && (S.physics?.fluid?.enabled || S.simLiquid)) {
+        const alreadyIncluded = targetEntries.some((it) => it && it.id === physFluidEntryId);
+        if (!alreadyIncluded) writeMeshToOBJ(physFluidMC, 'Fluid_Metaballs');
+      }
+
+      if (totalTris === 0) {
+        toast('No mesh geometry found to export');
+        return;
+      }
+
+      const fileName = scope === 'selected'
+        ? `${String(entry.name || 'model').replace(/[^a-zA-Z0-9._-]+/g, '_')}.obj`
+        : 'crimsonforge-scene.obj';
+      const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      toast(`Exported ${fileName} (${totalVerts.toLocaleString()} verts · ${totalTris.toLocaleString()} tris)`);
+    }
+
+    /* ---------- Face Selection Highlight & Real Topology Extrusion ---------- */
+    let faceHighlightMesh = null;
+    let faceHighlightTarget = null;
+
+    function getPrimaryMeshForEntry(entry) {
+      if (!entry?.obj) return null;
+      let found = null;
+      entry.obj.traverse((c) => {
+        if (!found && c.isMesh && !c.userData?.isOutline && !c.userData?.isGizmo && c.geometry?.attributes?.position) {
+          found = c;
+        }
+      });
+      return found;
+    }
+
+    function getTriangleCount(mesh) {
+      const g = mesh?.geometry;
+      if (!g?.attributes?.position) return 0;
+      return g.index ? Math.floor(g.index.count / 3) : Math.floor(g.attributes.position.count / 3);
+    }
+
+    function ensureFaceHighlightMesh() {
+      if (faceHighlightMesh) return faceHighlightMesh;
+      const geo = new THREE.BufferGeometry();
+      const mat = new THREE.MeshBasicMaterial({
+        color: 0xff3b30,
+        transparent: true,
+        opacity: 0.44,
+        side: THREE.DoubleSide,
+        depthTest: false,
+        depthWrite: false,
+      });
+      faceHighlightMesh = new THREE.Mesh(geo, mat);
+      faceHighlightMesh.name = 'CF3_FaceHighlightOverlay';
+      faceHighlightMesh.userData.isGizmo = true;
+      faceHighlightMesh.frustumCulled = false;
+      faceHighlightMesh.renderOrder = 999;
+      faceHighlightMesh.visible = false;
+      faceHighlightMesh.matrixAutoUpdate = false;
+      scene.add(faceHighlightMesh);
+      return faceHighlightMesh;
+    }
+
+    function syncFaceHighlightMatrix() {
+      if (!faceHighlightMesh || !faceHighlightMesh.visible || !faceHighlightTarget) return;
+      faceHighlightTarget.updateMatrixWorld(true);
+      faceHighlightMesh.matrix.copy(faceHighlightTarget.matrixWorld);
+      faceHighlightMesh.matrixWorld.copy(faceHighlightTarget.matrixWorld);
+    }
+
+    function updateFaceHighlight() {
+      const ov = ensureFaceHighlightMesh();
+      const entry = getSelectedEntry();
+      const mesh = getPrimaryMeshForEntry(entry);
+      const sel = S.faceEdit?.selectedFaces || [];
+      if (!mesh || !sel.length || entry?.visible === false) {
+        ov.visible = false;
+        faceHighlightTarget = null;
+        return;
+      }
+      const g = mesh.geometry;
+      const pos = g.attributes.position;
+      const ix = g.index;
+      const triCount = getTriangleCount(mesh);
+      const verts = [];
+      for (const fIdx of sel) {
+        if (fIdx < 0 || fIdx >= triCount) continue;
+        const i0 = ix ? ix.getX(fIdx * 3) : fIdx * 3;
+        const i1 = ix ? ix.getX(fIdx * 3 + 1) : fIdx * 3 + 1;
+        const i2 = ix ? ix.getX(fIdx * 3 + 2) : fIdx * 3 + 2;
+        verts.push(
+          pos.getX(i0), pos.getY(i0), pos.getZ(i0),
+          pos.getX(i1), pos.getY(i1), pos.getZ(i1),
+          pos.getX(i2), pos.getY(i2), pos.getZ(i2)
+        );
+      }
+      if (!verts.length) {
+        ov.visible = false;
+        faceHighlightTarget = null;
+        return;
+      }
+      ov.geometry.dispose();
+      const nextGeo = new THREE.BufferGeometry();
+      nextGeo.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
+      ov.geometry = nextGeo;
+      faceHighlightTarget = mesh;
+      ov.visible = true;
+      syncFaceHighlightMatrix();
+    }
+
+    function toggleFaceSelectMode(forceVal) {
+      S.faceEdit.enabled = typeof forceVal === 'boolean' ? forceVal : !S.faceEdit.enabled;
+      if (S.faceEdit.enabled && S.sculpt?.enabled) {
+        S.sculpt.enabled = false;
+      }
+      document.getElementById('btnFaceSelectMode')?.classList.toggle('active', !!S.faceEdit.enabled);
+      updateSculptChip();
+      updateFaceHighlight();
+      requestRender();
+      toast(S.faceEdit.enabled ? 'Face Select Mode ON — tap faces to pick' : 'Face Select Mode OFF');
+    }
+
+    function extrudeFaces(opts = {}) {
+      const entry = getSelectedEntry();
+      const mesh = getPrimaryMeshForEntry(entry);
+      if (!entry || !mesh) {
+        toast('Select a mesh object first');
+        return false;
+      }
+      const mode = opts.mode || S.faceEdit.mode || 'selected';
+      const dist = Number.isFinite(Number(opts.distance)) ? Number(opts.distance) : (Number(S.faceEdit.distance) || 0.35);
+      const inset = clamp(Number.isFinite(Number(opts.inset)) ? Number(opts.inset) : (Number(S.faceEdit.inset) || 0), 0, 0.92);
+
+      const src = mesh.geometry.index ? mesh.geometry.toNonIndexed() : mesh.geometry.clone();
+      const pos = src.attributes.position;
+      const uv = src.attributes.uv || null;
+      const triCount = Math.floor(pos.count / 3);
+      if (triCount <= 0) {
+        src.dispose();
+        toast('Mesh has no faces to extrude');
+        return false;
+      }
+
+      const targetSet = new Set();
+      if (mode === 'all') {
+        for (let t = 0; t < triCount; t++) targetSet.add(t);
+      } else {
+        for (const fIdx of (S.faceEdit.selectedFaces || [])) {
+          if (fIdx >= 0 && fIdx < triCount) targetSet.add(fIdx);
+        }
+      }
+      if (!targetSet.size) {
+        src.dispose();
+        toast('Pick face(s) in viewport or switch Mode to All Faces');
+        return false;
+      }
+
+      const nextTriCount = triCount + targetSet.size * 6;
+      const maxTris = (typeof hwInfo !== 'undefined' && hwInfo?.maxTriangles) ? hwInfo.maxTriangles : 120000;
+      if (nextTriCount > maxTris) {
+        src.dispose();
+        toast(`Extrude exceeds hardware triangle limit (${nextTriCount.toLocaleString()} / ${maxTris.toLocaleString()})`);
+        return false;
+      }
+
+      pushUndo('Extrude Faces');
+      const newPos = [];
+      const newUv = [];
+      const nextSelected = [];
+      const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
+      const ab = new THREE.Vector3(), ac = new THREE.Vector3(), nrm = new THREE.Vector3();
+      const cen = new THREE.Vector3();
+      const pa = new THREE.Vector3(), pb = new THREE.Vector3(), pc = new THREE.Vector3();
+
+      const pushTri = (v0, v1, v2, u0, u1, u2) => {
+        newPos.push(v0.x, v0.y, v0.z, v1.x, v1.y, v1.z, v2.x, v2.y, v2.z);
+        newUv.push(u0[0], u0[1], u1[0], u1[1], u2[0], u2[1]);
+      };
+      const getUv = (idx) => uv ? [uv.getX(idx), uv.getY(idx)] : [(pos.getX(idx) * 0.5 + 0.5), (pos.getY(idx) * 0.5 + 0.5)];
+
+      for (let t = 0; t < triCount; t++) {
+        const i0 = t * 3, i1 = i0 + 1, i2 = i0 + 2;
+        a.fromBufferAttribute(pos, i0);
+        b.fromBufferAttribute(pos, i1);
+        c.fromBufferAttribute(pos, i2);
+        const u0 = getUv(i0), u1 = getUv(i1), u2 = getUv(i2);
+
+        if (!targetSet.has(t)) {
+          pushTri(a, b, c, u0, u1, u2);
+          continue;
+        }
+
+        ab.subVectors(b, a);
+        ac.subVectors(c, a);
+        nrm.crossVectors(ab, ac);
+        if (nrm.lengthSq() > 1e-12) nrm.normalize();
+        else nrm.set(0, 1, 0);
+
+        cen.copy(a).add(b).add(c).multiplyScalar(1 / 3);
+        pa.copy(a).lerp(cen, inset).addScaledVector(nrm, dist);
+        pb.copy(b).lerp(cen, inset).addScaledVector(nrm, dist);
+        pc.copy(c).lerp(cen, inset).addScaledVector(nrm, dist);
+
+        // Emit cap triangle and keep it selected for rapid repeat extrusions
+        const capFaceIdx = Math.floor(newPos.length / 9);
+        pushTri(pa, pb, pc, u0, u1, u2);
+        nextSelected.push(capFaceIdx);
+
+        // Emit 3 seamless side quads (6 triangles)
+        const sU0 = [0, 0], sU1 = [1, 0], sU2 = [1, 1], sU3 = [0, 1];
+        pushTri(a, b, pb, sU0, sU1, sU2);
+        pushTri(a, pb, pa, sU0, sU2, sU3);
+
+        pushTri(b, c, pc, sU0, sU1, sU2);
+        pushTri(b, pc, pb, sU0, sU2, sU3);
+
+        pushTri(c, a, pa, sU0, sU1, sU2);
+        pushTri(c, pa, pc, sU0, sU2, sU3);
+      }
+
+      const outGeo = new THREE.BufferGeometry();
+      outGeo.setAttribute('position', new THREE.Float32BufferAttribute(newPos, 3));
+      outGeo.setAttribute('uv', new THREE.Float32BufferAttribute(newUv, 2));
+      outGeo.computeVertexNormals();
+      outGeo.computeBoundingBox();
+      outGeo.computeBoundingSphere();
+
+      src.dispose();
+      mesh.geometry.dispose();
+      mesh.geometry = outGeo;
+      mesh.userData.basePositions = new Float32Array(outGeo.attributes.position.array);
+      mesh.userData.baseNormals = new Float32Array(outGeo.attributes.normal.array);
+
+      S.faceEdit.selectedFaces = mode === 'selected' ? nextSelected : [];
+      if (bboxHelper) bboxHelper.update();
+      selectObject(entry.id);
+      updateSculptChip();
+      if (S.tab === 'model') renderInspector();
+      toast(`Extruded ${targetSet.size} face${targetSet.size === 1 ? '' : 's'} (+${(targetSet.size * 6).toLocaleString()} side tris)`);
+      return true;
+    }
+
     function applyModelingOp(op) {
+      if (op === 'extrude') {
+        const useMode = (S.faceEdit?.selectedFaces?.length > 0) ? 'selected' : 'all';
+        extrudeFaces({ mode: useMode });
+        return;
+      }
       pushUndo('Model ' + op);
       forEachSelectedMesh((m) => {
         const g = m.geometry;
@@ -3408,13 +3861,6 @@
           if (!next) return toast('Mesh limit reached for subdivision');
           m.geometry.dispose(); m.geometry = next;
           toast(op === 'catmull' ? 'Catmull-Clark subdivision applied' : 'Primitive subdivided');
-        } else if (op === 'extrude') {
-          const p = g.attributes.position, n = g.attributes.normal;
-          if (!n) g.computeVertexNormals();
-          for (let i = 0; i < p.count; i++) {
-            p.setXYZ(i, p.getX(i) + n.getX(i) * 0.08, p.getY(i) + n.getY(i) * 0.08, p.getZ(i) + n.getZ(i) * 0.08);
-          }
-          p.needsUpdate = true; g.computeVertexNormals(); toast('Inflate / Extrude applied');
         } else if (op === 'bevel') {
           const next = subdivideGeometry(g, true);
           if (next) { m.geometry.dispose(); m.geometry = next; }
@@ -3723,9 +4169,20 @@
     function updateSculptChip() {
       const chip = document.getElementById('vpSculptChip');
       const txt = document.getElementById('vpSculptChipTxt');
+      const icon = document.getElementById('vpSculptChipIcon');
       if (!chip || !txt) return;
-      chip.classList.toggle('show', !!S.sculpt.enabled);
-      txt.textContent = `Sculpt: ${S.sculpt.tool.toUpperCase()} · R:${S.sculpt.radius.toFixed(2)} · S:${S.sculpt.strength.toFixed(2)}`;
+      if (S.sculpt?.enabled) {
+        chip.classList.add('show');
+        if (icon) icon.textContent = 'brush';
+        txt.textContent = `Sculpt: ${S.sculpt.tool.toUpperCase()} · R:${S.sculpt.radius.toFixed(2)} · S:${S.sculpt.strength.toFixed(2)}`;
+      } else if (S.faceEdit?.enabled) {
+        chip.classList.add('show');
+        if (icon) icon.textContent = 'pentagon';
+        const cnt = S.faceEdit.selectedFaces?.length || 0;
+        txt.textContent = `Face Select · ${cnt} picked · Press E to Extrude`;
+      } else {
+        chip.classList.remove('show');
+      }
     }
     function applySculptStrokeAtHit(hit, dragDeltaWorld = null) {
       if (!hit || !hit.object || !hit.object.geometry?.attributes?.position) return false;
@@ -5321,6 +5778,10 @@
                 <button class="btn btn-tonal small-btn" id="btnAddBoneObj"><span class="m3-icon" style="font-size:15px">polyline</span>Bone</button>
               </div>
               <button class="btn btn-primary" id="btnInspImport"><span class="m3-icon">upload_file</span>Import OBJ / FBX / GLTF / DAE / BIN</button>
+              <div class="grid-2">
+                <button class="btn btn-tonal small-btn" id="btnExportObjSel"><span class="m3-icon" style="font-size:15px">download</span>Export Selected OBJ</button>
+                <button class="btn btn-tonal small-btn" id="btnExportObjScene"><span class="m3-icon" style="font-size:15px">save_alt</span>Export Scene OBJ</button>
+              </div>
             </div>
           </details>
           <details class="sec" open>
@@ -5455,6 +5916,8 @@
         bind('btnAddCameraObj', 'click', addCameraObject);
         bind('btnAddBoneObj', 'click', () => addBoneObject());
         bind('btnInspImport', 'click', () => document.getElementById('fileMesh').click());
+        bind('btnExportObjSel', 'click', () => exportSceneToOBJ('selected'));
+        bind('btnExportObjScene', 'click', () => exportSceneToOBJ('scene'));
         document.querySelectorAll('[data-sel]').forEach((el) => el.onclick = (e) => {
           if (e.target.closest('[data-vis]') || e.target.closest('[data-del]')) return;
           selectObject(el.dataset.sel); renderInspector();
@@ -5767,7 +6230,13 @@
           </details>`;
         bind('sculptToggle', 'change', (e) => {
           S.sculpt.enabled = e.target.checked;
-          if (S.sculpt.enabled) S.tool = 'select';
+          if (S.sculpt.enabled) {
+            S.tool = 'select';
+            if (S.faceEdit) {
+              S.faceEdit.enabled = false;
+              document.getElementById('btnFaceSelectMode')?.classList.remove('active');
+            }
+          }
           updateSculptChip();
           renderInspector();
           toast(S.sculpt.enabled ? `Sculpt Mode ON (${S.sculpt.tool})` : 'Sculpt Mode OFF');
@@ -5775,6 +6244,10 @@
         document.querySelectorAll('[data-sctool]').forEach((b) => b.onclick = () => {
           S.sculpt.tool = b.dataset.sctool;
           S.sculpt.enabled = true;
+          if (S.faceEdit) {
+            S.faceEdit.enabled = false;
+            document.getElementById('btnFaceSelectMode')?.classList.remove('active');
+          }
           updateSculptChip();
           renderInspector();
         });
@@ -5785,7 +6258,16 @@
         bind('scVdmSize', 'change', (e) => { resizeVdmMap(e.target.value); renderInspector(); });
         bind('scVdmMode', 'change', (e) => { S.sculpt.vdmMode = e.target.value; });
         bind('scVdmClear', 'click', () => { clearVdmMap(); const cv = document.getElementById('vdmCanvas'); if (cv) cv.getContext('2d').drawImage(vdmCanvas, 0, 0, cv.width, cv.height); });
-        bind('scVdmUse', 'click', () => { S.sculpt.tool = 'vdm'; S.sculpt.enabled = true; updateSculptChip(); renderInspector(); });
+        bind('scVdmUse', 'click', () => {
+          S.sculpt.tool = 'vdm';
+          S.sculpt.enabled = true;
+          if (S.faceEdit) {
+            S.faceEdit.enabled = false;
+            document.getElementById('btnFaceSelectMode')?.classList.remove('active');
+          }
+          updateSculptChip();
+          renderInspector();
+        });
         const vcv = document.getElementById('vdmCanvas');
         if (vcv) {
           const vctx = vcv.getContext('2d');
@@ -5880,13 +6362,43 @@
       }
 
       if (S.tab === 'model') {
+        const primMesh = getPrimaryMeshForEntry(entry);
+        const triTotal = getTriangleCount(primMesh);
+        const selFaces = S.faceEdit.selectedFaces || [];
         bodyEl.innerHTML = `
+          <details class="sec" open>
+            <summary>Face Select &amp; Extrude <span class="m3-icon">expand_more</span></summary>
+            <div class="sec-body">
+              <label class="m3-switch-row" for="feEnable" style="padding:7px 10px;">
+                <div class="m3-switch-label">
+                  <strong style="font-size:12px;">Pick Faces in Viewport</strong>
+                  <span>Tap/click triangles on mesh (${selFaces.length}/${triTotal} picked)</span>
+                </div>
+                <span class="m3-switch">
+                  <input type="checkbox" id="feEnable" ${S.faceEdit.enabled ? 'checked' : ''} />
+                  <span class="m3-switch-track"><span class="m3-switch-thumb"></span></span>
+                </span>
+              </label>
+              <div class="grid-3">
+                <button class="btn btn-tonal small-btn" id="feSelAll">Select All</button>
+                <button class="btn btn-tonal small-btn" id="feClear">Clear</button>
+                <button class="btn btn-tonal small-btn" id="feToggleMode">${S.faceEdit.mode === 'all' ? 'Mode: All' : 'Mode: Picked'}</button>
+              </div>
+              <div class="row" style="gap:6px;">
+                <input type="number" id="feIdx" min="0" max="${Math.max(0, triTotal - 1)}" step="1" value="${clamp(S.faceEdit.faceIndexInput || 0, 0, Math.max(0, triTotal - 1))}" style="flex:1;" aria-label="Face index" />
+                <button class="btn btn-tonal small-btn" id="feAddIdx">Toggle #</button>
+              </div>
+              <div class="field"><label>Extrude Distance <span id="feDistVal">${Number(S.faceEdit.distance).toFixed(2)}</span></label><input type="range" id="feDist" min="-2" max="2" step="0.05" value="${S.faceEdit.distance}" /></div>
+              <div class="field"><label>Cap Inset / Taper <span id="feInsetVal">${Number(S.faceEdit.inset).toFixed(2)}</span></label><input type="range" id="feInset" min="0" max="0.9" step="0.02" value="${S.faceEdit.inset}" /></div>
+              <button class="btn btn-primary" id="btnDoExtrudeFaces"><span class="m3-icon" style="font-size:16px">upload</span>Extrude ${S.faceEdit.mode === 'all' ? 'All Faces' : `Selected (${selFaces.length})`}</button>
+            </div>
+          </details>
           <details class="sec" open>
             <summary>Common, Intermediate &amp; Advanced Modeling <span class="m3-icon">expand_more</span></summary>
             <div class="sec-body">
               <div class="lbl">Common</div>
               <div class="grid-2">
-                <button class="btn btn-tonal small-btn" data-mop="extrude">Extrude / Inflate</button>
+                <button class="btn btn-tonal small-btn" data-mop="extrude">Extrude Faces</button>
                 <button class="btn btn-tonal small-btn" data-mop="bevel">Bevel / Smooth</button>
               </div>
               <div class="lbl">Intermediate</div>
@@ -5994,6 +6506,51 @@
             </div>
           </details>`;
         document.querySelectorAll('[data-mop]').forEach((b) => b.onclick = () => applyModelingOp(b.dataset.mop));
+        bind('feEnable', 'change', (e) => toggleFaceSelectMode(e.target.checked));
+        bind('feSelAll', 'click', () => {
+          const m = getPrimaryMeshForEntry(getSelectedEntry());
+          const cnt = getTriangleCount(m);
+          if (!cnt) return toast('Select a mesh first');
+          if (cnt > 2500) {
+            S.faceEdit.mode = 'all';
+            toast(`Mesh has ${cnt.toLocaleString()} tris — switched to Mode: All`);
+          } else {
+            S.faceEdit.selectedFaces = Array.from({ length: cnt }, (_, i) => i);
+            S.faceEdit.mode = 'selected';
+            toast(`Selected all ${cnt.toLocaleString()} faces`);
+          }
+          updateFaceHighlight(); updateSculptChip(); requestRender(); renderInspector();
+        });
+        bind('feClear', 'click', () => {
+          S.faceEdit.selectedFaces = [];
+          updateFaceHighlight(); updateSculptChip(); requestRender(); renderInspector();
+        });
+        bind('feToggleMode', 'click', () => {
+          S.faceEdit.mode = S.faceEdit.mode === 'all' ? 'selected' : 'all';
+          renderInspector();
+        });
+        bind('feIdx', 'input', (e) => { S.faceEdit.faceIndexInput = Math.max(0, Math.floor(Number(e.target.value) || 0)); });
+        bind('feAddIdx', 'click', () => {
+          const m = getPrimaryMeshForEntry(getSelectedEntry());
+          const cnt = getTriangleCount(m);
+          if (!cnt) return toast('Select a mesh first');
+          const idx = clamp(Math.floor(Number(document.getElementById('feIdx')?.value) || 0), 0, cnt - 1);
+          S.faceEdit.faceIndexInput = idx;
+          const pos = S.faceEdit.selectedFaces.indexOf(idx);
+          if (pos >= 0) S.faceEdit.selectedFaces.splice(pos, 1);
+          else S.faceEdit.selectedFaces.push(idx);
+          S.faceEdit.mode = 'selected';
+          updateFaceHighlight(); updateSculptChip(); requestRender(); renderInspector();
+        });
+        bind('feDist', 'input', (e) => {
+          S.faceEdit.distance = Number(e.target.value);
+          const lbl = document.getElementById('feDistVal'); if (lbl) lbl.textContent = S.faceEdit.distance.toFixed(2);
+        });
+        bind('feInset', 'input', (e) => {
+          S.faceEdit.inset = Number(e.target.value);
+          const lbl = document.getElementById('feInsetVal'); if (lbl) lbl.textContent = S.faceEdit.inset.toFixed(2);
+        });
+        bind('btnDoExtrudeFaces', 'click', () => extrudeFaces());
         bind('modUvPlanar', 'click', () => applyUvOp('unwrap'));
         bind('modUvBest', 'click', () => applyUvOp('best'));
         bind('modShading', 'change', (e) => { S.shadingModel = e.target.value; applyMaterialSystem(); });
@@ -7978,6 +8535,12 @@
       document.querySelectorAll('[data-tool]').forEach((b) => b.onclick = () => setTool(b.dataset.tool));
       bind('btnResetView', 'click', () => frameCamera(getSelectedEntry(), 'iso'));
       bind('btnOpenUvEditor', 'click', openUvEditorModal);
+      bind('btnFaceSelectMode', 'click', () => toggleFaceSelectMode());
+      bind('btnQuickExtrude', 'click', () => {
+        const useMode = S.faceEdit?.selectedFaces?.length ? 'selected' : 'all';
+        extrudeFaces({ mode: useMode });
+      });
+      bind('btnExportObjTop', 'click', () => exportSceneToOBJ(getSelectedEntry() ? 'selected' : 'scene'));
       bind('btnBufferViews', 'click', (e) => {
         S.bufferViewEnabled = !S.bufferViewEnabled;
         e.currentTarget.classList.toggle('active', S.bufferViewEnabled);
@@ -8138,10 +8701,13 @@
         else if (a === 'add-bone') addBoneObject();
         else if (a.startsWith('add-')) addPrimitive(a.replace('add-', ''));
         if (a === 'duplicate') duplicateSelected();
+        if (a === 'extrude-faces') extrudeFaces({ mode: S.faceEdit?.selectedFaces?.length ? 'selected' : 'all' });
         if (a === 'subdivide') applyModelingOp('catmull');
         if (a === 'tri2quad') applyModelingOp('tri2quad');
         if (a === 'bbox') { S.showBBox = !S.showBBox; selectObject(S.selectedId); }
         if (a === 'frame') frameCamera(getSelectedEntry(), 'iso');
+        if (a === 'export-obj-sel') exportSceneToOBJ('selected');
+        if (a === 'export-obj-scene') exportSceneToOBJ('scene');
         if (a === 'delete' && S.selectedId) deleteObjectById(S.selectedId);
       });
 
@@ -8204,7 +8770,24 @@
         if (hit) {
           let cur = hit.object;
           while (cur && !cur.userData.id) cur = cur.parent;
-          if (cur && cur.userData.id) { selectObject(cur.userData.id); renderInspector(); }
+          if (cur && cur.userData.id) {
+            if (S.faceEdit?.enabled && cur.userData.id === S.selectedId && typeof hit.faceIndex === 'number') {
+              const fIdx = hit.faceIndex;
+              const arr = S.faceEdit.selectedFaces || (S.faceEdit.selectedFaces = []);
+              const foundAt = arr.indexOf(fIdx);
+              if (foundAt >= 0) arr.splice(foundAt, 1);
+              else arr.push(fIdx);
+              S.faceEdit.faceIndexInput = fIdx;
+              S.faceEdit.mode = 'selected';
+              updateFaceHighlight();
+              updateSculptChip();
+              requestRender();
+              if (S.tab === 'model') renderInspector();
+            } else {
+              selectObject(cur.userData.id);
+              renderInspector();
+            }
+          }
         }
       });
 
@@ -8213,8 +8796,13 @@
       window.addEventListener('keydown', (e) => {
         if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
         const hasMod = e.ctrlKey || e.metaKey || e.altKey;
-        const isShiftShortcut = e.shiftKey && (e.code === 'KeyS' || e.code === 'KeyD');
+        const isShiftShortcut = e.shiftKey && (e.code === 'KeyS' || e.code === 'KeyD' || e.code === 'KeyE');
         if (!hasMod && !isShiftShortcut && moveKeys.has(e.code)) {
+          if (e.code === 'KeyE' && S.faceEdit?.enabled) {
+            e.preventDefault();
+            extrudeFaces({ mode: S.faceEdit.selectedFaces?.length ? 'selected' : 'all' });
+            return;
+          }
           if (e.code.startsWith('Arrow')) e.preventDefault();
           keysDown.add(e.code);
           ensureLoop();
@@ -8222,7 +8810,9 @@
         if ((e.ctrlKey || e.metaKey) && e.code === 'KeyZ') { e.preventDefault(); doUndo(); }
         else if ((e.ctrlKey || e.metaKey) && e.code === 'KeyY') { e.preventDefault(); doRedo(); }
         else if (e.shiftKey && e.code === 'KeyD') { e.preventDefault(); duplicateSelected(); }
+        else if (e.shiftKey && e.code === 'KeyE') { e.preventDefault(); extrudeFaces({ mode: S.faceEdit?.selectedFaces?.length ? 'selected' : 'all' }); }
         else if (e.shiftKey && e.code === 'KeyS') { e.preventDefault(); setTool('scale'); }
+        else if (!hasMod && e.code === 'Tab') { e.preventDefault(); toggleFaceSelectMode(); }
         else if (!hasMod && (e.code === 'Digit1' || e.code === 'KeyG')) setTool('move');
         else if (!hasMod && (e.code === 'Digit2' || e.code === 'KeyR')) setTool('rotate');
         else if (!hasMod && e.code === 'Digit3') setTool('scale');
@@ -8384,20 +8974,20 @@
           safeSetStyle(shell, 'gridTemplateColumns', '');
         } else if (ui === 'desktop' && !shell.classList.contains('inspector-closed')) {
           const plc = document.documentElement.getAttribute('data-uiplacement') || 'CF3';
-          const idealW = w < 900 ? Math.max(250, Math.min(348, Math.round(w * 0.44))) : 348;
-          let cols = `74px minmax(0, 1fr) ${idealW}px`;
-          if (plc === 'Blender') cols = `minmax(0, 1fr) 74px ${idealW}px`;
-          else if (plc === 'Autodesk Maya' || plc === 'GDevelop') cols = `74px ${idealW}px minmax(0, 1fr)`;
-          else if (plc === '3ds Max') cols = `minmax(0, 1fr) ${idealW}px 74px`;
-          else if (plc === 'Seamless 3D') cols = `${idealW}px minmax(0, 1fr) 74px`;
+          const idealW = w < 900 ? Math.max(250, Math.min(332, Math.round(w * 0.42))) : 332;
+          let cols = `64px minmax(0, 1fr) ${idealW}px`;
+          if (plc === 'Blender') cols = `minmax(0, 1fr) 64px ${idealW}px`;
+          else if (plc === 'Autodesk Maya' || plc === 'GDevelop') cols = `64px ${idealW}px minmax(0, 1fr)`;
+          else if (plc === '3ds Max') cols = `minmax(0, 1fr) ${idealW}px 64px`;
+          else if (plc === 'Seamless 3D') cols = `${idealW}px minmax(0, 1fr) 64px`;
           safeSetStyle(shell, 'gridTemplateColumns', cols);
         } else if (ui === 'desktop' && shell.classList.contains('inspector-closed')) {
           const plc = document.documentElement.getAttribute('data-uiplacement') || 'CF3';
-          let cols = '74px minmax(0, 1fr) 0px';
-          if (plc === 'Blender') cols = 'minmax(0, 1fr) 74px 0px';
-          else if (plc === 'Autodesk Maya' || plc === 'GDevelop') cols = '74px 0px minmax(0, 1fr)';
-          else if (plc === '3ds Max') cols = 'minmax(0, 1fr) 0px 74px';
-          else if (plc === 'Seamless 3D') cols = '0px minmax(0, 1fr) 74px';
+          let cols = '64px minmax(0, 1fr) 0px';
+          if (plc === 'Blender') cols = 'minmax(0, 1fr) 64px 0px';
+          else if (plc === 'Autodesk Maya' || plc === 'GDevelop') cols = '64px 0px minmax(0, 1fr)';
+          else if (plc === '3ds Max') cols = 'minmax(0, 1fr) 0px 64px';
+          else if (plc === 'Seamless 3D') cols = '0px minmax(0, 1fr) 64px';
           safeSetStyle(shell, 'gridTemplateColumns', cols);
         } else if (ui === 'mobile') {
           safeSetStyle(shell, 'gridTemplateColumns', 'minmax(0, 1fr)');
